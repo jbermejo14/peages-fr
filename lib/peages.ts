@@ -1,8 +1,24 @@
 import villesData from '../data/villes.json';
 import autoroutesData from '../data/autoroutes.json';
 import trajetsData from '../data/trajets.json';
+import type { Reseau } from './sources-tarifs';
 
 export type VehicleClass = 'classe1' | 'classe2' | 'classe5';
+
+/** Date d'application des grilles officielles intégrées (1er février 2026). */
+export const DATE_TARIFS = '2026-02-01';
+
+// Constantes d'estimation partagées par calculateToll et la génération des trajets.
+/** Rapport entre distance routière et distance à vol d'oiseau en France. */
+export const COEFFICIENT_DISTANCE_ROUTIERE = 1.25;
+/** Vitesse moyenne sur autoroute, pauses comprises (km/h). */
+export const VITESSE_AUTOROUTE_KMH = 110;
+/** Vitesse moyenne sur le réseau secondaire gratuit (km/h). */
+export const VITESSE_SANS_PEAGE_KMH = 68;
+/** Consommation moyenne estimée (litres pour 100 km). */
+export const CONSOMMATION_L_PAR_100_KM = 6.8;
+const MINUTES_PAR_HEURE = 60;
+const POURCENT = 100;
 
 export interface Ville {
   id: string;
@@ -26,6 +42,22 @@ export interface Autoroute {
   descriptionSeo: string;
 }
 
+/** Source officielle des tarifs d'un trajet (un document par réseau). */
+export interface SourceTarifs {
+  reseau: Reseau;
+  document: string;
+  url: string;
+  dateTarifs: typeof DATE_TARIFS;
+}
+
+/** Détail d'un tronçon tarifé du trajet. */
+export interface SegmentTrajet {
+  reseau: Reseau;
+  libelle: string;
+  classe1: number;
+  distanceKm: number | null;
+}
+
 export interface Trajet {
   id: string;
   departId: string;
@@ -46,6 +78,15 @@ export interface Trajet {
   itineraireSansPeage: string;
   carburantEstimeL: number;
   resume: string;
+  /** Faux si le prix est une estimation (pas de grille officielle disponible). */
+  tarifOfficiel: boolean;
+  /** Motif de l'estimation ; présent seulement si `tarifOfficiel` est faux. */
+  motifEstimation?: string;
+  sources: SourceTarifs[];
+  segments: SegmentTrajet[];
+  /** Somme des distances tarifaires officielles, ou null si un segment n'en a pas. */
+  distanceTarifaireKm: number | null;
+  noteSegments?: string;
 }
 
 export interface CalculationResult {
@@ -96,7 +137,7 @@ export function getTrajetById(id: string): Trajet | undefined {
 }
 
 // Distance à vol d'oiseau (formule de Haversine)
-function distanceBetween(lat1: number, lon1: number, lat2: number, lon2: number): number {
+export function distanceBetween(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const R = 6371; // Rayon de la Terre en km
   const dLat = (lat2 - lat1) * Math.PI / 180;
   const dLon = (lon2 - lon1) * Math.PI / 180;
@@ -106,6 +147,24 @@ function distanceBetween(lat1: number, lon1: number, lat2: number, lon2: number)
     Math.sin(dLon / 2) * Math.sin(dLon / 2);
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   return R * c;
+}
+
+/** Distance routière estimée (km) à partir de la distance à vol d'oiseau. */
+export function estimerDistanceRoutiereKm(volOiseauKm: number): number {
+  return Math.round(volOiseauKm * COEFFICIENT_DISTANCE_ROUTIERE);
+}
+
+export function estimerDureeAutorouteMinutes(distanceKm: number): number {
+  return Math.round((distanceKm / VITESSE_AUTOROUTE_KMH) * MINUTES_PAR_HEURE);
+}
+
+export function estimerDureeSansPeageMinutes(distanceKm: number): number {
+  return Math.round((distanceKm / VITESSE_SANS_PEAGE_KMH) * MINUTES_PAR_HEURE);
+}
+
+/** Carburant estimé en litres, non arrondi. */
+export function estimerCarburantL(distanceKm: number): number {
+  return (distanceKm * CONSOMMATION_L_PAR_100_KM) / POURCENT;
 }
 
 export function calculateToll(
@@ -178,12 +237,9 @@ export function calculateToll(
     villeArrivee.lng
   );
 
-  // En France, la distance routière moyenne est environ 1.25 fois la distance à vol d'oiseau
-  const distanceKm = Math.round(volOiseau * 1.25);
-  // Vitesse moyenne autoroute ~110 km/h avec pauses
-  const dureeAutorouteMinutes = Math.round((distanceKm / 110) * 60);
-  // Vitesse moyenne réseau secondaire ~70 km/h
-  const dureeSansPeageMinutes = Math.round((distanceKm / 68) * 60);
+  const distanceKm = estimerDistanceRoutiereKm(volOiseau);
+  const dureeAutorouteMinutes = estimerDureeAutorouteMinutes(distanceKm);
+  const dureeSansPeageMinutes = estimerDureeSansPeageMinutes(distanceKm);
 
   // Tarif moyen kilométrique autoroutier français ~0.088 € / km pour classe 1
   let tarifAuKm = 0.088;
@@ -193,8 +249,7 @@ export function calculateToll(
   const peageUnitaire = Number((distanceKm * tarifAuKm).toFixed(2));
   const peageTotal = Number((peageUnitaire * multiplier).toFixed(2));
 
-  // Consommation estimée ~6.8 L / 100 km
-  const carburantLitres = Number(((distanceKm * 6.8 / 100) * multiplier).toFixed(1));
+  const carburantLitres = Number((estimerCarburantL(distanceKm) * multiplier).toFixed(1));
   const coutCarburant = Number((carburantLitres * prixCarburantLitre).toFixed(2));
 
   return {

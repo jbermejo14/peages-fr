@@ -25,8 +25,8 @@ describe('Calculateur de Péages Français', () => {
   it('calcule exactement le péage Paris - Lyon pour la Classe 1', () => {
     const res = calculateToll('paris', 'lyon', 'classe1', false);
     assert.ok(res);
-    assert.equal(res?.peageTotal, 38.70);
-    assert.equal(res?.distanceKm, 465);
+    assert.equal(res?.peageTotal, 41.30);
+    assert.equal(res?.distanceKm, 489);
     assert.equal(res?.allerRetour, false);
     assert.equal(res?.vehicleClass, 'classe1');
     assert.ok(res?.autoroutes.includes('A6'));
@@ -35,15 +35,15 @@ describe('Calculateur de Péages Français', () => {
   it('calcule le péage Paris - Lyon pour la Classe 2 (Van / Camping-car)', () => {
     const res = calculateToll('paris', 'lyon', 'classe2', false);
     assert.ok(res);
-    assert.equal(res?.peageTotal, 60.10);
-    assert.ok(res.peageTotal > 38.70);
+    assert.equal(res?.peageTotal, 64.30);
+    assert.ok(res.peageTotal > 41.30);
   });
 
   it('calcule le péage Paris - Lyon pour la Classe 5 (Moto)', () => {
     const res = calculateToll('paris', 'lyon', 'classe5', false);
     assert.ok(res);
-    assert.equal(res?.peageTotal, 23.40);
-    assert.ok(res.peageTotal < 38.70);
+    assert.equal(res?.peageTotal, 24.80);
+    assert.ok(res.peageTotal < 41.30);
   });
 
   it('gère le sens inverse Lyon - Paris automatiquement', () => {
@@ -51,7 +51,7 @@ describe('Calculateur de Péages Français', () => {
     assert.ok(res);
     assert.equal(res?.departNom, 'Lyon');
     assert.equal(res?.arriveeNom, 'Paris');
-    assert.equal(res?.peageTotal, 38.70);
+    assert.equal(res?.peageTotal, 41.30);
   });
 
   it('double le montant du péage et du carburant en cas d’Aller-Retour', () => {

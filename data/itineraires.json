@@ -1,0 +1,1151 @@
+[
+  {
+    "id": "amiens-reims",
+    "departId": "amiens",
+    "arriveeId": "reims",
+    "autoroutes": [
+      "A29",
+      "A26"
+    ],
+    "segments": [
+      {
+        "reseau": "SANEF",
+        "entree": "AMIENS EST (péage de Jules Verne)",
+        "sortie": "REIMS (péage de Courcy)"
+      }
+    ]
+  },
+  {
+    "id": "angers-tours",
+    "departId": "angers",
+    "arriveeId": "tours",
+    "autoroutes": [
+      "A85"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Angers / Tours"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-bayonne",
+    "departId": "bordeaux",
+    "arriveeId": "bayonne",
+    "autoroutes": [
+      "A63"
+    ],
+    "segments": [],
+    "estimation": {
+      "peageClasse1": 13.8,
+      "peageClasse2": 21.5,
+      "peageClasse5": 8.5,
+      "motif": "Grille Atlandes (A63) non intégrée : tarif estimé.",
+      "concessionnaires": [
+        "Atlandes",
+        "VINCI ASF"
+      ],
+      "garesPeage": [
+        "Saugnac-et-Muret",
+        "Castets",
+        "Bénesse-Maremne"
+      ]
+    },
+    "itineraireSansPeage": "D810 et routes forestières des Landes",
+    "resume": "Traversée du plateau landais par l'A63 jusqu'à l'entrée du Pays basque."
+  },
+  {
+    "id": "bordeaux-clermont-ferrand",
+    "departId": "bordeaux",
+    "arriveeId": "clermont-ferrand",
+    "autoroutes": [
+      "A89"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Bordeaux / Clermont-Ferrand"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-lyon",
+    "departId": "bordeaux",
+    "arriveeId": "lyon",
+    "autoroutes": [
+      "A89"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Bordeaux / Lyon (La Tour de Salvagny)"
+      }
+    ],
+    "noteSegments": "Tarif jusqu'à La Tour de Salvagny, porte ouest de Lyon."
+  },
+  {
+    "id": "bordeaux-marseille",
+    "departId": "bordeaux",
+    "arriveeId": "marseille",
+    "autoroutes": [
+      "A62",
+      "A61",
+      "A9",
+      "A54",
+      "A7"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Bordeaux / Marseille"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-montpellier",
+    "departId": "bordeaux",
+    "arriveeId": "montpellier",
+    "autoroutes": [
+      "A62",
+      "A61",
+      "A9"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Bordeaux / Toulouse / Montpellier"
+      }
+    ],
+    "noteSegments": "Liaison VINCI Bordeaux – Toulouse – Montpellier."
+  },
+  {
+    "id": "bordeaux-toulouse",
+    "departId": "bordeaux",
+    "arriveeId": "toulouse",
+    "autoroutes": [
+      "A62"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Toulouse nord-est / Bordeaux"
+      }
+    ],
+    "noteSegments": "Tarif jusqu'à la sortie Toulouse nord-est.",
+    "itineraireSansPeage": "D1113 et D813 le long de la Garonne via Marmande et Agen",
+    "resume": "L'A62 relie directement les deux métropoles du Sud-Ouest en moins de 2h30."
+  },
+  {
+    "id": "calais-reims",
+    "departId": "calais",
+    "arriveeId": "reims",
+    "autoroutes": [
+      "A26"
+    ],
+    "segments": [
+      {
+        "reseau": "SANEF",
+        "entree": "CALAIS (péage de Setques)",
+        "sortie": "REIMS (péage de Courcy)"
+      }
+    ]
+  },
+  {
+    "id": "clermont-ferrand-beziers",
+    "departId": "clermont-ferrand",
+    "arriveeId": "beziers",
+    "autoroutes": [
+      "A75"
+    ],
+    "segments": [],
+    "estimation": {
+      "peageClasse1": 10.1,
+      "peageClasse2": 15.8,
+      "peageClasse5": 6.2,
+      "motif": "Viaduc de Millau (Eiffage) : grille non intégrée ; l'A75 est gratuite ailleurs.",
+      "concessionnaires": [
+        "État (gratuit)",
+        "Compagnie Eiffage du Viaduc de Millau"
+      ],
+      "garesPeage": [
+        "Péage de Millau-Saint-Germain"
+      ]
+    },
+    "itineraireSansPeage": "Sortir de l'A75 avant Millau et traverser la ville de Millau pour éviter le péage du viaduc",
+    "resume": "L'autoroute A75 est ENTIÈREMENT GRATUITE sur 335 km, seul le franchissement du Viaduc de Millau est payant (10,10 € hors saison, 13,30 € en été)."
+  },
+  {
+    "id": "clermont-ferrand-bourges",
+    "departId": "clermont-ferrand",
+    "arriveeId": "bourges",
+    "autoroutes": [
+      "A71"
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "entree": "GERZAT-VILLE",
+        "sortie": "BOURGES (LIM.CONC.)"
+      }
+    ]
+  },
+  {
+    "id": "dijon-besancon",
+    "departId": "dijon",
+    "arriveeId": "besancon",
+    "autoroutes": [
+      "A39",
+      "A36"
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "entree": "DIJON-CRIMOLOIS",
+        "sortie": "BESANCON OUEST"
+      }
+    ]
+  },
+  {
+    "id": "dijon-lyon",
+    "departId": "dijon",
+    "arriveeId": "lyon",
+    "autoroutes": [
+      "A6",
+      "A31"
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "entree": "VILLEFRANCHE-LIMAS",
+        "sortie": "DIJON SUD"
+      }
+    ],
+    "noteSegments": "Tarif entre Villefranche-Limas (Lyon) et la sortie Dijon-Sud."
+  },
+  {
+    "id": "dijon-marseille",
+    "departId": "dijon",
+    "arriveeId": "marseille",
+    "autoroutes": [
+      "A6",
+      "A7"
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "entree": "VILLEFRANCHE-LIMAS",
+        "sortie": "DIJON SUD"
+      },
+      {
+        "reseau": "VINCI",
+        "liaison": "Lyon / Marseille - Aix"
+      }
+    ],
+    "noteSegments": "Jonction à Lyon : la traversée de l'agglomération lyonnaise est sans péage entre les deux tarifs. Tarif jusqu'à Aix-en-Provence ; la liaison Aix-en-Provence – Marseille est gratuite."
+  },
+  {
+    "id": "dijon-montpellier",
+    "departId": "dijon",
+    "arriveeId": "montpellier",
+    "autoroutes": [
+      "A6",
+      "A7",
+      "A9"
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "entree": "VILLEFRANCHE-LIMAS",
+        "sortie": "DIJON SUD"
+      },
+      {
+        "reseau": "VINCI",
+        "liaison": "Lyon / Montpellier"
+      }
+    ],
+    "noteSegments": "Jonction à Lyon : la traversée de l'agglomération lyonnaise est sans péage entre les deux tarifs."
+  },
+  {
+    "id": "grenoble-chambery",
+    "departId": "grenoble",
+    "arriveeId": "chambery",
+    "autoroutes": [
+      "A41"
+    ],
+    "segments": [
+      {
+        "reseau": "AREA",
+        "entree": "CROLLES BARRIERE",
+        "sortie": "CHIGNIN BARRIERE"
+      }
+    ],
+    "noteSegments": "Tarif de la barrière de Crolles à celle de Chignin (A41)."
+  },
+  {
+    "id": "lille-amiens",
+    "departId": "lille",
+    "arriveeId": "amiens",
+    "autoroutes": [
+      "A1",
+      "A29"
+    ],
+    "segments": [
+      {
+        "reseau": "SANEF",
+        "entree": "LILLE / DOURGES (péage de Fresnes)",
+        "sortie": "AMIENS EST (péage de Jules Verne)"
+      }
+    ],
+    "noteSegments": "Par l'A1 puis l'A29 (Péronne) ; un itinéraire par routes nationales via Arras et Doullens est gratuit."
+  },
+  {
+    "id": "lille-reims",
+    "departId": "lille",
+    "arriveeId": "reims",
+    "autoroutes": [
+      "A1",
+      "A26"
+    ],
+    "segments": [
+      {
+        "reseau": "SANEF",
+        "entree": "LILLE / DOURGES (péage de Fresnes)",
+        "sortie": "REIMS (péage de Courcy)"
+      }
+    ]
+  },
+  {
+    "id": "lyon-besancon",
+    "departId": "lyon",
+    "arriveeId": "besancon",
+    "autoroutes": [
+      "A42",
+      "A39",
+      "A36"
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "entree": "BEYNOST",
+        "sortie": "BESANCON OUEST"
+      }
+    ]
+  },
+  {
+    "id": "lyon-chambery",
+    "departId": "lyon",
+    "arriveeId": "chambery",
+    "autoroutes": [
+      "A43"
+    ],
+    "segments": [
+      {
+        "reseau": "AREA",
+        "entree": "ST QUENTIN FAL. BARRIERE",
+        "sortie": "CHAMBERY NORD"
+      }
+    ]
+  },
+  {
+    "id": "lyon-chamonix",
+    "departId": "lyon",
+    "arriveeId": "chamonix",
+    "autoroutes": [
+      "A43",
+      "A41",
+      "A40"
+    ],
+    "segments": [],
+    "estimation": {
+      "peageClasse1": 22.8,
+      "peageClasse2": 35.6,
+      "peageClasse5": 13.9,
+      "motif": "Grille ATMB (A40, Mont-Blanc) non intégrée : tarif estimé.",
+      "concessionnaires": [
+        "AREA",
+        "ATMB"
+      ],
+      "garesPeage": [
+        "Chambéry",
+        "Nangy",
+        "Passy"
+      ]
+    },
+    "itineraireSansPeage": "D1508 et D1205 le long de la vallée de l'Arve",
+    "resume": "Autoroute des Titans (A40) au cœur du massif du Mont-Blanc. Attention : le Tunnel du Mont-Blanc fait l'objet d'un péage distinct (environ 55 €)."
+  },
+  {
+    "id": "lyon-geneve",
+    "departId": "lyon",
+    "arriveeId": "geneve",
+    "autoroutes": [
+      "A42",
+      "A40"
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "entree": "BEYNOST",
+        "sortie": "VIRY"
+      }
+    ],
+    "noteSegments": "Tarif jusqu'à Viry, dernière gare avant la frontière suisse (vignette suisse ensuite).",
+    "itineraireSansPeage": "D1084 via Bellegarde-sur-Valserine",
+    "resume": "L'A40 (Autoroute des Titans) traverse le Jura pour rejoindre la Suisse. Rappel : la vignette autoroutière suisse (40 CHF) est obligatoire pour rouler sur les autoroutes suisses."
+  },
+  {
+    "id": "lyon-grenoble",
+    "departId": "lyon",
+    "arriveeId": "grenoble",
+    "autoroutes": [
+      "A43",
+      "A48"
+    ],
+    "segments": [
+      {
+        "reseau": "AREA",
+        "entree": "ST QUENTIN FAL. BARRIERE",
+        "sortie": "VOREPPE BARRIERE"
+      }
+    ],
+    "itineraireSansPeage": "D1085 via Bourgoin-Jallieu",
+    "resume": "Liaison alpine rapide par l'A43 puis l'A48 vers la préfecture de l'Isère."
+  },
+  {
+    "id": "lyon-marseille",
+    "departId": "lyon",
+    "arriveeId": "marseille",
+    "autoroutes": [
+      "A7"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Lyon / Marseille - Aix"
+      }
+    ],
+    "noteSegments": "Tarif jusqu'à Aix-en-Provence ; la liaison Aix-en-Provence – Marseille est gratuite.",
+    "itineraireSansPeage": "N7 le long du Rhône via Valence et Montélimar",
+    "resume": "Descente directe de la vallée du Rhône par l'A7 jusqu'à Aix-en-Provence et Marseille."
+  },
+  {
+    "id": "lyon-montpellier",
+    "departId": "lyon",
+    "arriveeId": "montpellier",
+    "autoroutes": [
+      "A7",
+      "A9"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Lyon / Montpellier"
+      }
+    ],
+    "itineraireSansPeage": "N7 jusqu'à Orange puis N100 et N113",
+    "resume": "A7 jusqu'à Orange puis bifurcation sur l'A9 (La Languedocienne) vers Nîmes et Montpellier."
+  },
+  {
+    "id": "lyon-nice",
+    "departId": "lyon",
+    "arriveeId": "nice",
+    "autoroutes": [
+      "A7",
+      "A8"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Lyon / Marseille - Aix"
+      },
+      {
+        "reseau": "VINCI",
+        "liaison": "Aix / Nice"
+      }
+    ],
+    "noteSegments": "Jonction à Aix-en-Provence entre l'A7 et l'A8."
+  },
+  {
+    "id": "lyon-toulouse",
+    "departId": "lyon",
+    "arriveeId": "toulouse",
+    "autoroutes": [
+      "A7",
+      "A9",
+      "A61"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Lyon / Montpellier"
+      },
+      {
+        "reseau": "VINCI",
+        "liaison": "Montpellier / Toulouse sud-ouest"
+      }
+    ],
+    "noteSegments": "Jonction à Montpellier : les deux liaisons VINCI se rejoignent sur l'A9. Tarif jusqu'à la sortie Toulouse sud-ouest."
+  },
+  {
+    "id": "marseille-nice",
+    "departId": "marseille",
+    "arriveeId": "nice",
+    "autoroutes": [
+      "A8"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Aix / Nice"
+      }
+    ],
+    "noteSegments": "Tarif depuis Aix-en-Provence ; la liaison Marseille – Aix-en-Provence est gratuite.",
+    "itineraireSansPeage": "DN7 (ancienne Route Nationale 7) via Brignoles",
+    "resume": "L'autoroute de la Côte d'Azur A8 est un péage ouvert comportant plusieurs barrières successives (La Barque, Le Muy, Fréjus, Antibes)."
+  },
+  {
+    "id": "nantes-angers",
+    "departId": "nantes",
+    "arriveeId": "angers",
+    "autoroutes": [
+      "A11"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Nantes / Angers"
+      }
+    ]
+  },
+  {
+    "id": "nantes-bordeaux",
+    "departId": "nantes",
+    "arriveeId": "bordeaux",
+    "autoroutes": [
+      "A83",
+      "A10"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Nantes / Bordeaux"
+      }
+    ]
+  },
+  {
+    "id": "nantes-tours",
+    "departId": "nantes",
+    "arriveeId": "tours",
+    "autoroutes": [
+      "A11",
+      "A85"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Nantes / Angers"
+      },
+      {
+        "reseau": "VINCI",
+        "liaison": "Angers / Tours"
+      }
+    ],
+    "noteSegments": "Jonction à Angers : les deux liaisons VINCI se rejoignent à Angers."
+  },
+  {
+    "id": "paris-amiens",
+    "departId": "paris",
+    "arriveeId": "amiens",
+    "autoroutes": [
+      "A16"
+    ],
+    "segments": [
+      {
+        "reseau": "SANEF",
+        "entree": "L'ISLE-ADAM (péage d'Amblainville)",
+        "sortie": "AMIENS SUD (péage de Dury)"
+      }
+    ]
+  },
+  {
+    "id": "paris-angers",
+    "departId": "paris",
+    "arriveeId": "angers",
+    "autoroutes": [
+      "A11"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Paris (La Folie-Bessin) / Angers (Corzé)"
+      }
+    ],
+    "noteSegments": "Tarif jusqu'à la sortie Angers (Corzé)."
+  },
+  {
+    "id": "paris-besancon",
+    "departId": "paris",
+    "arriveeId": "besancon",
+    "autoroutes": [
+      "A6",
+      "A36"
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "entree": "FLEURY-EN-BIERE",
+        "sortie": "BESANCON OUEST"
+      }
+    ]
+  },
+  {
+    "id": "paris-bordeaux",
+    "departId": "paris",
+    "arriveeId": "bordeaux",
+    "autoroutes": [
+      "A10"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Paris (La Folie-Bessin) / Bordeaux (Virsac)"
+      }
+    ],
+    "noteSegments": "Tarif jusqu'à la barrière de Virsac, dernière barrière avant Bordeaux.",
+    "itineraireSansPeage": "N10 gratuite à 2x2 voies de Poitiers à Bordeaux",
+    "resume": "L'autoroute A10 traverse le Val de Loire et le Poitou. Possibilité de quitter l'A10 à Poitiers pour emprunter la N10 gratuite à 2x2 voies jusqu'à Bordeaux et économiser une vingtaine d'euros."
+  },
+  {
+    "id": "paris-bourges",
+    "departId": "paris",
+    "arriveeId": "bourges",
+    "autoroutes": [
+      "A10",
+      "A71"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Paris (La Folie-Bessin) / Bourges"
+      }
+    ]
+  },
+  {
+    "id": "paris-caen",
+    "departId": "paris",
+    "arriveeId": "caen",
+    "autoroutes": [
+      "A13"
+    ],
+    "segments": [],
+    "estimation": {
+      "peageClasse1": 16.8,
+      "peageClasse2": 26.4,
+      "peageClasse5": 10.4,
+      "motif": "Grille SAPN (A13) non intégrée : tarif estimé.",
+      "concessionnaires": [
+        "Sanef / SAPN"
+      ],
+      "garesPeage": [
+        "Portiques sans barrière A13"
+      ]
+    },
+    "fluxLibre": true,
+    "fluxLibreDetails": "L'axe A13 est converti en flux libre. Vos passages sont photographiés sous les portiques sans barrière.",
+    "itineraireSansPeage": "N13 gratuite via Évreux",
+    "resume": "Accès direct à la capitale bas-normande sans barrière de péage grâce aux portiques électroniques de l'A13."
+  },
+  {
+    "id": "paris-calais",
+    "departId": "paris",
+    "arriveeId": "calais",
+    "autoroutes": [
+      "A1",
+      "A26"
+    ],
+    "segments": [
+      {
+        "reseau": "SANEF",
+        "entree": "PARIS / ROISSY (péage de Chamant)",
+        "sortie": "CALAIS (péage de Setques)"
+      }
+    ]
+  },
+  {
+    "id": "paris-chambery",
+    "departId": "paris",
+    "arriveeId": "chambery",
+    "autoroutes": [
+      "A6",
+      "A43"
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "entree": "FLEURY-EN-BIERE",
+        "sortie": "VILLEFRANCHE-LIMAS"
+      },
+      {
+        "reseau": "AREA",
+        "entree": "ST QUENTIN FAL. BARRIERE",
+        "sortie": "CHAMBERY NORD"
+      }
+    ],
+    "noteSegments": "Jonction à Lyon : le tarif APRR s'arrête à Villefranche-Limas et le tarif AREA commence à Saint-Quentin-Fallavier ; la traversée de l'agglomération lyonnaise est sans péage."
+  },
+  {
+    "id": "paris-clermont-ferrand",
+    "departId": "paris",
+    "arriveeId": "clermont-ferrand",
+    "autoroutes": [
+      "A10",
+      "A71"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Paris (La Folie-Bessin) / Orléans-nord"
+      },
+      {
+        "reseau": "APRR",
+        "entree": "ORLEANS-NORD",
+        "sortie": "GERZAT-VILLE"
+      }
+    ],
+    "noteSegments": "Somme du tarif VINCI jusqu'à Orléans-nord et du tarif de l'A71 publié par APRR d'Orléans-nord à Clermont-Ferrand (Gerzat).",
+    "itineraireSansPeage": "N7 via Nevers et Moulins",
+    "resume": "A10 jusqu'à Orléans puis A71 à travers la Sologne et le Bourbonnais jusqu'aux volcans d'Auvergne."
+  },
+  {
+    "id": "paris-deauville",
+    "departId": "paris",
+    "arriveeId": "deauville",
+    "autoroutes": [
+      "A13",
+      "A132"
+    ],
+    "segments": [],
+    "estimation": {
+      "peageClasse1": 15.2,
+      "peageClasse2": 23.9,
+      "peageClasse5": 9.4,
+      "motif": "Grille SAPN (A13, A132) non intégrée : tarif estimé.",
+      "concessionnaires": [
+        "Sanef / SAPN"
+      ],
+      "garesPeage": [
+        "Portiques de flux libre de Buchelay, Heudebouville, Beuzeville"
+      ]
+    },
+    "fluxLibre": true,
+    "fluxLibreDetails": "ATTENTION : l'A13 est en péage en FLUX LIBRE (sans barrière physique). Vous devez régler votre péage sous 72h sur sanef.com ou avec un badge de télépéage.",
+    "itineraireSansPeage": "N13 et D613 via Évreux et Lisieux",
+    "resume": "L'autoroute de Normandie A13 ne comporte plus aucune barrière d'arrêt depuis fin 2024. Le paiement doit être effectué en ligne ou par badge télépéage."
+  },
+  {
+    "id": "paris-dijon",
+    "departId": "paris",
+    "arriveeId": "dijon",
+    "autoroutes": [
+      "A6",
+      "A38"
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "entree": "FLEURY-EN-BIERE",
+        "sortie": "POUILLY-EN-AUXOIS"
+      }
+    ],
+    "noteSegments": "Sortie à Pouilly-en-Auxois ; l'A38 jusqu'à Dijon est gratuite."
+  },
+  {
+    "id": "paris-grenoble",
+    "departId": "paris",
+    "arriveeId": "grenoble",
+    "autoroutes": [
+      "A6",
+      "A43",
+      "A48"
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "entree": "FLEURY-EN-BIERE",
+        "sortie": "VILLEFRANCHE-LIMAS"
+      },
+      {
+        "reseau": "AREA",
+        "entree": "ST QUENTIN FAL. BARRIERE",
+        "sortie": "VOREPPE BARRIERE"
+      }
+    ],
+    "noteSegments": "Jonction à Lyon : le tarif APRR s'arrête à Villefranche-Limas et le tarif AREA commence à Saint-Quentin-Fallavier ; la traversée de l'agglomération lyonnaise est sans péage."
+  },
+  {
+    "id": "paris-le-mans",
+    "departId": "paris",
+    "arriveeId": "le-mans",
+    "autoroutes": [
+      "A11"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Paris (La Folie-Bessin) / Le Mans-nord"
+      }
+    ],
+    "noteSegments": "Tarif jusqu'à la sortie Le Mans-nord."
+  },
+  {
+    "id": "paris-lille",
+    "departId": "paris",
+    "arriveeId": "lille",
+    "autoroutes": [
+      "A1"
+    ],
+    "segments": [
+      {
+        "reseau": "SANEF",
+        "entree": "PARIS / ROISSY (péage de Chamant)",
+        "sortie": "LILLE / DOURGES (péage de Fresnes)"
+      }
+    ],
+    "itineraireSansPeage": "D1017 (ancienne N17) via Senlis et Péronne",
+    "resume": "Trajet très rapide par l'A1. La section finale entre Arras et Lille est entièrement gratuite."
+  },
+  {
+    "id": "paris-lyon",
+    "departId": "paris",
+    "arriveeId": "lyon",
+    "autoroutes": [
+      "A6"
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "entree": "FLEURY-EN-BIERE",
+        "sortie": "VILLEFRANCHE-LIMAS"
+      }
+    ],
+    "itineraireSansPeage": "N6 et D906 via Auxerre, Chalon-sur-Saône et Mâcon",
+    "resume": "L'axe majeur de l'Autoroute du Soleil (A6). Le péage principal est réglé à la barrière de Villefranche-sur-Saône."
+  },
+  {
+    "id": "paris-marseille",
+    "departId": "paris",
+    "arriveeId": "marseille",
+    "autoroutes": [
+      "A6",
+      "A7"
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "entree": "FLEURY-EN-BIERE",
+        "sortie": "VILLEFRANCHE-LIMAS"
+      },
+      {
+        "reseau": "VINCI",
+        "liaison": "Lyon / Marseille - Aix"
+      }
+    ],
+    "noteSegments": "Jonction à Lyon : la traversée de l'agglomération lyonnaise est sans péage entre les deux tarifs. Tarif jusqu'à Aix-en-Provence ; la liaison Aix-en-Provence – Marseille est gratuite.",
+    "itineraireSansPeage": "N6 jusqu'à Lyon puis N7 le long du Rhône",
+    "resume": "La grande liaison Paris-Méditerranée cumule l'A6 jusqu'à Lyon puis l'A7 jusqu'à Marseille. En été, prévoir des ralentissements importants dans la vallée du Rhône."
+  },
+  {
+    "id": "paris-metz",
+    "departId": "paris",
+    "arriveeId": "metz",
+    "autoroutes": [
+      "A4"
+    ],
+    "segments": [
+      {
+        "reseau": "SANEF",
+        "entree": "PARIS / NOISY-LE-GRAND (péage de Coutevroult)",
+        "sortie": "METZ (A31)"
+      }
+    ]
+  },
+  {
+    "id": "paris-montpellier",
+    "departId": "paris",
+    "arriveeId": "montpellier",
+    "autoroutes": [
+      "A6",
+      "A7",
+      "A9"
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "entree": "FLEURY-EN-BIERE",
+        "sortie": "VILLEFRANCHE-LIMAS"
+      },
+      {
+        "reseau": "VINCI",
+        "liaison": "Lyon / Montpellier"
+      }
+    ],
+    "noteSegments": "Jonction à Lyon : la traversée de l'agglomération lyonnaise est sans péage entre les deux tarifs."
+  },
+  {
+    "id": "paris-nantes",
+    "departId": "paris",
+    "arriveeId": "nantes",
+    "autoroutes": [
+      "A11"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Paris (La Folie-Bessin) / Nantes"
+      }
+    ],
+    "itineraireSansPeage": "D923 et N23 via Chartres et Le Mans",
+    "resume": "L'autoroute Océane (A11) dessert Chartres, Le Mans et Angers avant de rejoindre la métropole nantaise."
+  },
+  {
+    "id": "paris-nice",
+    "departId": "paris",
+    "arriveeId": "nice",
+    "autoroutes": [
+      "A6",
+      "A7",
+      "A8"
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "entree": "FLEURY-EN-BIERE",
+        "sortie": "VILLEFRANCHE-LIMAS"
+      },
+      {
+        "reseau": "VINCI",
+        "liaison": "Lyon / Marseille - Aix"
+      },
+      {
+        "reseau": "VINCI",
+        "liaison": "Aix / Nice"
+      }
+    ],
+    "noteSegments": "Jonction à Lyon : la traversée de l'agglomération lyonnaise est sans péage entre les deux tarifs. Jonction à Aix-en-Provence entre l'A7 et l'A8."
+  },
+  {
+    "id": "paris-orleans",
+    "departId": "paris",
+    "arriveeId": "orleans",
+    "autoroutes": [
+      "A10"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Paris (La Folie-Bessin) / Orléans-nord"
+      }
+    ],
+    "noteSegments": "Tarif jusqu'à la sortie Orléans-nord.",
+    "itineraireSansPeage": "N20 gratuite à 2x2 voies de Paris à Orléans",
+    "resume": "La N20 constitue une alternative directe et gratuite de qualité pour relier Paris à Orléans."
+  },
+  {
+    "id": "paris-poitiers",
+    "departId": "paris",
+    "arriveeId": "poitiers",
+    "autoroutes": [
+      "A10"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Paris (La Folie-Bessin) / Poitiers-sud"
+      }
+    ],
+    "noteSegments": "Tarif jusqu'à la sortie Poitiers-sud."
+  },
+  {
+    "id": "paris-reims",
+    "departId": "paris",
+    "arriveeId": "reims",
+    "autoroutes": [
+      "A4"
+    ],
+    "segments": [
+      {
+        "reseau": "SANEF",
+        "entree": "PARIS / NOISY-LE-GRAND (péage de Coutevroult)",
+        "sortie": "REIMS OUEST (péage de Thillois) N°22"
+      }
+    ],
+    "itineraireSansPeage": "N3 et D1003 via Meaux et Château-Thierry",
+    "resume": "Accès direct à la capitale de la Champagne par l'A4."
+  },
+  {
+    "id": "paris-rennes",
+    "departId": "paris",
+    "arriveeId": "rennes",
+    "autoroutes": [
+      "A11",
+      "A81"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Paris (La Folie-Bessin) / La Gravelle (Vitré)"
+      }
+    ],
+    "noteSegments": "Tarif jusqu'à La Gravelle (Vitré), dernière barrière avant Rennes.",
+    "itineraireSansPeage": "N12 gratuite à 2x2 voies via Dreux, Alençon et Fougères",
+    "resume": "A11 jusqu'au Mans puis A81 jusqu'à La Gravelle. Dès l'entrée en Bretagne, l'ensemble du réseau routier et autoroutier est 100 % gratuit."
+  },
+  {
+    "id": "paris-rouen",
+    "departId": "paris",
+    "arriveeId": "rouen",
+    "autoroutes": [
+      "A13"
+    ],
+    "segments": [],
+    "estimation": {
+      "peageClasse1": 8.7,
+      "peageClasse2": 13.6,
+      "peageClasse5": 5.4,
+      "motif": "Grille SAPN (A13) non intégrée : tarif estimé.",
+      "concessionnaires": [
+        "Sanef / SAPN"
+      ],
+      "garesPeage": [
+        "Portiques flux libre de Buchelay et Heudebouville"
+      ]
+    },
+    "fluxLibre": true,
+    "fluxLibreDetails": "A13 en flux libre : pas d'arrêt aux barrières. Paiement sous 72h obligatoire.",
+    "itineraireSansPeage": "N14 par le Vexin via Cergy et Magny-en-Vexin (100% gratuit)",
+    "resume": "Trajet sous portiques flux libre. L'alternative par la N14 est très rapide et entièrement gratuite."
+  },
+  {
+    "id": "paris-strasbourg",
+    "departId": "paris",
+    "arriveeId": "strasbourg",
+    "autoroutes": [
+      "A4"
+    ],
+    "segments": [
+      {
+        "reseau": "SANEF",
+        "entree": "PARIS / NOISY-LE-GRAND (péage de Coutevroult)",
+        "sortie": "STRASBOURG (péage de Schwindratzheim)"
+      }
+    ],
+    "itineraireSansPeage": "N4 gratuite à 2x2 voies via Saint-Dizier et Nancy",
+    "resume": "Liaison directe par l'A4. L'alternative par la N4 est très populaire pour économiser l'intégralité du péage."
+  },
+  {
+    "id": "paris-toulouse",
+    "departId": "paris",
+    "arriveeId": "toulouse",
+    "autoroutes": [
+      "A10",
+      "A71",
+      "A20",
+      "A62"
+    ],
+    "segments": [],
+    "estimation": {
+      "peageClasse1": 42.4,
+      "peageClasse2": 66.3,
+      "peageClasse5": 26.1,
+      "motif": "Sections VINCI de l'A20 hors des liaisons publiées : tarif estimé.",
+      "concessionnaires": [
+        "Cofiroute",
+        "APRR",
+        "VINCI ASF"
+      ],
+      "garesPeage": [
+        "Saint-Arnoult",
+        "Gignac",
+        "Toulouse-Nord"
+      ]
+    },
+    "itineraireSansPeage": "Profiter des 270 km gratuits de l'A20 de Vierzon à Brive",
+    "resume": "L'un des trajets les plus avantageux de France grâce à la gratuité de la majeure partie de l'autoroute A20 (L'Occitane)."
+  },
+  {
+    "id": "paris-tours",
+    "departId": "paris",
+    "arriveeId": "tours",
+    "autoroutes": [
+      "A10"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Paris (La Folie-Bessin) / Tours-centre"
+      }
+    ],
+    "noteSegments": "Tarif jusqu'à la sortie Tours-centre.",
+    "itineraireSansPeage": "N10 et D910 via Châteaudun et Vendôme",
+    "resume": "Trajet fluide par l'A10 reliant Paris au cœur des Châteaux de la Loire."
+  },
+  {
+    "id": "toulouse-montpellier",
+    "departId": "toulouse",
+    "arriveeId": "montpellier",
+    "autoroutes": [
+      "A61",
+      "A9"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Montpellier / Toulouse sud-ouest"
+      }
+    ],
+    "noteSegments": "Tarif jusqu'à la sortie Toulouse sud-ouest.",
+    "itineraireSansPeage": "D8113 et N113 via Carcassonne et Béziers",
+    "resume": "A61 via Carcassonne puis A9 à partir de Narbonne le long du littoral languedocien."
+  },
+  {
+    "id": "toulouse-perpignan",
+    "departId": "toulouse",
+    "arriveeId": "perpignan",
+    "autoroutes": [
+      "A61",
+      "A9"
+    ],
+    "segments": [],
+    "estimation": {
+      "peageClasse1": 21.6,
+      "peageClasse2": 33.7,
+      "peageClasse5": 13.2,
+      "motif": "Aucune liaison VINCI publiée jusqu'à Perpignan : tarif estimé.",
+      "concessionnaires": [
+        "VINCI Autoroutes (ASF)"
+      ],
+      "garesPeage": [
+        "Toulouse-Sud",
+        "Perpignan-Nord"
+      ]
+    },
+    "itineraireSansPeage": "D8113 et D6009",
+    "resume": "Accès rapide aux plages catalanes et à l'Espagne via l'A61 et l'A9."
+  },
+  {
+    "id": "tours-bordeaux",
+    "departId": "tours",
+    "arriveeId": "bordeaux",
+    "autoroutes": [
+      "A10"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Tours Centre (Sorigny) / Bordeaux (Virsac)"
+      }
+    ],
+    "noteSegments": "Tarif entre Tours Centre (Sorigny) et la barrière de Virsac, dernière barrière avant Bordeaux."
+  }
+]

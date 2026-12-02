@@ -33,5 +33,11 @@
   { "id": "valence", "nom": "Valence", "departement": "26", "region": "Auvergne-Rhône-Alpes", "lat": 44.9334, "lng": 4.8924 },
   { "id": "bourges", "nom": "Bourges", "departement": "18", "region": "Centre-Val de Loire", "lat": 47.0810, "lng": 2.3988 },
   { "id": "deauville", "nom": "Deauville", "departement": "14", "region": "Normandie", "lat": 49.3601, "lng": 0.0760 },
-  { "id": "chamonix", "nom": "Chamonix", "departement": "74", "region": "Auvergne-Rhône-Alpes", "lat": 45.9237, "lng": 6.8694 }
+  { "id": "chamonix", "nom": "Chamonix", "departement": "74", "region": "Auvergne-Rhône-Alpes", "lat": 45.9237, "lng": 6.8694 },
+  { "id": "angers", "nom": "Angers", "departement": "49", "region": "Pays de la Loire", "lat": 47.4784, "lng": -0.5632 },
+  { "id": "le-mans", "nom": "Le Mans", "departement": "72", "region": "Pays de la Loire", "lat": 48.0061, "lng": 0.1996 },
+  { "id": "amiens", "nom": "Amiens", "departement": "80", "region": "Hauts-de-France", "lat": 49.8941, "lng": 2.2958 },
+  { "id": "calais", "nom": "Calais", "departement": "62", "region": "Hauts-de-France", "lat": 50.9513, "lng": 1.8587 },
+  { "id": "geneve", "nom": "Genève", "departement": "GE", "region": "Suisse (frontière)", "lat": 46.2044, "lng": 6.1432 },
+  { "id": "beziers", "nom": "Béziers", "departement": "34", "region": "Occitanie", "lat": 43.3441, "lng": 3.2190 }
 ]

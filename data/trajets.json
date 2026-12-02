@@ -1,345 +1,93 @@
 [
   {
-    "id": "paris-lyon",
-    "departId": "paris",
-    "arriveeId": "lyon",
-    "departNom": "Paris",
-    "arriveeNom": "Lyon",
-    "distanceKm": 465,
-    "dureeAutorouteMinutes": 270,
-    "dureeSansPeageMinutes": 430,
-    "peageClasse1": 38.70,
-    "peageClasse2": 60.10,
-    "peageClasse5": 23.40,
-    "autoroutes": ["A6"],
-    "concessionnaires": ["APRR"],
+    "id": "amiens-reims",
+    "departId": "amiens",
+    "arriveeId": "reims",
+    "departNom": "Amiens",
+    "arriveeNom": "Reims",
+    "distanceKm": 180,
+    "dureeAutorouteMinutes": 98,
+    "dureeSansPeageMinutes": 159,
+    "carburantEstimeL": 12.2,
+    "peageClasse1": 14.8,
+    "peageClasse2": 23.1,
+    "peageClasse5": 9,
+    "autoroutes": [
+      "A29",
+      "A26"
+    ],
+    "concessionnaires": [
+      "Sanef"
+    ],
     "fluxLibre": false,
-    "garesPeage": ["Fleury-en-Bière", "Villefranche-Limas"],
-    "itineraireSansPeage": "N6 et D906 via Auxerre, Chalon-sur-Saône et Mâcon",
-    "carburantEstimeL": 32,
-    "resume": "L'axe majeur de l'Autoroute du Soleil (A6). Le péage principal est réglé à la barrière de Villefranche-sur-Saône."
+    "garesPeage": [
+      "AMIENS EST (péage de Jules Verne)",
+      "REIMS (péage de Courcy)"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Amiens à Reims par A29, A26, réseau Sanef. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "SANEF",
+        "document": "Brochure « Tarifs de péage 2026 » Sanef",
+        "url": "https://www.autoroutes.sanef.com/fr/grilles-tarifs-de-peage",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "SANEF",
+        "libelle": "AMIENS EST (péage de Jules Verne) → REIMS (péage de Courcy)",
+        "classe1": 14.8,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null
   },
   {
-    "id": "paris-bordeaux",
-    "departId": "paris",
-    "arriveeId": "bordeaux",
-    "departNom": "Paris",
-    "arriveeNom": "Bordeaux",
-    "distanceKm": 585,
-    "dureeAutorouteMinutes": 335,
-    "dureeSansPeageMinutes": 510,
-    "peageClasse1": 61.40,
-    "peageClasse2": 95.80,
-    "peageClasse5": 37.80,
-    "autoroutes": ["A10"],
-    "concessionnaires": ["Cofiroute", "VINCI ASF"],
-    "fluxLibre": false,
-    "garesPeage": ["Saint-Arnoult-en-Yvelines", "Monnaie", "Virsac"],
-    "itineraireSansPeage": "N10 gratuite à 2x2 voies de Poitiers à Bordeaux",
-    "carburantEstimeL": 41,
-    "resume": "L'autoroute A10 traverse le Val de Loire et le Poitou. Possibilité de quitter l'A10 à Poitiers pour emprunter la N10 gratuite à 2x2 voies jusqu'à Bordeaux et économiser plus de 25 €."
-  },
-  {
-    "id": "paris-marseille",
-    "departId": "paris",
-    "arriveeId": "marseille",
-    "departNom": "Paris",
-    "arriveeNom": "Marseille",
-    "distanceKm": 775,
-    "dureeAutorouteMinutes": 445,
-    "dureeSansPeageMinutes": 730,
-    "peageClasse1": 68.20,
-    "peageClasse2": 106.50,
-    "peageClasse5": 41.50,
-    "autoroutes": ["A6", "A7"],
-    "concessionnaires": ["APRR", "VINCI ASF"],
-    "fluxLibre": false,
-    "garesPeage": ["Fleury-en-Bière", "Villefranche", "Vienne", "Lançon-de-Provence"],
-    "itineraireSansPeage": "N6 jusqu'à Lyon puis N7 le long du Rhône",
-    "carburantEstimeL": 54,
-    "resume": "La grande liaison Paris-Méditerranée cumule l'A6 jusqu'à Lyon puis l'A7 jusqu'à Marseille. En été, prévoir des ralentissements importants dans la vallée du Rhône."
-  },
-  {
-    "id": "paris-lille",
-    "departId": "paris",
-    "arriveeId": "lille",
-    "departNom": "Paris",
-    "arriveeNom": "Lille",
-    "distanceKm": 220,
-    "dureeAutorouteMinutes": 135,
-    "dureeSansPeageMinutes": 220,
-    "peageClasse1": 18.10,
-    "peageClasse2": 27.60,
-    "peageClasse5": 10.90,
-    "autoroutes": ["A1"],
-    "concessionnaires": ["Sanef"],
-    "fluxLibre": false,
-    "garesPeage": ["Chamant", "Fresnes-lès-Montauban"],
-    "itineraireSansPeage": "D1017 (ancienne N17) via Senlis et Péronne",
-    "carburantEstimeL": 16,
-    "resume": "Trajet très rapide par l'A1. La section finale entre Arras et Lille est entièrement gratuite."
-  },
-  {
-    "id": "paris-nantes",
-    "departId": "paris",
-    "arriveeId": "nantes",
-    "departNom": "Paris",
-    "arriveeNom": "Nantes",
-    "distanceKm": 385,
-    "dureeAutorouteMinutes": 225,
-    "dureeSansPeageMinutes": 360,
-    "peageClasse1": 42.10,
-    "peageClasse2": 65.40,
-    "peageClasse5": 25.80,
-    "autoroutes": ["A11"],
-    "concessionnaires": ["Cofiroute", "VINCI ASF"],
-    "fluxLibre": false,
-    "garesPeage": ["Saint-Arnoult", "La Gravelle", "Ancenis"],
-    "itineraireSansPeage": "D923 et N23 via Chartres et Le Mans",
-    "carburantEstimeL": 27,
-    "resume": "L'autoroute Océane (A11) dessert Chartres, Le Mans et Angers avant de rejoindre la métropole nantaise."
-  },
-  {
-    "id": "paris-rennes",
-    "departId": "paris",
-    "arriveeId": "rennes",
-    "departNom": "Paris",
-    "arriveeNom": "Rennes",
-    "distanceKm": 350,
-    "dureeAutorouteMinutes": 210,
-    "dureeSansPeageMinutes": 330,
-    "peageClasse1": 33.90,
-    "peageClasse2": 52.60,
-    "peageClasse5": 20.80,
-    "autoroutes": ["A11", "A81"],
-    "concessionnaires": ["Cofiroute", "VINCI ASF"],
-    "fluxLibre": false,
-    "garesPeage": ["Saint-Arnoult", "La Gravelle"],
-    "itineraireSansPeage": "N12 gratuite à 2x2 voies via Dreux, Alençon et Fougères",
-    "carburantEstimeL": 25,
-    "resume": "A11 jusqu'au Mans puis A81 jusqu'à La Gravelle. Dès l'entrée en Bretagne, l'ensemble du réseau routier et autoroutier est 100 % gratuit."
-  },
-  {
-    "id": "paris-strasbourg",
-    "departId": "paris",
-    "arriveeId": "strasbourg",
-    "departNom": "Paris",
-    "arriveeNom": "Strasbourg",
-    "distanceKm": 490,
-    "dureeAutorouteMinutes": 280,
-    "dureeSansPeageMinutes": 450,
-    "peageClasse1": 44.50,
-    "peageClasse2": 69.20,
-    "peageClasse5": 27.10,
-    "autoroutes": ["A4"],
-    "concessionnaires": ["Sanef"],
-    "fluxLibre": false,
-    "garesPeage": ["Montévrain", "Beaumont", "Schwindratzheim"],
-    "itineraireSansPeage": "N4 gratuite à 2x2 voies via Saint-Dizier et Nancy",
-    "carburantEstimeL": 34,
-    "resume": "Liaison directe par l'A4. L'alternative par la N4 est très populaire pour économiser l'intégralité du péage de 44,50 €."
-  },
-  {
-    "id": "paris-deauville",
-    "departId": "paris",
-    "arriveeId": "deauville",
-    "departNom": "Paris",
-    "arriveeNom": "Deauville",
-    "distanceKm": 200,
-    "dureeAutorouteMinutes": 130,
-    "dureeSansPeageMinutes": 210,
-    "peageClasse1": 15.20,
-    "peageClasse2": 23.90,
-    "peageClasse5": 9.40,
-    "autoroutes": ["A13", "A132"],
-    "concessionnaires": ["Sanef / SAPN"],
-    "fluxLibre": true,
-    "fluxLibreDetails": "ATTENTION : l'A13 est en péage en FLUX LIBRE (sans barrière physique). Vous devez régler votre péage sous 72h sur sanef.com ou avec un badge de télépéage.",
-    "garesPeage": ["Portiques de flux libre de Buchelay, Heudebouville, Beuzeville"],
-    "itineraireSansPeage": "N13 et D613 via Évreux et Lisieux",
-    "carburantEstimeL": 14,
-    "resume": "L'autoroute de Normandie A13 ne comporte plus aucune barrière d'arrêt depuis fin 2024. Le paiement doit être effectué en ligne ou par badge télépéage."
-  },
-  {
-    "id": "paris-caen",
-    "departId": "paris",
-    "arriveeId": "caen",
-    "departNom": "Paris",
-    "arriveeNom": "Caen",
-    "distanceKm": 235,
-    "dureeAutorouteMinutes": 145,
-    "dureeSansPeageMinutes": 230,
-    "peageClasse1": 16.80,
-    "peageClasse2": 26.40,
-    "peageClasse5": 10.40,
-    "autoroutes": ["A13"],
-    "concessionnaires": ["Sanef / SAPN"],
-    "fluxLibre": true,
-    "fluxLibreDetails": "L'axe A13 est converti en flux libre. Vos passages sont photographiés sous les portiques sans barrière.",
-    "garesPeage": ["Portiques sans barrière A13"],
-    "itineraireSansPeage": "N13 gratuite via Évreux",
-    "carburantEstimeL": 17,
-    "resume": "Accès direct à la capitale bas-normande sans barrière de péage grâce aux portiques électroniques de l'A13."
-  },
-  {
-    "id": "paris-tours",
-    "departId": "paris",
+    "id": "angers-tours",
+    "departId": "angers",
     "arriveeId": "tours",
-    "departNom": "Paris",
+    "departNom": "Angers",
     "arriveeNom": "Tours",
-    "distanceKm": 240,
-    "dureeAutorouteMinutes": 140,
-    "dureeSansPeageMinutes": 230,
-    "peageClasse1": 26.30,
-    "peageClasse2": 41.20,
-    "peageClasse5": 16.20,
-    "autoroutes": ["A10"],
-    "concessionnaires": ["Cofiroute"],
-    "fluxLibre": false,
-    "garesPeage": ["Saint-Arnoult", "Monnaie"],
-    "itineraireSansPeage": "N10 et D910 via Châteaudun et Vendôme",
-    "carburantEstimeL": 17,
-    "resume": "Trajet fluide par l'A10 reliant Paris au cœur des Châteaux de la Loire."
-  },
-  {
-    "id": "paris-clermont-ferrand",
-    "departId": "paris",
-    "arriveeId": "clermont-ferrand",
-    "departNom": "Paris",
-    "arriveeNom": "Clermont-Ferrand",
-    "distanceKm": 420,
-    "dureeAutorouteMinutes": 240,
-    "dureeSansPeageMinutes": 380,
-    "peageClasse1": 39.80,
-    "peageClasse2": 62.10,
-    "peageClasse5": 24.50,
-    "autoroutes": ["A10", "A71"],
-    "concessionnaires": ["Cofiroute", "APRR"],
-    "fluxLibre": false,
-    "garesPeage": ["Saint-Arnoult", "Gerzat"],
-    "itineraireSansPeage": "N7 via Nevers et Moulins",
-    "carburantEstimeL": 29,
-    "resume": "A10 jusqu'à Orléans puis A71 à travers la Sologne et le Bourbonnais jusqu'aux volcans d'Auvergne."
-  },
-  {
-    "id": "paris-toulouse",
-    "departId": "paris",
-    "arriveeId": "toulouse",
-    "departNom": "Paris",
-    "arriveeNom": "Toulouse",
-    "distanceKm": 680,
-    "dureeAutorouteMinutes": 400,
-    "dureeSansPeageMinutes": 570,
-    "peageClasse1": 42.40,
-    "peageClasse2": 66.30,
-    "peageClasse5": 26.10,
-    "autoroutes": ["A10", "A71", "A20", "A62"],
-    "concessionnaires": ["Cofiroute", "APRR", "VINCI ASF"],
-    "fluxLibre": false,
-    "garesPeage": ["Saint-Arnoult", "Gignac", "Toulouse-Nord"],
-    "itineraireSansPeage": "Profiter des 270 km gratuits de l'A20 de Vierzon à Brive",
-    "carburantEstimeL": 48,
-    "resume": "L'un des trajets les plus avantageux de France grâce à la gratuité de la majeure partie de l'autoroute A20 (L'Occitane)."
-  },
-  {
-    "id": "lyon-marseille",
-    "departId": "lyon",
-    "arriveeId": "marseille",
-    "departNom": "Lyon",
-    "arriveeNom": "Marseille",
-    "distanceKm": 315,
-    "dureeAutorouteMinutes": 185,
-    "dureeSansPeageMinutes": 300,
-    "peageClasse1": 28.30,
-    "peageClasse2": 44.20,
-    "peageClasse5": 17.40,
-    "autoroutes": ["A7"],
-    "concessionnaires": ["VINCI Autoroutes (ASF)"],
-    "fluxLibre": false,
-    "garesPeage": ["Vienne-Reventin", "Lançon-de-Provence"],
-    "itineraireSansPeage": "N7 le long du Rhône via Valence et Montélimar",
-    "carburantEstimeL": 22,
-    "resume": "Descente directe de la vallée du Rhône par l'A7 jusqu'à la gare de Lançon-de-Provence."
-  },
-  {
-    "id": "lyon-montpellier",
-    "departId": "lyon",
-    "arriveeId": "montpellier",
-    "departNom": "Lyon",
-    "arriveeNom": "Montpellier",
-    "distanceKm": 305,
-    "dureeAutorouteMinutes": 180,
-    "dureeSansPeageMinutes": 290,
-    "peageClasse1": 30.20,
-    "peageClasse2": 47.10,
-    "peageClasse5": 18.50,
-    "autoroutes": ["A7", "A9"],
-    "concessionnaires": ["VINCI Autoroutes (ASF)"],
-    "fluxLibre": false,
-    "garesPeage": ["Vienne-Reventin", "Gallargues", "Montpellier-Est"],
-    "itineraireSansPeage": "N7 jusqu'à Orange puis N100 et N113",
-    "carburantEstimeL": 21,
-    "resume": "A7 jusqu'à Orange puis bifurcation sur l'A9 (La Languedocienne) vers Nîmes et Montpellier."
-  },
-  {
-    "id": "lyon-grenoble",
-    "departId": "lyon",
-    "arriveeId": "grenoble",
-    "departNom": "Lyon",
-    "arriveeNom": "Grenoble",
-    "distanceKm": 110,
-    "dureeAutorouteMinutes": 75,
-    "dureeSansPeageMinutes": 120,
-    "peageClasse1": 13.50,
-    "peageClasse2": 21.10,
-    "peageClasse5": 8.30,
-    "autoroutes": ["A43", "A48"],
-    "concessionnaires": ["AREA"],
-    "fluxLibre": false,
-    "garesPeage": ["Saint-Quentin-Fallavier", "Voreppe"],
-    "itineraireSansPeage": "D1085 via Bourgoin-Jallieu",
+    "distanceKm": 118,
+    "dureeAutorouteMinutes": 64,
+    "dureeSansPeageMinutes": 104,
     "carburantEstimeL": 8,
-    "resume": "Liaison alpine rapide par l'A43 puis l'A48 vers la préfecture de l'Isère."
-  },
-  {
-    "id": "lyon-chamonix",
-    "departId": "lyon",
-    "arriveeId": "chamonix",
-    "departNom": "Lyon",
-    "arriveeNom": "Chamonix",
-    "distanceKm": 220,
-    "dureeAutorouteMinutes": 140,
-    "dureeSansPeageMinutes": 210,
-    "peageClasse1": 22.80,
-    "peageClasse2": 35.60,
-    "peageClasse5": 13.90,
-    "autoroutes": ["A43", "A41", "A40"],
-    "concessionnaires": ["AREA", "ATMB"],
+    "peageClasse1": 12.7,
+    "peageClasse2": 18.5,
+    "peageClasse5": 7.5,
+    "autoroutes": [
+      "A85"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
     "fluxLibre": false,
-    "garesPeage": ["Chambéry", "Nangy", "Passy"],
-    "itineraireSansPeage": "D1508 et D1205 le long de la vallée de l'Arve",
-    "carburantEstimeL": 17,
-    "resume": "Autoroute des Titans (A40) au cœur du massif du Mont-Blanc. Attention : le Tunnel du Mont-Blanc fait l'objet d'un péage distinct (environ 55 €)."
-  },
-  {
-    "id": "bordeaux-toulouse",
-    "departId": "bordeaux",
-    "arriveeId": "toulouse",
-    "departNom": "Bordeaux",
-    "arriveeNom": "Toulouse",
-    "distanceKm": 245,
-    "dureeAutorouteMinutes": 140,
-    "dureeSansPeageMinutes": 220,
-    "peageClasse1": 22.90,
-    "peageClasse2": 35.70,
-    "peageClasse5": 14.10,
-    "autoroutes": ["A62"],
-    "concessionnaires": ["VINCI Autoroutes (ASF)"],
-    "fluxLibre": false,
-    "garesPeage": ["Saint-Selve", "Toulouse-Nord"],
-    "itineraireSansPeage": "D1113 et D813 le long de la Garonne via Marmande et Agen",
-    "carburantEstimeL": 17,
-    "resume": "L'A62 relie directement les deux métropoles du Sud-Ouest en moins de 2h30."
+    "garesPeage": [
+      "Angers / Tours"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Angers à Tours par A85, réseau VINCI Autoroutes. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Angers / Tours",
+        "classe1": 12.7,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null
   },
   {
     "id": "bordeaux-bayonne",
@@ -347,19 +95,2671 @@
     "arriveeId": "bayonne",
     "departNom": "Bordeaux",
     "arriveeNom": "Bayonne",
-    "distanceKm": 185,
-    "dureeAutorouteMinutes": 115,
-    "dureeSansPeageMinutes": 165,
-    "peageClasse1": 13.80,
-    "peageClasse2": 21.50,
-    "peageClasse5": 8.50,
-    "autoroutes": ["A63"],
-    "concessionnaires": ["Atlandes", "VINCI ASF"],
+    "distanceKm": 207,
+    "dureeAutorouteMinutes": 113,
+    "dureeSansPeageMinutes": 183,
+    "carburantEstimeL": 14.1,
+    "peageClasse1": 13.8,
+    "peageClasse2": 21.5,
+    "peageClasse5": 8.5,
+    "autoroutes": [
+      "A63"
+    ],
+    "concessionnaires": [
+      "Atlandes",
+      "VINCI ASF"
+    ],
     "fluxLibre": false,
-    "garesPeage": ["Saugnac-et-Muret", "Castets", "Bénesse-Maremne"],
+    "garesPeage": [
+      "Saugnac-et-Muret",
+      "Castets",
+      "Bénesse-Maremne"
+    ],
     "itineraireSansPeage": "D810 et routes forestières des Landes",
-    "carburantEstimeL": 13,
-    "resume": "Traversée du plateau landais par l'A63 jusqu'à l'entrée du Pays basque."
+    "resume": "Traversée du plateau landais par l'A63 jusqu'à l'entrée du Pays basque.",
+    "tarifOfficiel": false,
+    "sources": [],
+    "segments": [],
+    "distanceTarifaireKm": null,
+    "motifEstimation": "Grille Atlandes (A63) non intégrée : tarif estimé."
+  },
+  {
+    "id": "bordeaux-clermont-ferrand",
+    "departId": "bordeaux",
+    "arriveeId": "clermont-ferrand",
+    "departNom": "Bordeaux",
+    "arriveeNom": "Clermont-Ferrand",
+    "distanceKm": 381,
+    "dureeAutorouteMinutes": 208,
+    "dureeSansPeageMinutes": 336,
+    "carburantEstimeL": 25.9,
+    "peageClasse1": 42.7,
+    "peageClasse2": 64.3,
+    "peageClasse5": 26,
+    "autoroutes": [
+      "A89"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Bordeaux / Clermont-Ferrand"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Bordeaux à Clermont-Ferrand par A89, réseau VINCI Autoroutes. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Bordeaux / Clermont-Ferrand",
+        "classe1": 42.7,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null
+  },
+  {
+    "id": "bordeaux-lyon",
+    "departId": "bordeaux",
+    "arriveeId": "lyon",
+    "departNom": "Bordeaux",
+    "arriveeNom": "Lyon",
+    "distanceKm": 545,
+    "dureeAutorouteMinutes": 297,
+    "dureeSansPeageMinutes": 481,
+    "carburantEstimeL": 37.1,
+    "peageClasse1": 59,
+    "peageClasse2": 89.4,
+    "peageClasse5": 35.6,
+    "autoroutes": [
+      "A89"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Bordeaux / Lyon (La Tour de Salvagny)"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Bordeaux à Lyon par A89, réseau VINCI Autoroutes. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Bordeaux / Lyon (La Tour de Salvagny)",
+        "classe1": 59,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Tarif jusqu'à La Tour de Salvagny, porte ouest de Lyon."
+  },
+  {
+    "id": "bordeaux-marseille",
+    "departId": "bordeaux",
+    "arriveeId": "marseille",
+    "departNom": "Bordeaux",
+    "arriveeNom": "Marseille",
+    "distanceKm": 631,
+    "dureeAutorouteMinutes": 344,
+    "dureeSansPeageMinutes": 557,
+    "carburantEstimeL": 42.9,
+    "peageClasse1": 63.5,
+    "peageClasse2": 97.7,
+    "peageClasse5": 38.1,
+    "autoroutes": [
+      "A62",
+      "A61",
+      "A9",
+      "A54",
+      "A7"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Bordeaux / Marseille"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Bordeaux à Marseille par A62, A61, A9, A54, A7, réseau VINCI Autoroutes. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Bordeaux / Marseille",
+        "classe1": 63.5,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null
+  },
+  {
+    "id": "bordeaux-montpellier",
+    "departId": "bordeaux",
+    "arriveeId": "montpellier",
+    "departNom": "Bordeaux",
+    "arriveeNom": "Montpellier",
+    "distanceKm": 475,
+    "dureeAutorouteMinutes": 259,
+    "dureeSansPeageMinutes": 419,
+    "carburantEstimeL": 32.3,
+    "peageClasse1": 51.1,
+    "peageClasse2": 78.8,
+    "peageClasse5": 30.2,
+    "autoroutes": [
+      "A62",
+      "A61",
+      "A9"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Bordeaux / Toulouse / Montpellier"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Bordeaux à Montpellier par A62, A61, A9, réseau VINCI Autoroutes. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Bordeaux / Toulouse / Montpellier",
+        "classe1": 51.1,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Liaison VINCI Bordeaux – Toulouse – Montpellier."
+  },
+  {
+    "id": "bordeaux-toulouse",
+    "departId": "bordeaux",
+    "arriveeId": "toulouse",
+    "departNom": "Bordeaux",
+    "arriveeNom": "Toulouse",
+    "distanceKm": 265,
+    "dureeAutorouteMinutes": 145,
+    "dureeSansPeageMinutes": 234,
+    "carburantEstimeL": 18,
+    "peageClasse1": 22.9,
+    "peageClasse2": 36,
+    "peageClasse5": 14.1,
+    "autoroutes": [
+      "A62"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Toulouse nord-est / Bordeaux"
+    ],
+    "itineraireSansPeage": "D1113 et D813 le long de la Garonne via Marmande et Agen",
+    "resume": "L'A62 relie directement les deux métropoles du Sud-Ouest en moins de 2h30.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Toulouse nord-est / Bordeaux",
+        "classe1": 22.9,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Tarif jusqu'à la sortie Toulouse nord-est."
+  },
+  {
+    "id": "calais-reims",
+    "departId": "calais",
+    "arriveeId": "reims",
+    "departNom": "Calais",
+    "arriveeNom": "Reims",
+    "distanceKm": 305,
+    "dureeAutorouteMinutes": 166,
+    "dureeSansPeageMinutes": 269,
+    "carburantEstimeL": 20.7,
+    "peageClasse1": 26.6,
+    "peageClasse2": 38.7,
+    "peageClasse5": 16.2,
+    "autoroutes": [
+      "A26"
+    ],
+    "concessionnaires": [
+      "Sanef"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "CALAIS (péage de Setques)",
+      "REIMS (péage de Courcy)"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Calais à Reims par A26, réseau Sanef. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "SANEF",
+        "document": "Brochure « Tarifs de péage 2026 » Sanef",
+        "url": "https://www.autoroutes.sanef.com/fr/grilles-tarifs-de-peage",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "SANEF",
+        "libelle": "CALAIS (péage de Setques) → REIMS (péage de Courcy)",
+        "classe1": 26.6,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null
+  },
+  {
+    "id": "clermont-ferrand-beziers",
+    "departId": "clermont-ferrand",
+    "arriveeId": "beziers",
+    "departNom": "Clermont-Ferrand",
+    "arriveeNom": "Béziers",
+    "distanceKm": 338,
+    "dureeAutorouteMinutes": 184,
+    "dureeSansPeageMinutes": 298,
+    "carburantEstimeL": 23,
+    "peageClasse1": 10.1,
+    "peageClasse2": 15.8,
+    "peageClasse5": 6.2,
+    "autoroutes": [
+      "A75"
+    ],
+    "concessionnaires": [
+      "État (gratuit)",
+      "Compagnie Eiffage du Viaduc de Millau"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Péage de Millau-Saint-Germain"
+    ],
+    "itineraireSansPeage": "Sortir de l'A75 avant Millau et traverser la ville de Millau pour éviter le péage du viaduc",
+    "resume": "L'autoroute A75 est ENTIÈREMENT GRATUITE sur 335 km, seul le franchissement du Viaduc de Millau est payant (10,10 € hors saison, 13,30 € en été).",
+    "tarifOfficiel": false,
+    "sources": [],
+    "segments": [],
+    "distanceTarifaireKm": null,
+    "motifEstimation": "Viaduc de Millau (Eiffage) : grille non intégrée ; l'A75 est gratuite ailleurs."
+  },
+  {
+    "id": "clermont-ferrand-bourges",
+    "departId": "clermont-ferrand",
+    "arriveeId": "bourges",
+    "departNom": "Clermont-Ferrand",
+    "arriveeNom": "Bourges",
+    "distanceKm": 193,
+    "dureeAutorouteMinutes": 105,
+    "dureeSansPeageMinutes": 170,
+    "carburantEstimeL": 13.1,
+    "peageClasse1": 15.7,
+    "peageClasse2": 24,
+    "peageClasse5": 9.2,
+    "autoroutes": [
+      "A71"
+    ],
+    "concessionnaires": [
+      "APRR"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "GERZAT-VILLE",
+      "BOURGES (LIM.CONC.)"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Clermont-Ferrand à Bourges par A71, réseau APRR. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "APRR",
+        "document": "Tarifs autoroutes APRR (data.gouv.fr, Licence Ouverte 2.0)",
+        "url": "https://www.data.gouv.fr/datasets/tarifs-autoroutes-aprr",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "libelle": "GERZAT-VILLE → BOURGES (LIM.CONC.)",
+        "classe1": 15.7,
+        "distanceKm": 171.12
+      }
+    ],
+    "distanceTarifaireKm": 171.12
+  },
+  {
+    "id": "dijon-besancon",
+    "departId": "dijon",
+    "arriveeId": "besancon",
+    "departNom": "Dijon",
+    "arriveeNom": "Besançon",
+    "distanceKm": 93,
+    "dureeAutorouteMinutes": 51,
+    "dureeSansPeageMinutes": 82,
+    "carburantEstimeL": 6.3,
+    "peageClasse1": 7.2,
+    "peageClasse2": 11.3,
+    "peageClasse5": 4.6,
+    "autoroutes": [
+      "A39",
+      "A36"
+    ],
+    "concessionnaires": [
+      "APRR"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "DIJON-CRIMOLOIS",
+      "BESANCON OUEST"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Dijon à Besançon par A39, A36, réseau APRR. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "APRR",
+        "document": "Tarifs autoroutes APRR (data.gouv.fr, Licence Ouverte 2.0)",
+        "url": "https://www.data.gouv.fr/datasets/tarifs-autoroutes-aprr",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "libelle": "DIJON-CRIMOLOIS → BESANCON OUEST",
+        "classe1": 7.2,
+        "distanceKm": 75.2
+      }
+    ],
+    "distanceTarifaireKm": 75.2
+  },
+  {
+    "id": "dijon-lyon",
+    "departId": "dijon",
+    "arriveeId": "lyon",
+    "departNom": "Dijon",
+    "arriveeNom": "Lyon",
+    "distanceKm": 217,
+    "dureeAutorouteMinutes": 118,
+    "dureeSansPeageMinutes": 191,
+    "carburantEstimeL": 14.8,
+    "peageClasse1": 17.9,
+    "peageClasse2": 27.3,
+    "peageClasse5": 10.4,
+    "autoroutes": [
+      "A6",
+      "A31"
+    ],
+    "concessionnaires": [
+      "APRR"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "VILLEFRANCHE-LIMAS",
+      "DIJON SUD"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Dijon à Lyon par A6, A31, réseau APRR. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "APRR",
+        "document": "Tarifs autoroutes APRR (data.gouv.fr, Licence Ouverte 2.0)",
+        "url": "https://www.data.gouv.fr/datasets/tarifs-autoroutes-aprr",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "libelle": "VILLEFRANCHE-LIMAS → DIJON SUD",
+        "classe1": 17.9,
+        "distanceKm": 184.9
+      }
+    ],
+    "distanceTarifaireKm": 184.9,
+    "noteSegments": "Tarif entre Villefranche-Limas (Lyon) et la sortie Dijon-Sud."
+  },
+  {
+    "id": "dijon-marseille",
+    "departId": "dijon",
+    "arriveeId": "marseille",
+    "departNom": "Dijon",
+    "arriveeNom": "Marseille",
+    "distanceKm": 560,
+    "dureeAutorouteMinutes": 305,
+    "dureeSansPeageMinutes": 494,
+    "carburantEstimeL": 38.1,
+    "peageClasse1": 46,
+    "peageClasse2": 73,
+    "peageClasse5": 27.4,
+    "autoroutes": [
+      "A6",
+      "A7"
+    ],
+    "concessionnaires": [
+      "APRR",
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "VILLEFRANCHE-LIMAS",
+      "DIJON SUD",
+      "Lyon / Marseille - Aix"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Dijon à Marseille par A6, A7, réseau APRR, VINCI Autoroutes. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "APRR",
+        "document": "Tarifs autoroutes APRR (data.gouv.fr, Licence Ouverte 2.0)",
+        "url": "https://www.data.gouv.fr/datasets/tarifs-autoroutes-aprr",
+        "dateTarifs": "2026-02-01"
+      },
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "libelle": "VILLEFRANCHE-LIMAS → DIJON SUD",
+        "classe1": 17.9,
+        "distanceKm": 184.9
+      },
+      {
+        "reseau": "VINCI",
+        "libelle": "Lyon / Marseille - Aix",
+        "classe1": 28.1,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Jonction à Lyon : la traversée de l'agglomération lyonnaise est sans péage entre les deux tarifs. Tarif jusqu'à Aix-en-Provence ; la liaison Aix-en-Provence – Marseille est gratuite."
+  },
+  {
+    "id": "dijon-montpellier",
+    "departId": "dijon",
+    "arriveeId": "montpellier",
+    "departNom": "Dijon",
+    "arriveeNom": "Montpellier",
+    "distanceKm": 528,
+    "dureeAutorouteMinutes": 288,
+    "dureeSansPeageMinutes": 466,
+    "carburantEstimeL": 35.9,
+    "peageClasse1": 50.7,
+    "peageClasse2": 78.6,
+    "peageClasse5": 29.6,
+    "autoroutes": [
+      "A6",
+      "A7",
+      "A9"
+    ],
+    "concessionnaires": [
+      "APRR",
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "VILLEFRANCHE-LIMAS",
+      "DIJON SUD",
+      "Lyon / Montpellier"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Dijon à Montpellier par A6, A7, A9, réseau APRR, VINCI Autoroutes. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "APRR",
+        "document": "Tarifs autoroutes APRR (data.gouv.fr, Licence Ouverte 2.0)",
+        "url": "https://www.data.gouv.fr/datasets/tarifs-autoroutes-aprr",
+        "dateTarifs": "2026-02-01"
+      },
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "libelle": "VILLEFRANCHE-LIMAS → DIJON SUD",
+        "classe1": 17.9,
+        "distanceKm": 184.9
+      },
+      {
+        "reseau": "VINCI",
+        "libelle": "Lyon / Montpellier",
+        "classe1": 32.8,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Jonction à Lyon : la traversée de l'agglomération lyonnaise est sans péage entre les deux tarifs."
+  },
+  {
+    "id": "grenoble-chambery",
+    "departId": "grenoble",
+    "arriveeId": "chambery",
+    "departNom": "Grenoble",
+    "arriveeNom": "Chambéry",
+    "distanceKm": 56,
+    "dureeAutorouteMinutes": 31,
+    "dureeSansPeageMinutes": 49,
+    "carburantEstimeL": 3.8,
+    "peageClasse1": 6.7,
+    "peageClasse2": 10.1,
+    "peageClasse5": 3.3,
+    "autoroutes": [
+      "A41"
+    ],
+    "concessionnaires": [
+      "AREA"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "CROLLES BARRIERE",
+      "CHIGNIN BARRIERE"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Grenoble à Chambéry par A41, réseau AREA. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "AREA",
+        "document": "Tarifs autoroutes AREA (jeu « Tarifs autoroutes APRR », data.gouv.fr, Licence Ouverte 2.0)",
+        "url": "https://www.data.gouv.fr/datasets/tarifs-autoroutes-aprr",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "AREA",
+        "libelle": "CROLLES BARRIERE → CHIGNIN BARRIERE",
+        "classe1": 6.7,
+        "distanceKm": 51
+      }
+    ],
+    "distanceTarifaireKm": 51,
+    "noteSegments": "Tarif de la barrière de Crolles à celle de Chignin (A41)."
+  },
+  {
+    "id": "lille-amiens",
+    "departId": "lille",
+    "arriveeId": "amiens",
+    "departNom": "Lille",
+    "arriveeNom": "Amiens",
+    "distanceKm": 123,
+    "dureeAutorouteMinutes": 67,
+    "dureeSansPeageMinutes": 109,
+    "carburantEstimeL": 8.4,
+    "peageClasse1": 10.2,
+    "peageClasse2": 15,
+    "peageClasse5": 6.1,
+    "autoroutes": [
+      "A1",
+      "A29"
+    ],
+    "concessionnaires": [
+      "Sanef"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "LILLE / DOURGES (péage de Fresnes)",
+      "AMIENS EST (péage de Jules Verne)"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Lille à Amiens par A1, A29, réseau Sanef. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "SANEF",
+        "document": "Brochure « Tarifs de péage 2026 » Sanef",
+        "url": "https://www.autoroutes.sanef.com/fr/grilles-tarifs-de-peage",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "SANEF",
+        "libelle": "LILLE / DOURGES (péage de Fresnes) → AMIENS EST (péage de Jules Verne)",
+        "classe1": 10.2,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Par l'A1 puis l'A29 (Péronne) ; un itinéraire par routes nationales via Arras et Doullens est gratuit."
+  },
+  {
+    "id": "lille-reims",
+    "departId": "lille",
+    "arriveeId": "reims",
+    "departNom": "Lille",
+    "arriveeNom": "Reims",
+    "distanceKm": 210,
+    "dureeAutorouteMinutes": 115,
+    "dureeSansPeageMinutes": 185,
+    "carburantEstimeL": 14.3,
+    "peageClasse1": 18.5,
+    "peageClasse2": 26.9,
+    "peageClasse5": 10.5,
+    "autoroutes": [
+      "A1",
+      "A26"
+    ],
+    "concessionnaires": [
+      "Sanef"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "LILLE / DOURGES (péage de Fresnes)",
+      "REIMS (péage de Courcy)"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Lille à Reims par A1, A26, réseau Sanef. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "SANEF",
+        "document": "Brochure « Tarifs de péage 2026 » Sanef",
+        "url": "https://www.autoroutes.sanef.com/fr/grilles-tarifs-de-peage",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "SANEF",
+        "libelle": "LILLE / DOURGES (péage de Fresnes) → REIMS (péage de Courcy)",
+        "classe1": 18.5,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null
+  },
+  {
+    "id": "lyon-besancon",
+    "departId": "lyon",
+    "arriveeId": "besancon",
+    "departNom": "Lyon",
+    "arriveeNom": "Besançon",
+    "distanceKm": 234,
+    "dureeAutorouteMinutes": 128,
+    "dureeSansPeageMinutes": 206,
+    "carburantEstimeL": 15.9,
+    "peageClasse1": 23,
+    "peageClasse2": 35.8,
+    "peageClasse5": 13.6,
+    "autoroutes": [
+      "A42",
+      "A39",
+      "A36"
+    ],
+    "concessionnaires": [
+      "APRR"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "BEYNOST",
+      "BESANCON OUEST"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Lyon à Besançon par A42, A39, A36, réseau APRR. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "APRR",
+        "document": "Tarifs autoroutes APRR (data.gouv.fr, Licence Ouverte 2.0)",
+        "url": "https://www.data.gouv.fr/datasets/tarifs-autoroutes-aprr",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "libelle": "BEYNOST → BESANCON OUEST",
+        "classe1": 23,
+        "distanceKm": 226.78
+      }
+    ],
+    "distanceTarifaireKm": 226.78
+  },
+  {
+    "id": "lyon-chambery",
+    "departId": "lyon",
+    "arriveeId": "chambery",
+    "departNom": "Lyon",
+    "arriveeNom": "Chambéry",
+    "distanceKm": 109,
+    "dureeAutorouteMinutes": 59,
+    "dureeSansPeageMinutes": 96,
+    "carburantEstimeL": 7.4,
+    "peageClasse1": 13.4,
+    "peageClasse2": 21.2,
+    "peageClasse5": 6.4,
+    "autoroutes": [
+      "A43"
+    ],
+    "concessionnaires": [
+      "AREA"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "ST QUENTIN FAL. BARRIERE",
+      "CHAMBERY NORD"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Lyon à Chambéry par A43, réseau AREA. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "AREA",
+        "document": "Tarifs autoroutes AREA (jeu « Tarifs autoroutes APRR », data.gouv.fr, Licence Ouverte 2.0)",
+        "url": "https://www.data.gouv.fr/datasets/tarifs-autoroutes-aprr",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "AREA",
+        "libelle": "ST QUENTIN FAL. BARRIERE → CHAMBERY NORD",
+        "classe1": 13.4,
+        "distanceKm": 88
+      }
+    ],
+    "distanceTarifaireKm": 88
+  },
+  {
+    "id": "lyon-chamonix",
+    "departId": "lyon",
+    "arriveeId": "chamonix",
+    "departNom": "Lyon",
+    "arriveeNom": "Chamonix",
+    "distanceKm": 198,
+    "dureeAutorouteMinutes": 108,
+    "dureeSansPeageMinutes": 175,
+    "carburantEstimeL": 13.5,
+    "peageClasse1": 22.8,
+    "peageClasse2": 35.6,
+    "peageClasse5": 13.9,
+    "autoroutes": [
+      "A43",
+      "A41",
+      "A40"
+    ],
+    "concessionnaires": [
+      "AREA",
+      "ATMB"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Chambéry",
+      "Nangy",
+      "Passy"
+    ],
+    "itineraireSansPeage": "D1508 et D1205 le long de la vallée de l'Arve",
+    "resume": "Autoroute des Titans (A40) au cœur du massif du Mont-Blanc. Attention : le Tunnel du Mont-Blanc fait l'objet d'un péage distinct (environ 55 €).",
+    "tarifOfficiel": false,
+    "sources": [],
+    "segments": [],
+    "distanceTarifaireKm": null,
+    "motifEstimation": "Grille ATMB (A40, Mont-Blanc) non intégrée : tarif estimé."
+  },
+  {
+    "id": "lyon-geneve",
+    "departId": "lyon",
+    "arriveeId": "geneve",
+    "departNom": "Lyon",
+    "arriveeNom": "Genève",
+    "distanceKm": 140,
+    "dureeAutorouteMinutes": 76,
+    "dureeSansPeageMinutes": 124,
+    "carburantEstimeL": 9.5,
+    "peageClasse1": 18.9,
+    "peageClasse2": 30.4,
+    "peageClasse5": 11.5,
+    "autoroutes": [
+      "A42",
+      "A40"
+    ],
+    "concessionnaires": [
+      "APRR"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "BEYNOST",
+      "VIRY"
+    ],
+    "itineraireSansPeage": "D1084 via Bellegarde-sur-Valserine",
+    "resume": "L'A40 (Autoroute des Titans) traverse le Jura pour rejoindre la Suisse. Rappel : la vignette autoroutière suisse (40 CHF) est obligatoire pour rouler sur les autoroutes suisses.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "APRR",
+        "document": "Tarifs autoroutes APRR (data.gouv.fr, Licence Ouverte 2.0)",
+        "url": "https://www.data.gouv.fr/datasets/tarifs-autoroutes-aprr",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "libelle": "BEYNOST → VIRY",
+        "classe1": 18.9,
+        "distanceKm": 138.7
+      }
+    ],
+    "distanceTarifaireKm": 138.7,
+    "noteSegments": "Tarif jusqu'à Viry, dernière gare avant la frontière suisse (vignette suisse ensuite)."
+  },
+  {
+    "id": "lyon-grenoble",
+    "departId": "lyon",
+    "arriveeId": "grenoble",
+    "departNom": "Lyon",
+    "arriveeNom": "Grenoble",
+    "distanceKm": 118,
+    "dureeAutorouteMinutes": 64,
+    "dureeSansPeageMinutes": 104,
+    "carburantEstimeL": 8,
+    "peageClasse1": 13.7,
+    "peageClasse2": 21.7,
+    "peageClasse5": 6.8,
+    "autoroutes": [
+      "A43",
+      "A48"
+    ],
+    "concessionnaires": [
+      "AREA"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "ST QUENTIN FAL. BARRIERE",
+      "VOREPPE BARRIERE"
+    ],
+    "itineraireSansPeage": "D1085 via Bourgoin-Jallieu",
+    "resume": "Liaison alpine rapide par l'A43 puis l'A48 vers la préfecture de l'Isère.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "AREA",
+        "document": "Tarifs autoroutes AREA (jeu « Tarifs autoroutes APRR », data.gouv.fr, Licence Ouverte 2.0)",
+        "url": "https://www.data.gouv.fr/datasets/tarifs-autoroutes-aprr",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "AREA",
+        "libelle": "ST QUENTIN FAL. BARRIERE → VOREPPE BARRIERE",
+        "classe1": 13.7,
+        "distanceKm": 100
+      }
+    ],
+    "distanceTarifaireKm": 100
+  },
+  {
+    "id": "lyon-marseille",
+    "departId": "lyon",
+    "arriveeId": "marseille",
+    "departNom": "Lyon",
+    "arriveeNom": "Marseille",
+    "distanceKm": 347,
+    "dureeAutorouteMinutes": 189,
+    "dureeSansPeageMinutes": 306,
+    "carburantEstimeL": 23.6,
+    "peageClasse1": 28.1,
+    "peageClasse2": 45.7,
+    "peageClasse5": 17,
+    "autoroutes": [
+      "A7"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Lyon / Marseille - Aix"
+    ],
+    "itineraireSansPeage": "N7 le long du Rhône via Valence et Montélimar",
+    "resume": "Descente directe de la vallée du Rhône par l'A7 jusqu'à Aix-en-Provence et Marseille.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Lyon / Marseille - Aix",
+        "classe1": 28.1,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Tarif jusqu'à Aix-en-Provence ; la liaison Aix-en-Provence – Marseille est gratuite."
+  },
+  {
+    "id": "lyon-montpellier",
+    "departId": "lyon",
+    "arriveeId": "montpellier",
+    "departNom": "Lyon",
+    "arriveeNom": "Montpellier",
+    "distanceKm": 314,
+    "dureeAutorouteMinutes": 171,
+    "dureeSansPeageMinutes": 277,
+    "carburantEstimeL": 21.4,
+    "peageClasse1": 32.8,
+    "peageClasse2": 51.3,
+    "peageClasse5": 19.2,
+    "autoroutes": [
+      "A7",
+      "A9"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Lyon / Montpellier"
+    ],
+    "itineraireSansPeage": "N7 jusqu'à Orange puis N100 et N113",
+    "resume": "A7 jusqu'à Orange puis bifurcation sur l'A9 (La Languedocienne) vers Nîmes et Montpellier.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Lyon / Montpellier",
+        "classe1": 32.8,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null
+  },
+  {
+    "id": "lyon-nice",
+    "departId": "lyon",
+    "arriveeId": "nice",
+    "departNom": "Lyon",
+    "arriveeNom": "Nice",
+    "distanceKm": 373,
+    "dureeAutorouteMinutes": 203,
+    "dureeSansPeageMinutes": 329,
+    "carburantEstimeL": 25.4,
+    "peageClasse1": 49.3,
+    "peageClasse2": 77.2,
+    "peageClasse5": 30,
+    "autoroutes": [
+      "A7",
+      "A8"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Lyon / Marseille - Aix",
+      "Aix / Nice"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Lyon à Nice par A7, A8, réseau VINCI Autoroutes. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Lyon / Marseille - Aix",
+        "classe1": 28.1,
+        "distanceKm": null
+      },
+      {
+        "reseau": "VINCI",
+        "libelle": "Aix / Nice",
+        "classe1": 21.2,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Jonction à Aix-en-Provence entre l'A7 et l'A8."
+  },
+  {
+    "id": "lyon-toulouse",
+    "departId": "lyon",
+    "arriveeId": "toulouse",
+    "departNom": "Lyon",
+    "arriveeNom": "Toulouse",
+    "distanceKm": 450,
+    "dureeAutorouteMinutes": 245,
+    "dureeSansPeageMinutes": 397,
+    "carburantEstimeL": 30.6,
+    "peageClasse1": 60.4,
+    "peageClasse2": 93.2,
+    "peageClasse5": 34.9,
+    "autoroutes": [
+      "A7",
+      "A9",
+      "A61"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Lyon / Montpellier",
+      "Montpellier / Toulouse sud-ouest"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Lyon à Toulouse par A7, A9, A61, réseau VINCI Autoroutes. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Lyon / Montpellier",
+        "classe1": 32.8,
+        "distanceKm": null
+      },
+      {
+        "reseau": "VINCI",
+        "libelle": "Montpellier / Toulouse sud-ouest",
+        "classe1": 27.6,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Jonction à Montpellier : les deux liaisons VINCI se rejoignent sur l'A9. Tarif jusqu'à la sortie Toulouse sud-ouest."
+  },
+  {
+    "id": "marseille-nice",
+    "departId": "marseille",
+    "arriveeId": "nice",
+    "departNom": "Marseille",
+    "arriveeNom": "Nice",
+    "distanceKm": 199,
+    "dureeAutorouteMinutes": 109,
+    "dureeSansPeageMinutes": 176,
+    "carburantEstimeL": 13.5,
+    "peageClasse1": 21.2,
+    "peageClasse2": 31.5,
+    "peageClasse5": 13,
+    "autoroutes": [
+      "A8"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Aix / Nice"
+    ],
+    "itineraireSansPeage": "DN7 (ancienne Route Nationale 7) via Brignoles",
+    "resume": "L'autoroute de la Côte d'Azur A8 est un péage ouvert comportant plusieurs barrières successives (La Barque, Le Muy, Fréjus, Antibes).",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Aix / Nice",
+        "classe1": 21.2,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Tarif depuis Aix-en-Provence ; la liaison Marseille – Aix-en-Provence est gratuite."
+  },
+  {
+    "id": "nantes-angers",
+    "departId": "nantes",
+    "arriveeId": "angers",
+    "departNom": "Nantes",
+    "arriveeNom": "Angers",
+    "distanceKm": 100,
+    "dureeAutorouteMinutes": 55,
+    "dureeSansPeageMinutes": 88,
+    "carburantEstimeL": 6.8,
+    "peageClasse1": 10.4,
+    "peageClasse2": 16.2,
+    "peageClasse5": 6.2,
+    "autoroutes": [
+      "A11"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Nantes / Angers"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Nantes à Angers par A11, réseau VINCI Autoroutes. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Nantes / Angers",
+        "classe1": 10.4,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null
+  },
+  {
+    "id": "nantes-bordeaux",
+    "departId": "nantes",
+    "arriveeId": "bordeaux",
+    "departNom": "Nantes",
+    "arriveeNom": "Bordeaux",
+    "distanceKm": 344,
+    "dureeAutorouteMinutes": 188,
+    "dureeSansPeageMinutes": 304,
+    "carburantEstimeL": 23.4,
+    "peageClasse1": 33.2,
+    "peageClasse2": 50.2,
+    "peageClasse5": 19.9,
+    "autoroutes": [
+      "A83",
+      "A10"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Nantes / Bordeaux"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Nantes à Bordeaux par A83, A10, réseau VINCI Autoroutes. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Nantes / Bordeaux",
+        "classe1": 33.2,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null
+  },
+  {
+    "id": "nantes-tours",
+    "departId": "nantes",
+    "arriveeId": "tours",
+    "departNom": "Nantes",
+    "arriveeNom": "Tours",
+    "distanceKm": 212,
+    "dureeAutorouteMinutes": 116,
+    "dureeSansPeageMinutes": 187,
+    "carburantEstimeL": 14.4,
+    "peageClasse1": 23.1,
+    "peageClasse2": 34.7,
+    "peageClasse5": 13.7,
+    "autoroutes": [
+      "A11",
+      "A85"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Nantes / Angers",
+      "Angers / Tours"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Nantes à Tours par A11, A85, réseau VINCI Autoroutes. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Nantes / Angers",
+        "classe1": 10.4,
+        "distanceKm": null
+      },
+      {
+        "reseau": "VINCI",
+        "libelle": "Angers / Tours",
+        "classe1": 12.7,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Jonction à Angers : les deux liaisons VINCI se rejoignent à Angers."
+  },
+  {
+    "id": "paris-amiens",
+    "departId": "paris",
+    "arriveeId": "amiens",
+    "departNom": "Paris",
+    "arriveeNom": "Amiens",
+    "distanceKm": 144,
+    "dureeAutorouteMinutes": 79,
+    "dureeSansPeageMinutes": 127,
+    "carburantEstimeL": 9.8,
+    "peageClasse1": 10.2,
+    "peageClasse2": 13.7,
+    "peageClasse5": 6.1,
+    "autoroutes": [
+      "A16"
+    ],
+    "concessionnaires": [
+      "Sanef"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "L'ISLE-ADAM (péage d'Amblainville)",
+      "AMIENS SUD (péage de Dury)"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Paris à Amiens par A16, réseau Sanef. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "SANEF",
+        "document": "Brochure « Tarifs de péage 2026 » Sanef",
+        "url": "https://www.autoroutes.sanef.com/fr/grilles-tarifs-de-peage",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "SANEF",
+        "libelle": "L'ISLE-ADAM (péage d'Amblainville) → AMIENS SUD (péage de Dury)",
+        "classe1": 10.2,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null
+  },
+  {
+    "id": "paris-angers",
+    "departId": "paris",
+    "arriveeId": "angers",
+    "departNom": "Paris",
+    "arriveeNom": "Angers",
+    "distanceKm": 331,
+    "dureeAutorouteMinutes": 181,
+    "dureeSansPeageMinutes": 292,
+    "carburantEstimeL": 22.5,
+    "peageClasse1": 32.9,
+    "peageClasse2": 50.8,
+    "peageClasse5": 20.2,
+    "autoroutes": [
+      "A11"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Paris (La Folie-Bessin) / Angers (Corzé)"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Paris à Angers par A11, réseau VINCI Autoroutes. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Paris (La Folie-Bessin) / Angers (Corzé)",
+        "classe1": 32.9,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Tarif jusqu'à la sortie Angers (Corzé)."
+  },
+  {
+    "id": "paris-besancon",
+    "departId": "paris",
+    "arriveeId": "besancon",
+    "departNom": "Paris",
+    "arriveeNom": "Besançon",
+    "distanceKm": 409,
+    "dureeAutorouteMinutes": 223,
+    "dureeSansPeageMinutes": 361,
+    "carburantEstimeL": 27.8,
+    "peageClasse1": 35.8,
+    "peageClasse2": 54.9,
+    "peageClasse5": 21.1,
+    "autoroutes": [
+      "A6",
+      "A36"
+    ],
+    "concessionnaires": [
+      "APRR"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "FLEURY-EN-BIERE",
+      "BESANCON OUEST"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Paris à Besançon par A6, A36, réseau APRR. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "APRR",
+        "document": "Tarifs autoroutes APRR (data.gouv.fr, Licence Ouverte 2.0)",
+        "url": "https://www.data.gouv.fr/datasets/tarifs-autoroutes-aprr",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "libelle": "FLEURY-EN-BIERE → BESANCON OUEST",
+        "classe1": 35.8,
+        "distanceKm": 366.08
+      }
+    ],
+    "distanceTarifaireKm": 366.08
+  },
+  {
+    "id": "paris-bordeaux",
+    "departId": "paris",
+    "arriveeId": "bordeaux",
+    "departNom": "Paris",
+    "arriveeNom": "Bordeaux",
+    "distanceKm": 624,
+    "dureeAutorouteMinutes": 340,
+    "dureeSansPeageMinutes": 551,
+    "carburantEstimeL": 42.4,
+    "peageClasse1": 60.9,
+    "peageClasse2": 93.6,
+    "peageClasse5": 37.7,
+    "autoroutes": [
+      "A10"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Paris (La Folie-Bessin) / Bordeaux (Virsac)"
+    ],
+    "itineraireSansPeage": "N10 gratuite à 2x2 voies de Poitiers à Bordeaux",
+    "resume": "L'autoroute A10 traverse le Val de Loire et le Poitou. Possibilité de quitter l'A10 à Poitiers pour emprunter la N10 gratuite à 2x2 voies jusqu'à Bordeaux et économiser une vingtaine d'euros.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Paris (La Folie-Bessin) / Bordeaux (Virsac)",
+        "classe1": 60.9,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Tarif jusqu'à la barrière de Virsac, dernière barrière avant Bordeaux."
+  },
+  {
+    "id": "paris-bourges",
+    "departId": "paris",
+    "arriveeId": "bourges",
+    "departNom": "Paris",
+    "arriveeNom": "Bourges",
+    "distanceKm": 247,
+    "dureeAutorouteMinutes": 135,
+    "dureeSansPeageMinutes": 218,
+    "carburantEstimeL": 16.8,
+    "peageClasse1": 24.6,
+    "peageClasse2": 39.6,
+    "peageClasse5": 15.7,
+    "autoroutes": [
+      "A10",
+      "A71"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Paris (La Folie-Bessin) / Bourges"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Paris à Bourges par A10, A71, réseau VINCI Autoroutes. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Paris (La Folie-Bessin) / Bourges",
+        "classe1": 24.6,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null
+  },
+  {
+    "id": "paris-caen",
+    "departId": "paris",
+    "arriveeId": "caen",
+    "departNom": "Paris",
+    "arriveeNom": "Caen",
+    "distanceKm": 252,
+    "dureeAutorouteMinutes": 137,
+    "dureeSansPeageMinutes": 222,
+    "carburantEstimeL": 17.1,
+    "peageClasse1": 16.8,
+    "peageClasse2": 26.4,
+    "peageClasse5": 10.4,
+    "autoroutes": [
+      "A13"
+    ],
+    "concessionnaires": [
+      "Sanef / SAPN"
+    ],
+    "fluxLibre": true,
+    "garesPeage": [
+      "Portiques sans barrière A13"
+    ],
+    "itineraireSansPeage": "N13 gratuite via Évreux",
+    "resume": "Accès direct à la capitale bas-normande sans barrière de péage grâce aux portiques électroniques de l'A13.",
+    "tarifOfficiel": false,
+    "sources": [],
+    "segments": [],
+    "distanceTarifaireKm": null,
+    "fluxLibreDetails": "L'axe A13 est converti en flux libre. Vos passages sont photographiés sous les portiques sans barrière.",
+    "motifEstimation": "Grille SAPN (A13) non intégrée : tarif estimé."
+  },
+  {
+    "id": "paris-calais",
+    "departId": "paris",
+    "arriveeId": "calais",
+    "departNom": "Paris",
+    "arriveeNom": "Calais",
+    "distanceKm": 294,
+    "dureeAutorouteMinutes": 160,
+    "dureeSansPeageMinutes": 259,
+    "carburantEstimeL": 20,
+    "peageClasse1": 25.2,
+    "peageClasse2": 38,
+    "peageClasse5": 15.4,
+    "autoroutes": [
+      "A1",
+      "A26"
+    ],
+    "concessionnaires": [
+      "Sanef"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "PARIS / ROISSY (péage de Chamant)",
+      "CALAIS (péage de Setques)"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Paris à Calais par A1, A26, réseau Sanef. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "SANEF",
+        "document": "Brochure « Tarifs de péage 2026 » Sanef",
+        "url": "https://www.autoroutes.sanef.com/fr/grilles-tarifs-de-peage",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "SANEF",
+        "libelle": "PARIS / ROISSY (péage de Chamant) → CALAIS (péage de Setques)",
+        "classe1": 25.2,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null
+  },
+  {
+    "id": "paris-chambery",
+    "departId": "paris",
+    "arriveeId": "chambery",
+    "departNom": "Paris",
+    "arriveeNom": "Chambéry",
+    "distanceKm": 568,
+    "dureeAutorouteMinutes": 310,
+    "dureeSansPeageMinutes": 501,
+    "carburantEstimeL": 38.6,
+    "peageClasse1": 54.7,
+    "peageClasse2": 85.5,
+    "peageClasse5": 31.2,
+    "autoroutes": [
+      "A6",
+      "A43"
+    ],
+    "concessionnaires": [
+      "APRR",
+      "AREA"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "FLEURY-EN-BIERE",
+      "VILLEFRANCHE-LIMAS",
+      "ST QUENTIN FAL. BARRIERE",
+      "CHAMBERY NORD"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Paris à Chambéry par A6, A43, réseau APRR, AREA. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "APRR",
+        "document": "Tarifs autoroutes APRR (data.gouv.fr, Licence Ouverte 2.0)",
+        "url": "https://www.data.gouv.fr/datasets/tarifs-autoroutes-aprr",
+        "dateTarifs": "2026-02-01"
+      },
+      {
+        "reseau": "AREA",
+        "document": "Tarifs autoroutes AREA (jeu « Tarifs autoroutes APRR », data.gouv.fr, Licence Ouverte 2.0)",
+        "url": "https://www.data.gouv.fr/datasets/tarifs-autoroutes-aprr",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "libelle": "FLEURY-EN-BIERE → VILLEFRANCHE-LIMAS",
+        "classe1": 41.3,
+        "distanceKm": 430.28
+      },
+      {
+        "reseau": "AREA",
+        "libelle": "ST QUENTIN FAL. BARRIERE → CHAMBERY NORD",
+        "classe1": 13.4,
+        "distanceKm": 88
+      }
+    ],
+    "distanceTarifaireKm": 518.28,
+    "noteSegments": "Jonction à Lyon : le tarif APRR s'arrête à Villefranche-Limas et le tarif AREA commence à Saint-Quentin-Fallavier ; la traversée de l'agglomération lyonnaise est sans péage."
+  },
+  {
+    "id": "paris-clermont-ferrand",
+    "departId": "paris",
+    "arriveeId": "clermont-ferrand",
+    "departNom": "Paris",
+    "arriveeNom": "Clermont-Ferrand",
+    "distanceKm": 434,
+    "dureeAutorouteMinutes": 237,
+    "dureeSansPeageMinutes": 383,
+    "carburantEstimeL": 29.5,
+    "peageClasse1": 41.7,
+    "peageClasse2": 62.8,
+    "peageClasse5": 24.2,
+    "autoroutes": [
+      "A10",
+      "A71"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes",
+      "APRR"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Paris (La Folie-Bessin) / Orléans-nord",
+      "ORLEANS-NORD",
+      "GERZAT-VILLE"
+    ],
+    "itineraireSansPeage": "N7 via Nevers et Moulins",
+    "resume": "A10 jusqu'à Orléans puis A71 à travers la Sologne et le Bourbonnais jusqu'aux volcans d'Auvergne.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      },
+      {
+        "reseau": "APRR",
+        "document": "Tarifs autoroutes APRR (data.gouv.fr, Licence Ouverte 2.0)",
+        "url": "https://www.data.gouv.fr/datasets/tarifs-autoroutes-aprr",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Paris (La Folie-Bessin) / Orléans-nord",
+        "classe1": 12,
+        "distanceKm": null
+      },
+      {
+        "reseau": "APRR",
+        "libelle": "ORLEANS-NORD → GERZAT-VILLE",
+        "classe1": 29.7,
+        "distanceKm": 287.52
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Somme du tarif VINCI jusqu'à Orléans-nord et du tarif de l'A71 publié par APRR d'Orléans-nord à Clermont-Ferrand (Gerzat)."
+  },
+  {
+    "id": "paris-deauville",
+    "departId": "paris",
+    "arriveeId": "deauville",
+    "departNom": "Paris",
+    "arriveeNom": "Deauville",
+    "distanceKm": 219,
+    "dureeAutorouteMinutes": 119,
+    "dureeSansPeageMinutes": 193,
+    "carburantEstimeL": 14.9,
+    "peageClasse1": 15.2,
+    "peageClasse2": 23.9,
+    "peageClasse5": 9.4,
+    "autoroutes": [
+      "A13",
+      "A132"
+    ],
+    "concessionnaires": [
+      "Sanef / SAPN"
+    ],
+    "fluxLibre": true,
+    "garesPeage": [
+      "Portiques de flux libre de Buchelay, Heudebouville, Beuzeville"
+    ],
+    "itineraireSansPeage": "N13 et D613 via Évreux et Lisieux",
+    "resume": "L'autoroute de Normandie A13 ne comporte plus aucune barrière d'arrêt depuis fin 2024. Le paiement doit être effectué en ligne ou par badge télépéage.",
+    "tarifOfficiel": false,
+    "sources": [],
+    "segments": [],
+    "distanceTarifaireKm": null,
+    "fluxLibreDetails": "ATTENTION : l'A13 est en péage en FLUX LIBRE (sans barrière physique). Vous devez régler votre péage sous 72h sur sanef.com ou avec un badge de télépéage.",
+    "motifEstimation": "Grille SAPN (A13, A132) non intégrée : tarif estimé."
+  },
+  {
+    "id": "paris-dijon",
+    "departId": "paris",
+    "arriveeId": "dijon",
+    "departNom": "Paris",
+    "arriveeNom": "Dijon",
+    "distanceKm": 328,
+    "dureeAutorouteMinutes": 179,
+    "dureeSansPeageMinutes": 289,
+    "carburantEstimeL": 22.3,
+    "peageClasse1": 22.2,
+    "peageClasse2": 34.1,
+    "peageClasse5": 13.1,
+    "autoroutes": [
+      "A6",
+      "A38"
+    ],
+    "concessionnaires": [
+      "APRR"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "FLEURY-EN-BIERE",
+      "POUILLY-EN-AUXOIS"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Paris à Dijon par A6, A38, réseau APRR. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "APRR",
+        "document": "Tarifs autoroutes APRR (data.gouv.fr, Licence Ouverte 2.0)",
+        "url": "https://www.data.gouv.fr/datasets/tarifs-autoroutes-aprr",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "libelle": "FLEURY-EN-BIERE → POUILLY-EN-AUXOIS",
+        "classe1": 22.2,
+        "distanceKm": 237.48
+      }
+    ],
+    "distanceTarifaireKm": 237.48,
+    "noteSegments": "Sortie à Pouilly-en-Auxois ; l'A38 jusqu'à Dijon est gratuite."
+  },
+  {
+    "id": "paris-grenoble",
+    "departId": "paris",
+    "arriveeId": "grenoble",
+    "departNom": "Paris",
+    "arriveeNom": "Grenoble",
+    "distanceKm": 602,
+    "dureeAutorouteMinutes": 328,
+    "dureeSansPeageMinutes": 531,
+    "carburantEstimeL": 40.9,
+    "peageClasse1": 55,
+    "peageClasse2": 86,
+    "peageClasse5": 31.6,
+    "autoroutes": [
+      "A6",
+      "A43",
+      "A48"
+    ],
+    "concessionnaires": [
+      "APRR",
+      "AREA"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "FLEURY-EN-BIERE",
+      "VILLEFRANCHE-LIMAS",
+      "ST QUENTIN FAL. BARRIERE",
+      "VOREPPE BARRIERE"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Paris à Grenoble par A6, A43, A48, réseau APRR, AREA. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "APRR",
+        "document": "Tarifs autoroutes APRR (data.gouv.fr, Licence Ouverte 2.0)",
+        "url": "https://www.data.gouv.fr/datasets/tarifs-autoroutes-aprr",
+        "dateTarifs": "2026-02-01"
+      },
+      {
+        "reseau": "AREA",
+        "document": "Tarifs autoroutes AREA (jeu « Tarifs autoroutes APRR », data.gouv.fr, Licence Ouverte 2.0)",
+        "url": "https://www.data.gouv.fr/datasets/tarifs-autoroutes-aprr",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "libelle": "FLEURY-EN-BIERE → VILLEFRANCHE-LIMAS",
+        "classe1": 41.3,
+        "distanceKm": 430.28
+      },
+      {
+        "reseau": "AREA",
+        "libelle": "ST QUENTIN FAL. BARRIERE → VOREPPE BARRIERE",
+        "classe1": 13.7,
+        "distanceKm": 100
+      }
+    ],
+    "distanceTarifaireKm": 530.28,
+    "noteSegments": "Jonction à Lyon : le tarif APRR s'arrête à Villefranche-Limas et le tarif AREA commence à Saint-Quentin-Fallavier ; la traversée de l'agglomération lyonnaise est sans péage."
+  },
+  {
+    "id": "paris-le-mans",
+    "departId": "paris",
+    "arriveeId": "le-mans",
+    "departNom": "Paris",
+    "arriveeNom": "Le Mans",
+    "distanceKm": 231,
+    "dureeAutorouteMinutes": 126,
+    "dureeSansPeageMinutes": 204,
+    "carburantEstimeL": 15.7,
+    "peageClasse1": 21.6,
+    "peageClasse2": 33.2,
+    "peageClasse5": 13.6,
+    "autoroutes": [
+      "A11"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Paris (La Folie-Bessin) / Le Mans-nord"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Paris à Le Mans par A11, réseau VINCI Autoroutes. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Paris (La Folie-Bessin) / Le Mans-nord",
+        "classe1": 21.6,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Tarif jusqu'à la sortie Le Mans-nord."
+  },
+  {
+    "id": "paris-lille",
+    "departId": "paris",
+    "arriveeId": "lille",
+    "departNom": "Paris",
+    "arriveeNom": "Lille",
+    "distanceKm": 254,
+    "dureeAutorouteMinutes": 139,
+    "dureeSansPeageMinutes": 224,
+    "carburantEstimeL": 17.3,
+    "peageClasse1": 18.9,
+    "peageClasse2": 27.5,
+    "peageClasse5": 11.6,
+    "autoroutes": [
+      "A1"
+    ],
+    "concessionnaires": [
+      "Sanef"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "PARIS / ROISSY (péage de Chamant)",
+      "LILLE / DOURGES (péage de Fresnes)"
+    ],
+    "itineraireSansPeage": "D1017 (ancienne N17) via Senlis et Péronne",
+    "resume": "Trajet très rapide par l'A1. La section finale entre Arras et Lille est entièrement gratuite.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "SANEF",
+        "document": "Brochure « Tarifs de péage 2026 » Sanef",
+        "url": "https://www.autoroutes.sanef.com/fr/grilles-tarifs-de-peage",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "SANEF",
+        "libelle": "PARIS / ROISSY (péage de Chamant) → LILLE / DOURGES (péage de Fresnes)",
+        "classe1": 18.9,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null
+  },
+  {
+    "id": "paris-lyon",
+    "departId": "paris",
+    "arriveeId": "lyon",
+    "departNom": "Paris",
+    "arriveeNom": "Lyon",
+    "distanceKm": 489,
+    "dureeAutorouteMinutes": 267,
+    "dureeSansPeageMinutes": 431,
+    "carburantEstimeL": 33.3,
+    "peageClasse1": 41.3,
+    "peageClasse2": 64.3,
+    "peageClasse5": 24.8,
+    "autoroutes": [
+      "A6"
+    ],
+    "concessionnaires": [
+      "APRR"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "FLEURY-EN-BIERE",
+      "VILLEFRANCHE-LIMAS"
+    ],
+    "itineraireSansPeage": "N6 et D906 via Auxerre, Chalon-sur-Saône et Mâcon",
+    "resume": "L'axe majeur de l'Autoroute du Soleil (A6). Le péage principal est réglé à la barrière de Villefranche-sur-Saône.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "APRR",
+        "document": "Tarifs autoroutes APRR (data.gouv.fr, Licence Ouverte 2.0)",
+        "url": "https://www.data.gouv.fr/datasets/tarifs-autoroutes-aprr",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "libelle": "FLEURY-EN-BIERE → VILLEFRANCHE-LIMAS",
+        "classe1": 41.3,
+        "distanceKm": 430.28
+      }
+    ],
+    "distanceTarifaireKm": 430.28
+  },
+  {
+    "id": "paris-marseille",
+    "departId": "paris",
+    "arriveeId": "marseille",
+    "departNom": "Paris",
+    "arriveeNom": "Marseille",
+    "distanceKm": 826,
+    "dureeAutorouteMinutes": 451,
+    "dureeSansPeageMinutes": 729,
+    "carburantEstimeL": 56.2,
+    "peageClasse1": 69.4,
+    "peageClasse2": 110,
+    "peageClasse5": 41.8,
+    "autoroutes": [
+      "A6",
+      "A7"
+    ],
+    "concessionnaires": [
+      "APRR",
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "FLEURY-EN-BIERE",
+      "VILLEFRANCHE-LIMAS",
+      "Lyon / Marseille - Aix"
+    ],
+    "itineraireSansPeage": "N6 jusqu'à Lyon puis N7 le long du Rhône",
+    "resume": "La grande liaison Paris-Méditerranée cumule l'A6 jusqu'à Lyon puis l'A7 jusqu'à Marseille. En été, prévoir des ralentissements importants dans la vallée du Rhône.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "APRR",
+        "document": "Tarifs autoroutes APRR (data.gouv.fr, Licence Ouverte 2.0)",
+        "url": "https://www.data.gouv.fr/datasets/tarifs-autoroutes-aprr",
+        "dateTarifs": "2026-02-01"
+      },
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "libelle": "FLEURY-EN-BIERE → VILLEFRANCHE-LIMAS",
+        "classe1": 41.3,
+        "distanceKm": 430.28
+      },
+      {
+        "reseau": "VINCI",
+        "libelle": "Lyon / Marseille - Aix",
+        "classe1": 28.1,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Jonction à Lyon : la traversée de l'agglomération lyonnaise est sans péage entre les deux tarifs. Tarif jusqu'à Aix-en-Provence ; la liaison Aix-en-Provence – Marseille est gratuite."
+  },
+  {
+    "id": "paris-metz",
+    "departId": "paris",
+    "arriveeId": "metz",
+    "departNom": "Paris",
+    "arriveeNom": "Metz",
+    "distanceKm": 351,
+    "dureeAutorouteMinutes": 191,
+    "dureeSansPeageMinutes": 310,
+    "carburantEstimeL": 23.9,
+    "peageClasse1": 29.5,
+    "peageClasse2": 45,
+    "peageClasse5": 19,
+    "autoroutes": [
+      "A4"
+    ],
+    "concessionnaires": [
+      "Sanef"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "PARIS / NOISY-LE-GRAND (péage de Coutevroult)",
+      "METZ (A31)"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Paris à Metz par A4, réseau Sanef. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "SANEF",
+        "document": "Brochure « Tarifs de péage 2026 » Sanef",
+        "url": "https://www.autoroutes.sanef.com/fr/grilles-tarifs-de-peage",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "SANEF",
+        "libelle": "PARIS / NOISY-LE-GRAND (péage de Coutevroult) → METZ (A31)",
+        "classe1": 29.5,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null
+  },
+  {
+    "id": "paris-montpellier",
+    "departId": "paris",
+    "arriveeId": "montpellier",
+    "departNom": "Paris",
+    "arriveeNom": "Montpellier",
+    "distanceKm": 744,
+    "dureeAutorouteMinutes": 406,
+    "dureeSansPeageMinutes": 656,
+    "carburantEstimeL": 50.6,
+    "peageClasse1": 74.1,
+    "peageClasse2": 115.6,
+    "peageClasse5": 44,
+    "autoroutes": [
+      "A6",
+      "A7",
+      "A9"
+    ],
+    "concessionnaires": [
+      "APRR",
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "FLEURY-EN-BIERE",
+      "VILLEFRANCHE-LIMAS",
+      "Lyon / Montpellier"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Paris à Montpellier par A6, A7, A9, réseau APRR, VINCI Autoroutes. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "APRR",
+        "document": "Tarifs autoroutes APRR (data.gouv.fr, Licence Ouverte 2.0)",
+        "url": "https://www.data.gouv.fr/datasets/tarifs-autoroutes-aprr",
+        "dateTarifs": "2026-02-01"
+      },
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "libelle": "FLEURY-EN-BIERE → VILLEFRANCHE-LIMAS",
+        "classe1": 41.3,
+        "distanceKm": 430.28
+      },
+      {
+        "reseau": "VINCI",
+        "libelle": "Lyon / Montpellier",
+        "classe1": 32.8,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Jonction à Lyon : la traversée de l'agglomération lyonnaise est sans péage entre les deux tarifs."
+  },
+  {
+    "id": "paris-nantes",
+    "departId": "paris",
+    "arriveeId": "nantes",
+    "departNom": "Paris",
+    "arriveeNom": "Nantes",
+    "distanceKm": 428,
+    "dureeAutorouteMinutes": 233,
+    "dureeSansPeageMinutes": 378,
+    "carburantEstimeL": 29.1,
+    "peageClasse1": 43.3,
+    "peageClasse2": 67,
+    "peageClasse5": 26.4,
+    "autoroutes": [
+      "A11"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Paris (La Folie-Bessin) / Nantes"
+    ],
+    "itineraireSansPeage": "D923 et N23 via Chartres et Le Mans",
+    "resume": "L'autoroute Océane (A11) dessert Chartres, Le Mans et Angers avant de rejoindre la métropole nantaise.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Paris (La Folie-Bessin) / Nantes",
+        "classe1": 43.3,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null
+  },
+  {
+    "id": "paris-nice",
+    "departId": "paris",
+    "arriveeId": "nice",
+    "departNom": "Paris",
+    "arriveeNom": "Nice",
+    "distanceKm": 856,
+    "dureeAutorouteMinutes": 467,
+    "dureeSansPeageMinutes": 755,
+    "carburantEstimeL": 58.2,
+    "peageClasse1": 90.6,
+    "peageClasse2": 141.5,
+    "peageClasse5": 54.8,
+    "autoroutes": [
+      "A6",
+      "A7",
+      "A8"
+    ],
+    "concessionnaires": [
+      "APRR",
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "FLEURY-EN-BIERE",
+      "VILLEFRANCHE-LIMAS",
+      "Lyon / Marseille - Aix",
+      "Aix / Nice"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Paris à Nice par A6, A7, A8, réseau APRR, VINCI Autoroutes. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "APRR",
+        "document": "Tarifs autoroutes APRR (data.gouv.fr, Licence Ouverte 2.0)",
+        "url": "https://www.data.gouv.fr/datasets/tarifs-autoroutes-aprr",
+        "dateTarifs": "2026-02-01"
+      },
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "APRR",
+        "libelle": "FLEURY-EN-BIERE → VILLEFRANCHE-LIMAS",
+        "classe1": 41.3,
+        "distanceKm": 430.28
+      },
+      {
+        "reseau": "VINCI",
+        "libelle": "Lyon / Marseille - Aix",
+        "classe1": 28.1,
+        "distanceKm": null
+      },
+      {
+        "reseau": "VINCI",
+        "libelle": "Aix / Nice",
+        "classe1": 21.2,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Jonction à Lyon : la traversée de l'agglomération lyonnaise est sans péage entre les deux tarifs. Jonction à Aix-en-Provence entre l'A7 et l'A8."
+  },
+  {
+    "id": "paris-orleans",
+    "departId": "paris",
+    "arriveeId": "orleans",
+    "departNom": "Paris",
+    "arriveeNom": "Orléans",
+    "distanceKm": 139,
+    "dureeAutorouteMinutes": 76,
+    "dureeSansPeageMinutes": 123,
+    "carburantEstimeL": 9.5,
+    "peageClasse1": 12,
+    "peageClasse2": 17.1,
+    "peageClasse5": 6.8,
+    "autoroutes": [
+      "A10"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Paris (La Folie-Bessin) / Orléans-nord"
+    ],
+    "itineraireSansPeage": "N20 gratuite à 2x2 voies de Paris à Orléans",
+    "resume": "La N20 constitue une alternative directe et gratuite de qualité pour relier Paris à Orléans.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Paris (La Folie-Bessin) / Orléans-nord",
+        "classe1": 12,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Tarif jusqu'à la sortie Orléans-nord."
+  },
+  {
+    "id": "paris-poitiers",
+    "departId": "paris",
+    "arriveeId": "poitiers",
+    "departNom": "Paris",
+    "arriveeNom": "Poitiers",
+    "distanceKm": 368,
+    "dureeAutorouteMinutes": 201,
+    "dureeSansPeageMinutes": 325,
+    "carburantEstimeL": 25,
+    "peageClasse1": 40.9,
+    "peageClasse2": 62.1,
+    "peageClasse5": 25.3,
+    "autoroutes": [
+      "A10"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Paris (La Folie-Bessin) / Poitiers-sud"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Paris à Poitiers par A10, réseau VINCI Autoroutes. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Paris (La Folie-Bessin) / Poitiers-sud",
+        "classe1": 40.9,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Tarif jusqu'à la sortie Poitiers-sud."
+  },
+  {
+    "id": "paris-reims",
+    "departId": "paris",
+    "arriveeId": "reims",
+    "departNom": "Paris",
+    "arriveeNom": "Reims",
+    "distanceKm": 163,
+    "dureeAutorouteMinutes": 89,
+    "dureeSansPeageMinutes": 144,
+    "carburantEstimeL": 11.1,
+    "peageClasse1": 12.6,
+    "peageClasse2": 18.9,
+    "peageClasse5": 8,
+    "autoroutes": [
+      "A4"
+    ],
+    "concessionnaires": [
+      "Sanef"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "PARIS / NOISY-LE-GRAND (péage de Coutevroult)",
+      "REIMS OUEST (péage de Thillois)"
+    ],
+    "itineraireSansPeage": "N3 et D1003 via Meaux et Château-Thierry",
+    "resume": "Accès direct à la capitale de la Champagne par l'A4.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "SANEF",
+        "document": "Brochure « Tarifs de péage 2026 » Sanef",
+        "url": "https://www.autoroutes.sanef.com/fr/grilles-tarifs-de-peage",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "SANEF",
+        "libelle": "PARIS / NOISY-LE-GRAND (péage de Coutevroult) → REIMS OUEST (péage de Thillois)",
+        "classe1": 12.6,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null
+  },
+  {
+    "id": "paris-rennes",
+    "departId": "paris",
+    "arriveeId": "rennes",
+    "departNom": "Paris",
+    "arriveeNom": "Rennes",
+    "distanceKm": 385,
+    "dureeAutorouteMinutes": 210,
+    "dureeSansPeageMinutes": 340,
+    "carburantEstimeL": 26.2,
+    "peageClasse1": 32.3,
+    "peageClasse2": 50.6,
+    "peageClasse5": 21.6,
+    "autoroutes": [
+      "A11",
+      "A81"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Paris (La Folie-Bessin) / La Gravelle (Vitré)"
+    ],
+    "itineraireSansPeage": "N12 gratuite à 2x2 voies via Dreux, Alençon et Fougères",
+    "resume": "A11 jusqu'au Mans puis A81 jusqu'à La Gravelle. Dès l'entrée en Bretagne, l'ensemble du réseau routier et autoroutier est 100 % gratuit.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Paris (La Folie-Bessin) / La Gravelle (Vitré)",
+        "classe1": 32.3,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Tarif jusqu'à La Gravelle (Vitré), dernière barrière avant Rennes."
+  },
+  {
+    "id": "paris-rouen",
+    "departId": "paris",
+    "arriveeId": "rouen",
+    "departNom": "Paris",
+    "arriveeNom": "Rouen",
+    "distanceKm": 140,
+    "dureeAutorouteMinutes": 76,
+    "dureeSansPeageMinutes": 124,
+    "carburantEstimeL": 9.5,
+    "peageClasse1": 8.7,
+    "peageClasse2": 13.6,
+    "peageClasse5": 5.4,
+    "autoroutes": [
+      "A13"
+    ],
+    "concessionnaires": [
+      "Sanef / SAPN"
+    ],
+    "fluxLibre": true,
+    "garesPeage": [
+      "Portiques flux libre de Buchelay et Heudebouville"
+    ],
+    "itineraireSansPeage": "N14 par le Vexin via Cergy et Magny-en-Vexin (100% gratuit)",
+    "resume": "Trajet sous portiques flux libre. L'alternative par la N14 est très rapide et entièrement gratuite.",
+    "tarifOfficiel": false,
+    "sources": [],
+    "segments": [],
+    "distanceTarifaireKm": null,
+    "fluxLibreDetails": "A13 en flux libre : pas d'arrêt aux barrières. Paiement sous 72h obligatoire.",
+    "motifEstimation": "Grille SAPN (A13) non intégrée : tarif estimé."
+  },
+  {
+    "id": "paris-strasbourg",
+    "departId": "paris",
+    "arriveeId": "strasbourg",
+    "departNom": "Paris",
+    "arriveeNom": "Strasbourg",
+    "distanceKm": 497,
+    "dureeAutorouteMinutes": 271,
+    "dureeSansPeageMinutes": 439,
+    "carburantEstimeL": 33.8,
+    "peageClasse1": 44.7,
+    "peageClasse2": 68.8,
+    "peageClasse5": 27.7,
+    "autoroutes": [
+      "A4"
+    ],
+    "concessionnaires": [
+      "Sanef"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "PARIS / NOISY-LE-GRAND (péage de Coutevroult)",
+      "STRASBOURG (péage de Schwindratzheim)"
+    ],
+    "itineraireSansPeage": "N4 gratuite à 2x2 voies via Saint-Dizier et Nancy",
+    "resume": "Liaison directe par l'A4. L'alternative par la N4 est très populaire pour économiser l'intégralité du péage.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "SANEF",
+        "document": "Brochure « Tarifs de péage 2026 » Sanef",
+        "url": "https://www.autoroutes.sanef.com/fr/grilles-tarifs-de-peage",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "SANEF",
+        "libelle": "PARIS / NOISY-LE-GRAND (péage de Coutevroult) → STRASBOURG (péage de Schwindratzheim)",
+        "classe1": 44.7,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null
+  },
+  {
+    "id": "paris-toulouse",
+    "departId": "paris",
+    "arriveeId": "toulouse",
+    "departNom": "Paris",
+    "arriveeNom": "Toulouse",
+    "distanceKm": 735,
+    "dureeAutorouteMinutes": 401,
+    "dureeSansPeageMinutes": 649,
+    "carburantEstimeL": 50,
+    "peageClasse1": 42.4,
+    "peageClasse2": 66.3,
+    "peageClasse5": 26.1,
+    "autoroutes": [
+      "A10",
+      "A71",
+      "A20",
+      "A62"
+    ],
+    "concessionnaires": [
+      "Cofiroute",
+      "APRR",
+      "VINCI ASF"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Saint-Arnoult",
+      "Gignac",
+      "Toulouse-Nord"
+    ],
+    "itineraireSansPeage": "Profiter des 270 km gratuits de l'A20 de Vierzon à Brive",
+    "resume": "L'un des trajets les plus avantageux de France grâce à la gratuité de la majeure partie de l'autoroute A20 (L'Occitane).",
+    "tarifOfficiel": false,
+    "sources": [],
+    "segments": [],
+    "distanceTarifaireKm": null,
+    "motifEstimation": "Sections VINCI de l'A20 hors des liaisons publiées : tarif estimé."
+  },
+  {
+    "id": "paris-tours",
+    "departId": "paris",
+    "arriveeId": "tours",
+    "departNom": "Paris",
+    "arriveeNom": "Tours",
+    "distanceKm": 255,
+    "dureeAutorouteMinutes": 139,
+    "dureeSansPeageMinutes": 225,
+    "carburantEstimeL": 17.3,
+    "peageClasse1": 26,
+    "peageClasse2": 40.1,
+    "peageClasse5": 16.2,
+    "autoroutes": [
+      "A10"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Paris (La Folie-Bessin) / Tours-centre"
+    ],
+    "itineraireSansPeage": "N10 et D910 via Châteaudun et Vendôme",
+    "resume": "Trajet fluide par l'A10 reliant Paris au cœur des Châteaux de la Loire.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Paris (La Folie-Bessin) / Tours-centre",
+        "classe1": 26,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Tarif jusqu'à la sortie Tours-centre."
   },
   {
     "id": "toulouse-montpellier",
@@ -368,18 +2768,44 @@
     "departNom": "Toulouse",
     "arriveeNom": "Montpellier",
     "distanceKm": 245,
-    "dureeAutorouteMinutes": 150,
-    "dureeSansPeageMinutes": 230,
-    "peageClasse1": 26.40,
-    "peageClasse2": 41.20,
-    "peageClasse5": 16.20,
-    "autoroutes": ["A61", "A9"],
-    "concessionnaires": ["VINCI Autoroutes (ASF)"],
+    "dureeAutorouteMinutes": 134,
+    "dureeSansPeageMinutes": 216,
+    "carburantEstimeL": 16.7,
+    "peageClasse1": 27.6,
+    "peageClasse2": 41.9,
+    "peageClasse5": 15.7,
+    "autoroutes": [
+      "A61",
+      "A9"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
     "fluxLibre": false,
-    "garesPeage": ["Toulouse-Sud", "Gallargues"],
+    "garesPeage": [
+      "Montpellier / Toulouse sud-ouest"
+    ],
     "itineraireSansPeage": "D8113 et N113 via Carcassonne et Béziers",
-    "carburantEstimeL": 17,
-    "resume": "A61 via Carcassonne puis A9 à partir de Narbonne le long du littoral languedocien."
+    "resume": "A61 via Carcassonne puis A9 à partir de Narbonne le long du littoral languedocien.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Montpellier / Toulouse sud-ouest",
+        "classe1": 27.6,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Tarif jusqu'à la sortie Toulouse sud-ouest."
   },
   {
     "id": "toulouse-perpignan",
@@ -387,139 +2813,76 @@
     "arriveeId": "perpignan",
     "departNom": "Toulouse",
     "arriveeNom": "Perpignan",
-    "distanceKm": 205,
-    "dureeAutorouteMinutes": 125,
-    "dureeSansPeageMinutes": 195,
-    "peageClasse1": 21.60,
-    "peageClasse2": 33.70,
-    "peageClasse5": 13.20,
-    "autoroutes": ["A61", "A9"],
-    "concessionnaires": ["VINCI Autoroutes (ASF)"],
+    "distanceKm": 195,
+    "dureeAutorouteMinutes": 106,
+    "dureeSansPeageMinutes": 172,
+    "carburantEstimeL": 13.3,
+    "peageClasse1": 21.6,
+    "peageClasse2": 33.7,
+    "peageClasse5": 13.2,
+    "autoroutes": [
+      "A61",
+      "A9"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes (ASF)"
+    ],
     "fluxLibre": false,
-    "garesPeage": ["Toulouse-Sud", "Perpignan-Nord"],
+    "garesPeage": [
+      "Toulouse-Sud",
+      "Perpignan-Nord"
+    ],
     "itineraireSansPeage": "D8113 et D6009",
-    "carburantEstimeL": 14,
-    "resume": "Accès rapide aux plages catalanes et à l'Espagne via l'A61 et l'A9."
+    "resume": "Accès rapide aux plages catalanes et à l'Espagne via l'A61 et l'A9.",
+    "tarifOfficiel": false,
+    "sources": [],
+    "segments": [],
+    "distanceTarifaireKm": null,
+    "motifEstimation": "Aucune liaison VINCI publiée jusqu'à Perpignan : tarif estimé."
   },
   {
-    "id": "marseille-nice",
-    "departId": "marseille",
-    "arriveeId": "nice",
-    "departNom": "Marseille",
-    "arriveeNom": "Nice",
-    "distanceKm": 205,
-    "dureeAutorouteMinutes": 135,
-    "dureeSansPeageMinutes": 220,
-    "peageClasse1": 20.90,
-    "peageClasse2": 32.60,
-    "peageClasse5": 12.80,
-    "autoroutes": ["A8"],
-    "concessionnaires": ["VINCI Autoroutes (Escota)"],
+    "id": "tours-bordeaux",
+    "departId": "tours",
+    "arriveeId": "bordeaux",
+    "departNom": "Tours",
+    "arriveeNom": "Bordeaux",
+    "distanceKm": 376,
+    "dureeAutorouteMinutes": 205,
+    "dureeSansPeageMinutes": 332,
+    "carburantEstimeL": 25.6,
+    "peageClasse1": 34.9,
+    "peageClasse2": 53.5,
+    "peageClasse5": 21.5,
+    "autoroutes": [
+      "A10"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
     "fluxLibre": false,
-    "garesPeage": ["La Barque", "Fréjus", "Antibes"],
-    "itineraireSansPeage": "DN7 (ancienne Route Nationale 7) via Brignoles",
-    "carburantEstimeL": 14,
-    "resume": "L'autoroute de la Côte d'Azur A8 est un péage ouvert comportant plusieurs barrières successives (La Barque, Le Muy, Fréjus, Antibes)."
-  },
-  {
-    "id": "clermont-ferrand-beziers",
-    "departId": "clermont-ferrand",
-    "arriveeId": "beziers",
-    "departNom": "Clermont-Ferrand",
-    "arriveeNom": "Béziers",
-    "distanceKm": 340,
-    "dureeAutorouteMinutes": 215,
-    "dureeSansPeageMinutes": 240,
-    "peageClasse1": 10.10,
-    "peageClasse2": 15.80,
-    "peageClasse5": 6.20,
-    "autoroutes": ["A75"],
-    "concessionnaires": ["État (gratuit)", "Compagnie Eiffage du Viaduc de Millau"],
-    "fluxLibre": false,
-    "garesPeage": ["Péage de Millau-Saint-Germain"],
-    "itineraireSansPeage": "Sortir de l'A75 avant Millau et traverser la ville de Millau pour éviter le péage du viaduc",
-    "carburantEstimeL": 24,
-    "resume": "L'autoroute A75 est ENTIÈREMENT GRATUITE sur 335 km, seul le franchissement du Viaduc de Millau est payant (10,10 € hors saison, 13,30 € en été)."
-  },
-  {
-    "id": "paris-reims",
-    "departId": "paris",
-    "arriveeId": "reims",
-    "departNom": "Paris",
-    "arriveeNom": "Reims",
-    "distanceKm": 145,
-    "dureeAutorouteMinutes": 90,
-    "dureeSansPeageMinutes": 140,
-    "peageClasse1": 12.80,
-    "peageClasse2": 19.90,
-    "peageClasse5": 7.80,
-    "autoroutes": ["A4"],
-    "concessionnaires": ["Sanef"],
-    "fluxLibre": false,
-    "garesPeage": ["Montévrain", "Dormans", "Thillois"],
-    "itineraireSansPeage": "N3 et D1003 via Meaux et Château-Thierry",
-    "carburantEstimeL": 10,
-    "resume": "Accès direct à la capitale de la Champagne par l'A4."
-  },
-  {
-    "id": "paris-rouen",
-    "departId": "paris",
-    "arriveeId": "rouen",
-    "departNom": "Paris",
-    "arriveeNom": "Rouen",
-    "distanceKm": 135,
-    "dureeAutorouteMinutes": 85,
-    "dureeSansPeageMinutes": 130,
-    "peageClasse1": 8.70,
-    "peageClasse2": 13.60,
-    "peageClasse5": 5.40,
-    "autoroutes": ["A13"],
-    "concessionnaires": ["Sanef / SAPN"],
-    "fluxLibre": true,
-    "fluxLibreDetails": "A13 en flux libre : pas d'arrêt aux barrières. Paiement sous 72h obligatoire.",
-    "garesPeage": ["Portiques flux libre de Buchelay et Heudebouville"],
-    "itineraireSansPeage": "N14 par le Vexin via Cergy et Magny-en-Vexin (100% gratuit)",
-    "carburantEstimeL": 9,
-    "resume": "Trajet sous portiques flux libre. L'alternative par la N14 est très rapide et entièrement gratuite."
-  },
-  {
-    "id": "paris-orleans",
-    "departId": "paris",
-    "arriveeId": "orleans",
-    "departNom": "Paris",
-    "arriveeNom": "Orléans",
-    "distanceKm": 130,
-    "dureeAutorouteMinutes": 80,
-    "dureeSansPeageMinutes": 120,
-    "peageClasse1": 12.40,
-    "peageClasse2": 19.40,
-    "peageClasse5": 7.60,
-    "autoroutes": ["A10"],
-    "concessionnaires": ["Cofiroute"],
-    "fluxLibre": false,
-    "garesPeage": ["Saint-Arnoult", "Orléans-Nord"],
-    "itineraireSansPeage": "N20 gratuite à 2x2 voies de Paris à Orléans",
-    "carburantEstimeL": 9,
-    "resume": "La N20 constitue une alternative directe et gratuite de qualité pour relier Paris à Orléans."
-  },
-  {
-    "id": "lyon-geneve",
-    "departId": "lyon",
-    "arriveeId": "chamonix",
-    "departNom": "Lyon",
-    "arriveeNom": "Genève (frontière)",
-    "distanceKm": 150,
-    "dureeAutorouteMinutes": 95,
-    "dureeSansPeageMinutes": 150,
-    "peageClasse1": 18.20,
-    "peageClasse2": 28.40,
-    "peageClasse5": 11.10,
-    "autoroutes": ["A42", "A40"],
-    "concessionnaires": ["APRR", "ATMB"],
-    "fluxLibre": false,
-    "garesPeage": ["Beynost", "Châtillon-en-Michaille"],
-    "itineraireSansPeage": "D1084 via Bellegarde-sur-Valserine",
-    "carburantEstimeL": 11,
-    "resume": "L'A40 (Autoroute des Titans) traverse le Jura pour rejoindre la Suisse. Rappel : la vignette autoroutière suisse (40 CHF) est obligatoire pour rouler sur les autoroutes suisses."
+    "garesPeage": [
+      "Tours Centre (Sorigny) / Bordeaux (Virsac)"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Trajet de Tours à Bordeaux par A10, réseau VINCI Autoroutes. Tarifs officiels au 1er février 2026.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Tours Centre (Sorigny) / Bordeaux (Virsac)",
+        "classe1": 34.9,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Tarif entre Tours Centre (Sorigny) et la barrière de Virsac, dernière barrière avant Bordeaux."
   }
 ]

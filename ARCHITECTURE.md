@@ -113,9 +113,11 @@ interface Itineraire {
   arriveeId: string;
   autoroutes: string[];          // ['A6'] — affichage
   segments: Segment[];           // vide seulement si `estimation` est fourni
-  estimation?: {                 // trajet sans grille officielle disponible
+  estimation?: {                 // trajet sans grille officielle disponible (exclusif avec `segments` non vide)
     peageClasse1: number; peageClasse2: number; peageClasse5: number;
     motif: string;               // ex. « Grille SAPN (A13) non intégrée »
+    concessionnaires?: string[]; // sans segments, conservés pour l’affichage (défaut [])
+    garesPeage?: string[];
   };
   noteSegments?: string;         // ex. « Tarif depuis Aix-en-Provence (l’A7 Marseille–Aix est gratuite) »
   fluxLibre?: boolean;
@@ -129,6 +131,7 @@ interface Itineraire {
 
 ```ts
 tarifOfficiel: boolean;               // false si `estimation`
+motifEstimation?: string;             // motif de l’estimation, pour le bandeau de M3
 sources: { reseau: Reseau; document: string; url: string; dateTarifs: '2026-02-01' }[]; // une par réseau utilisé, sans doublon
 segments: { reseau: Reseau; libelle: string; classe1: number; distanceKm: number | null }[]; // détail affiché
 distanceTarifaireKm: number | null;   // somme officielle si tous les segments en ont une, sinon null
@@ -156,13 +159,23 @@ Choix des gares (à documenter dans le rapport du sous-agent, un trajet par lign
 - Liaison VINCI : ne l’utiliser pour un couple de villes que si ses extrémités sont ces villes (ou leur gare de péage). `Montpellier / Espagne (Perthus)` n’est **pas** Montpellier–Perpignan. Si l’extrémité est voisine (Aix pour Marseille), le dire dans `noteSegments`.
 - En cas de doute sur une gare, ne pas inventer : mettre le trajet en `estimation` (pour les 26 existants) ou ne pas le créer (pour les nouveaux), et le signaler dans le rapport.
 
-Villes : on peut ajouter à `data/villes.json` `angers`, `le-mans`, `amiens` et `calais` (coordonnées du centre-ville, département, région), et aucune autre.
+Villes : on peut ajouter à `data/villes.json` `angers`, `le-mans`, `amiens` et `calais` (coordonnées du centre-ville, département, région), plus `geneve` (« Genève », pour conserver `lyon-geneve`) et `beziers` (pour conserver `clermont-ferrand-beziers`), et aucune autre.
+
+Précisions validées le 2/12/2026 :
+
+- `paris-dijon` = APRR `FLEURY-EN-BIERE → POUILLY-EN-AUXOIS` (l’A38 Pouilly–Dijon est gratuite, à dire dans `noteSegments`).
+- `lyon-geneve` = APRR `BEYNOST → VIRY` (dernière gare avant la frontière, à dire dans `noteSegments`).
+- Pas de trajet quand l’itinéraire usuel est gratuit : `lille-calais` est exclu (A25 puis A16, sans péage).
+- Pas de trajet quand l’itinéraire usuel est incertain : `dijon-chambery` et `dijon-grenoble` sont exclus.
+- `paris-clermont-ferrand` = VINCI `Paris (La Folie-Bessin) / Orléans-nord` + APRR `ORLEANS-NORD → GERZAT-VILLE` (tarif A71 publié par APRR depuis Orléans), avec une `noteSegments` qui le dit.
+- Quand une extrémité de liaison VINCI n’est pas la ville elle-même (Toulouse nord-est, Toulouse sud-ouest, Aix, Poitiers-sud…), `noteSegments` le dit.
+- Le CSV APRR tronque certains libellés d’entrée au premier mot (`BESANCON`, `ST`, `DIJON`) : n’utiliser que des entrées dont le libellé complet est sans ambiguïté.
 
 Trajets attendus :
 
 - Les **26 existants**, mêmes `id`. Sans grille disponible → `estimation` avec leurs prix actuels et ce motif : `paris-rouen`, `paris-caen`, `paris-deauville` (SAPN, A13), `paris-toulouse` (sections VINCI de l’A20 hors liaisons publiées), `lyon-chamonix` (ATMB), `bordeaux-bayonne` (Atlandes), `toulouse-perpignan` (pas de liaison publiée jusqu’à Perpignan), `clermont-ferrand-beziers` (viaduc de Millau, Eiffage) ; `paris-clermont-ferrand` seulement si l’A71 au sud de Bourges n’est pas dans `aprr-2026-02.csv`.
 - **Nouveaux**, seulement s’ils se résolvent entièrement dans les sources, par exemple : liaisons VINCI (`paris-poitiers`, `paris-bourges`, `paris-le-mans`, `paris-angers`, `tours-bordeaux`, `nantes-bordeaux`, `nantes-angers`, `angers-tours`, `bordeaux-clermont-ferrand`, `bordeaux-lyon`, `bordeaux-marseille`, `bordeaux-montpellier`), APRR/AREA (`paris-dijon`, `dijon-lyon`, `paris-besancon`, `dijon-besancon`, `besancon-mulhouse`, `dijon-mulhouse`, `lyon-chambery`, `lyon-grenoble` corrigé, `grenoble-chambery`, `lyon-geneve` corrigé, `lyon-besancon`), Sanef (`paris-metz`, `paris-amiens`, `paris-calais`, `lille-calais`, `lille-reims` ; pas `reims-metz`, `reims-strasbourg` ni `metz-strasbourg`, illisibles dans la grille) et leurs combinaisons réelles (`paris-marseille`, `paris-montpellier` = APRR + VINCI Lyon/Montpellier, `paris-grenoble` = APRR + AREA, `paris-chambery`, `paris-avignon` seulement si une liaison VINCI le couvre).
-- Objectif : au moins **55 trajets à tarif officiel**. Mieux vaut moins de trajets que des trajets faux.
+- Objectif : au moins **54 trajets à tarif officiel** (55 visés au départ ; 54 après l’exclusion des itinéraires incertains). Mieux vaut moins de trajets que des trajets faux.
 
 Critères d’acceptation (`tests/trajets-officiels.test.ts`) :
 
@@ -172,7 +185,7 @@ Critères d’acceptation (`tests/trajets-officiels.test.ts`) :
 - `paris-strasbourg` classe 1 = 44,70, source Sanef.
 - `paris-rouen` : `tarifOfficiel` faux, motif SAPN.
 - Les 26 `id` historiques sont tous présents.
-- Au moins 55 trajets avec `tarifOfficiel` vrai ; aucun couple en double (dans un sens ou dans l’autre).
+- Au moins 54 trajets avec `tarifOfficiel` vrai ; aucun couple en double (dans un sens ou dans l’autre).
 - `data/trajets.json` est identique à `construireTrajets(...)` recalculé dans le test (le fichier versionné n’est pas obsolète).
 - Erreurs : ville inconnue, segment introuvable, id incohérent, doublon inverse.
 - `tests/seo.test.ts` reste vert : titres ≤ 65, descriptions 120–160 et uniques pour **tous** les trajets (adapter `seoTrajetDescription` si besoin, sans troncature).
