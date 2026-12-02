@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!autoroute) return {};
 
   const codeUpper = autoroute.code.toUpperCase();
-  const title = seoAutorouteTitle(codeUpper);
+  const title = seoAutorouteTitle(codeUpper, autoroute.fluxLibre);
   const description = seoAutorouteDescription(autoroute.descriptionSeo);
 
   return {

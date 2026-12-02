@@ -55,7 +55,18 @@ export function seoTrajetTitle(depart: string, arrivee: string, price: string): 
   ]);
 }
 
-export function seoAutorouteTitle(code: string): string {
+/**
+ * Titre d’une page d’autoroute. Pour une autoroute en flux libre, les
+ * internautes cherchent surtout comment payer le péage sans barrière : le
+ * titre le dit au lieu de nommer le concessionnaire.
+ */
+export function seoAutorouteTitle(code: string, fluxLibre: boolean): string {
+  if (fluxLibre) {
+    return seoPickTitle([
+      `Péage ${code} sans barrière 2026 : tarifs et paiement`,
+      `Péage ${code} sans barrière : tarifs et paiement`,
+    ]);
+  }
   return seoPickTitle([
     `Péage ${code} 2026 : tarifs et concessionnaire`,
     `Péage ${code} 2026 : tarifs`,

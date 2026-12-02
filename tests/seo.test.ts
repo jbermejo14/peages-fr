@@ -53,7 +53,7 @@ function trajetPages(): PageMeta[] {
 function autoroutePages(): PageMeta[] {
   return getAllAutoroutes().map((a) => ({
     label: `autoroute/${a.code}`,
-    title: seoAutorouteTitle(a.code.toUpperCase()),
+    title: seoAutorouteTitle(a.code.toUpperCase(), a.fluxLibre),
     description: seoAutorouteDescription(a.descriptionSeo),
   }));
 }
@@ -158,6 +158,11 @@ describe('SEO : titres et descriptions de toutes les pages', () => {
   it('exemple : majuscules seulement aux noms propres, variante courte si la plantilla ne tient pas', () => {
     assert.equal(seoTrajetTitle('Paris', 'Lyon', '38,70 €'), 'Péage Paris-Lyon 2026 : prix (38,70 €) | Ododex');
     assert.equal(seoTrajetTitle('Paris', 'Caen', '9 €'), 'Péage Paris-Caen 2026 : prix et itinéraire (9 €) | Ododex');
+  });
+
+  it('autoroute en flux libre : le titre annonce le péage sans barrière et le paiement', () => {
+    assert.equal(seoAutorouteTitle('A13', true), 'Péage A13 sans barrière 2026 : tarifs et paiement | Ododex');
+    assert.equal(seoAutorouteTitle('A6', false), 'Péage A6 2026 : tarifs et concessionnaire | Ododex');
   });
 
   it('seoFullTitle n’ajoute pas la marque deux fois', () => {
