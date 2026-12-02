@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { getAdSenseClient } from './AdSenseScript';
+import { FooterReseau } from './FooterReseau';
 
 export function Footer() {
   const hasAdsense = !!getAdSenseClient();
@@ -26,27 +27,7 @@ export function Footer() {
           </Link>
         </div>
 
-        {/* Liens transversaux des services Ododex France */}
-        <div className="pt-2 border-t border-line/60">
-          <p className="font-semibold text-fg mb-2">Tous les services automobiles Ododex en France :</p>
-          <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs">
-            <a href="/fr" className="hover:text-fg hover:underline">
-              ⛽ Prix des carburants
-            </a>
-            <a href="/fr/zfe" className="hover:text-fg hover:underline">
-              🌱 ZFE & Crit’Air
-            </a>
-            <a href="/fr/carte-grise" className="hover:text-fg hover:underline">
-              📄 Carte grise (simulateur taxe)
-            </a>
-            <a href="/fr/radars" className="hover:text-fg hover:underline">
-              📷 Radars & amendes
-            </a>
-            <a href="/fr/controle-technique" className="hover:text-fg hover:underline">
-              🔍 Contrôle technique & centres
-            </a>
-          </div>
-        </div>
+        <FooterReseau />
 
         <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-line/60">
           <div className="flex items-center gap-2">
