@@ -10,7 +10,7 @@ import {
   AlertTriangle,
   ChevronRight
 } from 'lucide-react';
-import { getAllTrajets, getAllAutoroutes, formatPrice, formatDurationHours } from '@/lib/peages';
+import { getAllTrajets, getAllAutoroutes, formatPeage, formatDurationHours } from '@/lib/peages';
 import type { Trajet } from '@/lib/peages';
 import { getAllGuides } from '@/lib/guides';
 import { TollCalculator } from '@/components/TollCalculator';
@@ -56,7 +56,7 @@ function CarteTrajet({ trajet, Titre }: CarteTrajetProps) {
             {trajet.autoroutes.join(' · ')}
           </span>
           <span className="text-base font-extrabold text-accent">
-            {trajet.tarifOfficiel ? '' : '≈ '}{formatPrice(trajet.peageClasse1)}
+            {trajet.tarifOfficiel ? '' : '≈ '}{formatPeage(trajet.peageClasse1, trajet)}
           </span>
         </div>
         <Titre className="text-sm font-bold text-fg group-hover:text-accent transition-colors">

@@ -146,8 +146,8 @@ describe('trajets calculés depuis les sources', () => {
     }
   });
 
-  it('chaque trajet officiel a au moins une source, un segment et des prix croissants avec la classe', () => {
-    for (const trajet of trajetsCalcules.filter((t) => t.tarifOfficiel)) {
+  it('chaque trajet à tarif officiel (hors sans péage) a au moins une source, un segment et des prix croissants avec la classe', () => {
+    for (const trajet of trajetsCalcules.filter((t) => t.tarifOfficiel && t.sansPeage === undefined)) {
       assert.ok(trajet.sources.length > 0 && trajet.segments.length > 0, trajet.id);
       assert.ok(trajet.peageClasse2 >= trajet.peageClasse1 && trajet.peageClasse1 >= trajet.peageClasse5, trajet.id);
     }
@@ -191,6 +191,50 @@ describe('trajets calculés depuis les sources', () => {
   it('trajets triés par id', () => {
     const identifiants = trajetsCalcules.map((t) => t.id);
     assert.deepEqual(identifiants, [...identifiants].sort());
+  });
+});
+
+describe('trajets sans péage et sections gratuites', () => {
+  it('paris-brest : liaison VINCI La Gravelle à 32,30 € avec sa note', () => {
+    const trajet = trajetCalcule('paris-brest');
+    assert.equal(trajet.peageClasse1, 32.3);
+    assert.equal(trajet.tarifOfficiel, true);
+    assert.equal(trajet.sansPeage, undefined);
+    assert.equal(trajet.segments[0].libelle, 'Paris (La Folie-Bessin) / La Gravelle (Vitré)');
+    assert.equal(trajet.noteSegments, "Péage jusqu'à La Gravelle, puis N157 et N12 gratuites par Rennes jusqu'à Brest");
+  });
+
+  it('rennes-brest : prix 0 dans les trois classes, sans source ni segment', () => {
+    const trajet = trajetCalcule('rennes-brest');
+    assert.deepEqual([trajet.peageClasse1, trajet.peageClasse2, trajet.peageClasse5], [0, 0, 0]);
+    assert.equal(trajet.sansPeage, 'N12, voie express gratuite');
+    assert.equal(trajet.tarifOfficiel, true);
+    assert.deepEqual(trajet.sources, []);
+    assert.deepEqual(trajet.segments, []);
+    assert.equal(trajet.distanceTarifaireKm, null);
+    assert.deepEqual(trajet.autoroutes, ['N12']);
+  });
+
+  it('nantes-rennes, nantes-brest et rennes-caen : sans péage avec leur voie', () => {
+    assert.equal(trajetCalcule('nantes-rennes').sansPeage, 'N137, voie express gratuite');
+    assert.equal(trajetCalcule('nantes-brest').sansPeage, 'N165, voie express gratuite');
+    assert.equal(trajetCalcule('rennes-caen').sansPeage, 'A84, autoroute non concédée et gratuite');
+  });
+
+  it('le résumé généré d’un trajet sans péage cite la voie et le motif', () => {
+    const itineraire = itineraireTest({ segments: [], sansPeage: { motif: 'N12, voie express gratuite' } });
+    const [trajet] = construireTrajets([itineraire], TABLES_TEST, VILLES_TEST);
+    assert.equal(trajet.resume, 'Trajet de Ville A à Ville B sans péage : N12, voie express gratuite.');
+  });
+
+  it('erreur si sansPeage est combiné avec des segments ou une estimation', () => {
+    const sansPeage = { motif: 'N12, voie express gratuite' };
+    assert.throws(() => construireTrajets([itineraireTest({ sansPeage })], TABLES_TEST, VILLES_TEST), /exclusifs/);
+    const estimation = { peageClasse1: 1, peageClasse2: 2, peageClasse5: 1, motif: 'x' };
+    assert.throws(
+      () => construireTrajets([itineraireTest({ segments: [], estimation, sansPeage })], TABLES_TEST, VILLES_TEST),
+      /exclusifs/
+    );
   });
 });
 

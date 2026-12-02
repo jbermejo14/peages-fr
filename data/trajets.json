@@ -1382,6 +1382,60 @@
     "distanceTarifaireKm": null
   },
   {
+    "id": "nantes-brest",
+    "departId": "nantes",
+    "arriveeId": "brest",
+    "departNom": "Nantes",
+    "arriveeNom": "Brest",
+    "distanceKm": 319,
+    "dureeAutorouteMinutes": 174,
+    "dureeSansPeageMinutes": 281,
+    "carburantEstimeL": 21.7,
+    "peageClasse1": 0,
+    "peageClasse2": 0,
+    "peageClasse5": 0,
+    "autoroutes": [
+      "N165"
+    ],
+    "concessionnaires": [],
+    "fluxLibre": false,
+    "garesPeage": [],
+    "itineraireSansPeage": "N165, voie express gratuite",
+    "resume": "Trajet de Nantes à Brest sans péage : N165, voie express gratuite.",
+    "tarifOfficiel": true,
+    "sources": [],
+    "segments": [],
+    "distanceTarifaireKm": null,
+    "sansPeage": "N165, voie express gratuite"
+  },
+  {
+    "id": "nantes-rennes",
+    "departId": "nantes",
+    "arriveeId": "rennes",
+    "departNom": "Nantes",
+    "arriveeNom": "Rennes",
+    "distanceKm": 125,
+    "dureeAutorouteMinutes": 68,
+    "dureeSansPeageMinutes": 110,
+    "carburantEstimeL": 8.5,
+    "peageClasse1": 0,
+    "peageClasse2": 0,
+    "peageClasse5": 0,
+    "autoroutes": [
+      "N137"
+    ],
+    "concessionnaires": [],
+    "fluxLibre": false,
+    "garesPeage": [],
+    "itineraireSansPeage": "N137, voie express gratuite",
+    "resume": "Trajet de Nantes à Rennes sans péage : N137, voie express gratuite.",
+    "tarifOfficiel": true,
+    "sources": [],
+    "segments": [],
+    "distanceTarifaireKm": null,
+    "sansPeage": "N137, voie express gratuite"
+  },
+  {
     "id": "nantes-tours",
     "departId": "nantes",
     "arriveeId": "tours",
@@ -1659,6 +1713,54 @@
       }
     ],
     "distanceTarifaireKm": null
+  },
+  {
+    "id": "paris-brest",
+    "departId": "paris",
+    "arriveeId": "brest",
+    "departNom": "Paris",
+    "arriveeNom": "Brest",
+    "distanceKm": 631,
+    "dureeAutorouteMinutes": 344,
+    "dureeSansPeageMinutes": 557,
+    "carburantEstimeL": 42.9,
+    "peageClasse1": 32.3,
+    "peageClasse2": 50.6,
+    "peageClasse5": 21.6,
+    "autoroutes": [
+      "A11",
+      "A81",
+      "N157",
+      "N12"
+    ],
+    "concessionnaires": [
+      "VINCI Autoroutes"
+    ],
+    "fluxLibre": false,
+    "garesPeage": [
+      "Paris (La Folie-Bessin) / La Gravelle (Vitré)"
+    ],
+    "itineraireSansPeage": "Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)",
+    "resume": "Péage sur l'A11 et l'A81 jusqu'à La Gravelle, puis N157 et N12 gratuites jusqu'à Brest.",
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "VINCI",
+        "document": "Tarifs des principales liaisons VINCI Autoroutes 2026",
+        "url": "https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "libelle": "Paris (La Folie-Bessin) / La Gravelle (Vitré)",
+        "classe1": 32.3,
+        "distanceKm": null
+      }
+    ],
+    "distanceTarifaireKm": null,
+    "noteSegments": "Péage jusqu'à La Gravelle, puis N157 et N12 gratuites par Rennes jusqu'à Brest"
   },
   {
     "id": "paris-caen",
@@ -2760,6 +2862,60 @@
     ],
     "distanceTarifaireKm": null,
     "noteSegments": "Tarif jusqu'à la sortie Tours-centre."
+  },
+  {
+    "id": "rennes-brest",
+    "departId": "rennes",
+    "arriveeId": "brest",
+    "departNom": "Rennes",
+    "arriveeNom": "Brest",
+    "distanceKm": 263,
+    "dureeAutorouteMinutes": 143,
+    "dureeSansPeageMinutes": 232,
+    "carburantEstimeL": 17.9,
+    "peageClasse1": 0,
+    "peageClasse2": 0,
+    "peageClasse5": 0,
+    "autoroutes": [
+      "N12"
+    ],
+    "concessionnaires": [],
+    "fluxLibre": false,
+    "garesPeage": [],
+    "itineraireSansPeage": "N12, voie express gratuite",
+    "resume": "Trajet de Rennes à Brest sans péage : N12, voie express gratuite.",
+    "tarifOfficiel": true,
+    "sources": [],
+    "segments": [],
+    "distanceTarifaireKm": null,
+    "sansPeage": "N12, voie express gratuite"
+  },
+  {
+    "id": "rennes-caen",
+    "departId": "rennes",
+    "arriveeId": "caen",
+    "departNom": "Rennes",
+    "arriveeNom": "Caen",
+    "distanceKm": 191,
+    "dureeAutorouteMinutes": 104,
+    "dureeSansPeageMinutes": 169,
+    "carburantEstimeL": 13,
+    "peageClasse1": 0,
+    "peageClasse2": 0,
+    "peageClasse5": 0,
+    "autoroutes": [
+      "A84"
+    ],
+    "concessionnaires": [],
+    "fluxLibre": false,
+    "garesPeage": [],
+    "itineraireSansPeage": "A84, autoroute non concédée et gratuite",
+    "resume": "Trajet de Rennes à Caen sans péage : A84, autoroute non concédée et gratuite.",
+    "tarifOfficiel": true,
+    "sources": [],
+    "segments": [],
+    "distanceTarifaireKm": null,
+    "sansPeage": "A84, autoroute non concédée et gratuite"
   },
   {
     "id": "toulouse-montpellier",

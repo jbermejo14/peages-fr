@@ -19,9 +19,13 @@ import {
   seoOgImageUrl,
   seoOpenGraph,
   seoTrajetDescription,
+  seoTrajetMeta,
+  seoTrajetSansPeageDescription,
+  seoTrajetSansPeageTitle,
   seoTrajetTitle,
   seoTwitter,
 } from '../lib/seo';
+import type { Trajet } from '../lib/peages';
 
 interface PageMeta {
   label: string;
@@ -35,20 +39,12 @@ const PNG_IHDR_WIDTH_OFFSET = 16;
 const PNG_IHDR_HEIGHT_OFFSET = 20;
 const LEGAL_DIRECTORIES = ['mentions-legales', 'confidentialite', 'cookies'];
 
+function trajetMeta(t: Trajet): PageMeta {
+  return { label: `trajet/${t.id}`, ...seoTrajetMeta(t) };
+}
+
 function trajetPages(): PageMeta[] {
-  return getAllTrajets().map((t) => ({
-    label: `trajet/${t.id}`,
-    title: seoTrajetTitle(t.departNom, t.arriveeNom, formatPrice(t.peageClasse1), !t.tarifOfficiel),
-    description: seoTrajetDescription({
-      depart: t.departNom,
-      arrivee: t.arriveeNom,
-      distanceKm: t.distanceKm,
-      class1: formatPrice(t.peageClasse1),
-      class2: formatPrice(t.peageClasse2),
-      class5: formatPrice(t.peageClasse5),
-      estime: !t.tarifOfficiel,
-    }),
-  }));
+  return getAllTrajets().map(trajetMeta);
 }
 
 function autoroutePages(): PageMeta[] {
@@ -168,6 +164,13 @@ describe('SEO : titres et descriptions de toutes les pages', () => {
       depart: 'Paris', arrivee: 'Rouen', distanceKm: 140, class1: '8,70 €', class2: '13,50 €', class5: '5,30 €', estime: true,
     });
     assert.match(description, /^Estimation du péage entre Paris et Rouen/);
+    assert.ok(description.length >= SEO_DESCRIPTION_MIN && description.length <= SEO_DESCRIPTION_MAX);
+  });
+
+  it('trajet sans péage : titre « gratuit » et description dans les bornes', () => {
+    assert.equal(seoTrajetSansPeageTitle('Rennes', 'Brest', 'N12'), 'Péage Rennes-Brest : gratuit (N12) | Ododex');
+    const description = seoTrajetSansPeageDescription({ depart: 'Rennes', arrivee: 'Brest', route: 'N12', distanceKm: 263 });
+    assert.match(description, /^Trajet sans péage entre Rennes et Brest par la N12 : /);
     assert.ok(description.length >= SEO_DESCRIPTION_MIN && description.length <= SEO_DESCRIPTION_MAX);
   });
 

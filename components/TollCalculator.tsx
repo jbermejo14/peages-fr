@@ -16,9 +16,11 @@ import {
   calculateToll,
   formatDurationHours,
   formatPrice,
+  formatPeage,
   LIBELLE_CLASSE,
   PRIX_CARBURANT_EUR_PAR_LITRE,
   CONSOMMATION_L_PAR_100_KM,
+  estSansPeage,
   VehicleClass
 } from '@/lib/peages';
 import type { CalculationResult, Ville } from '@/lib/peages';
@@ -43,6 +45,46 @@ function MentionTarif({ result }: MentionTarifProps) {
     ? 'text-[11px] text-secondary text-center'
     : 'text-xs font-semibold text-warning bg-warning-soft border border-warning-line rounded-lg p-2 text-center';
   return <p className={classes}>{texte}</p>;
+}
+
+/** Comparatif autoroute payante / route gratuite : sans objet pour un trajet déjà gratuit. */
+function ComparatifCalculateur({ result }: MentionTarifProps) {
+  return (
+    <div className="p-4 bg-surface border border-line rounded-xl space-y-3">
+      <h3 className="font-bold text-sm text-fg flex items-center gap-2">
+        <Compass className="w-4 h-4 text-accent" />
+        Comparatif : Autoroute payante vs Route Nationale gratuite
+      </h3>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+        <div className="p-3 bg-elevated rounded-lg border border-line space-y-1">
+          <span className="font-semibold text-fg flex items-center gap-1.5 text-accent">
+            <Clock className="w-4 h-4" /> Par autoroute payante :
+          </span>
+          <p className="text-secondary">
+            Temps de parcours : <strong>{formatDurationHours(result.dureeAutorouteMinutes)}</strong> (estimation). Vitesse fluide et sécurisée sur chaussée séparée.
+          </p>
+          <div className="text-[11px] text-muted mt-1">
+            Autoroutes : {result.autoroutes.join(', ')} ({result.concessionnaires.join(', ')})
+          </div>
+        </div>
+
+        <div className="p-3 bg-elevated rounded-lg border border-line space-y-1">
+          <span className="font-semibold text-fg flex items-center gap-1.5 text-positive">
+            <Coins className="w-4 h-4" /> Sans péage (gratuit) :
+          </span>
+          <p className="text-secondary">
+            Temps de parcours : <strong>{formatDurationHours(result.dureeSansPeageMinutes)}</strong> (estimation ; vous perdez{' '}
+            <strong>{formatDurationHours(result.tempsGagneMinutes)}</strong> mais économisez{' '}
+            <strong className="text-positive">{formatPrice(result.peageTotal)}</strong>).
+          </p>
+          <div className="text-[11px] text-muted mt-1">
+            Itinéraire conseillé (estimation) : {result.itineraireSansPeage}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export function TollCalculator() {
@@ -188,7 +230,7 @@ export function TollCalculator() {
             <div className="p-4 bg-elevated rounded-xl border border-line text-center">
               <span className="text-xs text-secondary block font-medium">Tarif du péage</span>
               <strong className="text-2xl sm:text-3xl font-extrabold text-accent block mt-1">
-                {formatPrice(result.peageTotal)}
+                {formatPeage(result.peageTotal, result)}
               </strong>
               <span className="text-[11px] text-muted mt-1 block">
                 {allerRetour ? 'Aller-Retour' : 'Aller simple'} ({LIBELLE_CLASSE[result.vehicleClass]})
@@ -224,41 +266,7 @@ export function TollCalculator() {
             </div>
           </div>
 
-          {/* Comparatif Autoroute vs Itinéraire sans péage */}
-          <div className="p-4 bg-surface border border-line rounded-xl space-y-3">
-            <h3 className="font-bold text-sm text-fg flex items-center gap-2">
-              <Compass className="w-4 h-4 text-accent" />
-              Comparatif : Autoroute payante vs Route Nationale gratuite
-            </h3>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-              <div className="p-3 bg-elevated rounded-lg border border-line space-y-1">
-                <span className="font-semibold text-fg flex items-center gap-1.5 text-accent">
-                  <Clock className="w-4 h-4" /> Par autoroute payante :
-                </span>
-                <p className="text-secondary">
-                  Temps de parcours : <strong>{formatDurationHours(result.dureeAutorouteMinutes)}</strong> (estimation). Vitesse fluide et sécurisée sur chaussée séparée.
-                </p>
-                <div className="text-[11px] text-muted mt-1">
-                  Autoroutes : {result.autoroutes.join(', ')} ({result.concessionnaires.join(', ')})
-                </div>
-              </div>
-
-              <div className="p-3 bg-elevated rounded-lg border border-line space-y-1">
-                <span className="font-semibold text-fg flex items-center gap-1.5 text-positive">
-                  <Coins className="w-4 h-4" /> Sans péage (gratuit) :
-                </span>
-                <p className="text-secondary">
-                  Temps de parcours : <strong>{formatDurationHours(result.dureeSansPeageMinutes)}</strong> (estimation ; vous perdez{' '}
-                  <strong>{formatDurationHours(result.tempsGagneMinutes)}</strong> mais économisez{' '}
-                  <strong className="text-positive">{formatPrice(result.peageTotal)}</strong>).
-                </p>
-                <div className="text-[11px] text-muted mt-1">
-                  Itinéraire conseillé (estimation) : {result.itineraireSansPeage}
-                </div>
-              </div>
-            </div>
-          </div>
+          {!estSansPeage(result) && <ComparatifCalculateur result={result} />}
 
           {/* Lien vers la fiche trajet détaillée si disponible */}
           {result.trajetId && (

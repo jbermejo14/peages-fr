@@ -101,6 +101,8 @@ export interface Trajet {
   /** Somme des distances tarifaires officielles, ou null si un segment n'en a pas. */
   distanceTarifaireKm: number | null;
   noteSegments?: string;
+  /** Motif de la gratuité ; présent seulement si le trajet se fait entièrement hors péage. */
+  sansPeage?: string;
 }
 
 export interface CalculationResult {
@@ -132,6 +134,8 @@ export interface CalculationResult {
   sources: SourceTarifs[];
   /** Motif de l'estimation d'un trajet enregistré non officiel. */
   motifEstimation?: string;
+  /** Motif de la gratuité d'un trajet enregistré entièrement sans péage. */
+  sansPeage?: string;
 }
 
 export function getAllVilles(): Ville[] {
@@ -251,7 +255,8 @@ export function calculateToll(
       trajetId: direct.id,
       tarifOfficiel: direct.tarifOfficiel,
       sources: direct.sources,
-      motifEstimation: direct.motifEstimation
+      motifEstimation: direct.motifEstimation,
+      sansPeage: direct.sansPeage
     };
   }
 
@@ -310,4 +315,17 @@ export function formatDurationHours(minutes: number): string {
 
 export function formatPrice(val: number): string {
   return val.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+}
+
+/** Libellé affiché à la place du prix pour un trajet entièrement sans péage. */
+export const LIBELLE_GRATUIT = 'Gratuit';
+
+/** Vrai si le trajet (ou le résultat du calculateur) se fait entièrement sans péage. */
+export function estSansPeage(source: { sansPeage?: string }): boolean {
+  return source.sansPeage !== undefined;
+}
+
+/** Prix du péage à afficher : « Gratuit » pour un trajet sans péage, le montant sinon. */
+export function formatPeage(val: number, source: { sansPeage?: string }): string {
+  return estSansPeage(source) ? LIBELLE_GRATUIT : formatPrice(val);
 }

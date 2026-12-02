@@ -6,6 +6,9 @@ import {
   getAllTrajets,
   getTrajetById,
   formatPrice,
+  formatPeage,
+  estSansPeage,
+  LIBELLE_GRATUIT,
   formatDurationHours,
   PRIX_CARBURANT_EUR_PAR_LITRE
 } from '@/lib/peages';
@@ -13,9 +16,10 @@ import type { Trajet } from '@/lib/peages';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { AdSlot } from '@/components/AdSlot';
 import { BandeauEstimation } from '@/components/BandeauEstimation';
+import { EncadreSansPeage } from '@/components/EncadreSansPeage';
 import { SourcesTarifs, formatKm } from '@/components/SourcesTarifs';
 import { absoluteUrl } from '@/lib/site';
-import { seoOpenGraph, seoTrajetDescription, seoTrajetTitle } from '@/lib/seo';
+import { seoOpenGraph, seoTrajetMeta } from '@/lib/seo';
 import {
   Coins,
   Compass,
@@ -53,17 +57,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const trajet = getTrajetById(slug);
   if (!trajet) return {};
 
-  const estime = !trajet.tarifOfficiel;
-  const title = seoTrajetTitle(trajet.departNom, trajet.arriveeNom, formatPrice(trajet.peageClasse1), estime);
-  const description = seoTrajetDescription({
-    depart: trajet.departNom,
-    arrivee: trajet.arriveeNom,
-    distanceKm: trajet.distanceKm,
-    class1: formatPrice(trajet.peageClasse1),
-    class2: formatPrice(trajet.peageClasse2),
-    class5: formatPrice(trajet.peageClasse5),
-    estime,
-  });
+  const { title, description } = seoTrajetMeta(trajet);
 
   return {
     title,
@@ -80,7 +74,7 @@ function construireTripSchema(trajet: Trajet) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Trip',
-    name: `Trajet autoroutier ${trajet.departNom} - ${trajet.arriveeNom}`,
+    name: `${estSansPeage(trajet) ? 'Trajet' : 'Trajet autoroutier'} ${trajet.departNom} - ${trajet.arriveeNom}`,
     description: trajet.resume,
     itinerary: {
       '@type': 'ItemList',
@@ -99,16 +93,19 @@ interface CarteClasseProps {
   couleur: string;
   description: string;
   estime: boolean;
+  gratuit: boolean;
 }
 
-function CarteClasse({ libelle, prix, couleur, description, estime }: CarteClasseProps) {
+function CarteClasse({ libelle, prix, couleur, description, estime, gratuit }: CarteClasseProps) {
   return (
     <div className="card p-5 border-line bg-surface text-center">
       <span className="text-xs text-secondary block font-semibold uppercase tracking-wider">{libelle}</span>
-      <strong className={`text-3xl font-extrabold block mt-2 ${couleur}`}>{formatPrice(prix)}</strong>
-      <span className="text-[11px] text-muted mt-1 block">
-        Aller simple · {formatPrice(prix * FACTEUR_ALLER_RETOUR)} A/R
-      </span>
+      <strong className={`text-3xl font-extrabold block mt-2 ${couleur}`}>{gratuit ? LIBELLE_GRATUIT : formatPrice(prix)}</strong>
+      {!gratuit && (
+        <span className="text-[11px] text-muted mt-1 block">
+          Aller simple · {formatPrice(prix * FACTEUR_ALLER_RETOUR)} A/R
+        </span>
+      )}
       <span className="text-[10px] text-secondary mt-2 block border-t border-line/60 pt-2">{description}</span>
       {estime && (
         <span className="text-[11px] text-warning font-semibold mt-1 block">Prix estimé, pas un tarif officiel</span>
@@ -119,10 +116,11 @@ function CarteClasse({ libelle, prix, couleur, description, estime }: CarteClass
 
 function GrilleClasses({ trajet }: { trajet: Trajet }) {
   const estime = !trajet.tarifOfficiel;
+  const gratuit = estSansPeage(trajet);
   const classes: CarteClasseProps[] = [
-    { libelle: '🚗 Classe 1 (Voiture)', prix: trajet.peageClasse1, couleur: 'text-accent', description: 'Hauteur ≤ 2 m, PTAC ≤ 3,5 t', estime },
-    { libelle: '🚐 Classe 2 (Van / Camping-car)', prix: trajet.peageClasse2, couleur: 'text-fg', description: 'Hauteur 2 m à 3 m, PTAC ≤ 3,5 t', estime },
-    { libelle: '🏍️ Classe 5 (Moto)', prix: trajet.peageClasse5, couleur: 'text-positive', description: 'Motos, triporteurs, side-cars', estime },
+    { libelle: '🚗 Classe 1 (Voiture)', prix: trajet.peageClasse1, couleur: 'text-accent', description: 'Hauteur ≤ 2 m, PTAC ≤ 3,5 t', estime, gratuit },
+    { libelle: '🚐 Classe 2 (Van / Camping-car)', prix: trajet.peageClasse2, couleur: 'text-fg', description: 'Hauteur 2 m à 3 m, PTAC ≤ 3,5 t', estime, gratuit },
+    { libelle: '🏍️ Classe 5 (Moto)', prix: trajet.peageClasse5, couleur: 'text-positive', description: 'Motos, triporteurs, side-cars', estime, gratuit },
   ];
   return (
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -158,9 +156,9 @@ function BudgetTrajet({ trajet }: { trajet: Trajet }) {
       <div className="space-y-2 text-xs">
         <div className="flex justify-between py-1 border-b border-line/60">
           <span className="text-secondary">
-            Péage autoroute (Aller simple){!trajet.tarifOfficiel && <Estimation />}
+            Péage (aller simple){!trajet.tarifOfficiel && <Estimation />}
           </span>
-          <strong className="text-fg">{formatPrice(trajet.peageClasse1)}</strong>
+          <strong className="text-fg">{formatPeage(trajet.peageClasse1, trajet)}</strong>
         </div>
         <div className="flex justify-between py-1 border-b border-line/60">
           <span className="text-secondary">Carburant (~{trajet.carburantEstimeL} L)<Estimation /></span>
@@ -184,18 +182,22 @@ function InfosAxe({ trajet }: { trajet: Trajet }) {
     <div className="card p-5 border-line bg-surface space-y-3">
       <h2 className="text-base font-bold text-fg flex items-center gap-2">
         <ShieldCheck className="w-5 h-5 text-accent" />
-        Informations sur l’axe autoroutier
+        Informations sur l’axe
       </h2>
       <div className="space-y-2 text-xs text-secondary leading-relaxed">
         <p>
-          • <strong>Autoroutes empruntées :</strong> {trajet.autoroutes.join(', ')}
+          • <strong>Voies empruntées :</strong> {trajet.autoroutes.join(', ')}
         </p>
-        <p>
-          • <strong>Sociétés concessionnaires :</strong> {trajet.concessionnaires.join(', ')}
-        </p>
-        <p>
-          • <strong>Gares de péage principales :</strong> {trajet.garesPeage.join(', ')}
-        </p>
+        {!estSansPeage(trajet) && (
+          <>
+            <p>
+              • <strong>Sociétés concessionnaires :</strong> {trajet.concessionnaires.join(', ')}
+            </p>
+            <p>
+              • <strong>Gares de péage principales :</strong> {trajet.garesPeage.join(', ')}
+            </p>
+          </>
+        )}
         {trajet.distanceTarifaireKm !== null && (
           <p>
             • <strong>Distance :</strong> {trajet.distanceKm} km<Estimation />, dont {formatKm(trajet.distanceTarifaireKm)} km d’autoroute à péage (distance tarifaire officielle)
@@ -272,13 +274,32 @@ function AutresTrajets({ trajets }: { trajets: Trajet[] }) {
               </span>
             </div>
             <span className="font-extrabold text-accent text-sm">
-              {t.tarifOfficiel ? '' : '≈ '}{formatPrice(t.peageClasse1)}
+              {t.tarifOfficiel ? '' : '≈ '}{formatPeage(t.peageClasse1, t)}
             </span>
           </Link>
         ))}
       </div>
     </section>
   );
+}
+
+/** Titre de la page ; l'en-tête des trajets avec péage garde son format historique. */
+function titreTrajet(trajet: Trajet): string {
+  if (estSansPeage(trajet)) return `Péage ${trajet.departNom} ↔ ${trajet.arriveeNom} : trajet gratuit (2026)`;
+  return `Tarif du péage ${trajet.departNom} ↔ ${trajet.arriveeNom} (2026)`;
+}
+
+/** Phrase d'introduction : ne promet ni gares ni alternative gratuite pour un trajet sans péage. */
+function introTrajet(trajet: Trajet): string {
+  if (estSansPeage(trajet)) return 'Retrouvez la voie empruntée, la distance et le coût en carburant estimés.';
+  return 'Retrouvez le détail des tarifs par classe de véhicule, le coût en carburant, les gares de péage traversées et l’itinéraire alternatif gratuit sans péage.';
+}
+
+/** Source des tarifs, encadré « sans péage » ou bandeau d'estimation selon la nature du tarif. */
+function BlocSourceTarifs({ trajet }: { trajet: Trajet }) {
+  if (trajet.sansPeage !== undefined) return <EncadreSansPeage motif={trajet.sansPeage} />;
+  if (!trajet.tarifOfficiel) return <BandeauEstimation motif={trajet.motifEstimation} />;
+  return <SourcesTarifs sources={trajet.sources} segments={trajet.segments} noteSegments={trajet.noteSegments} />;
 }
 
 export default async function TrajetPage({ params }: Props) {
@@ -310,12 +331,10 @@ export default async function TrajetPage({ params }: Props) {
             {trajet.autoroutes.join(' · ')} · {trajet.distanceKm} km ({MENTION_ESTIMATION})
           </div>
 
-          <h1 className="text-3xl font-extrabold text-fg tracking-tight">
-            Tarif du péage {trajet.departNom} ↔ {trajet.arriveeNom} (2026)
-          </h1>
+          <h1 className="text-3xl font-extrabold text-fg tracking-tight">{titreTrajet(trajet)}</h1>
 
           <p className="text-sm text-secondary leading-relaxed max-w-3xl">
-            {trajet.resume} Retrouvez le détail des tarifs par classe de véhicule, le coût en carburant, les gares de péage traversées et l’itinéraire alternatif gratuit sans péage.
+            {trajet.resume} {introTrajet(trajet)}
           </p>
         </div>
 
@@ -323,11 +342,7 @@ export default async function TrajetPage({ params }: Props) {
 
         <GrilleClasses trajet={trajet} />
 
-        {trajet.tarifOfficiel ? (
-          <SourcesTarifs sources={trajet.sources} segments={trajet.segments} noteSegments={trajet.noteSegments} />
-        ) : (
-          <BandeauEstimation motif={trajet.motifEstimation} />
-        )}
+        <BlocSourceTarifs trajet={trajet} />
 
         <AdSlot />
 
@@ -336,7 +351,7 @@ export default async function TrajetPage({ params }: Props) {
           <InfosAxe trajet={trajet} />
         </div>
 
-        <ComparatifSansPeage trajet={trajet} />
+        {!estSansPeage(trajet) && <ComparatifSansPeage trajet={trajet} />}
 
         <AdSlot />
 

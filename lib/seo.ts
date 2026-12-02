@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { SITE_NAME, absoluteUrl } from './site';
+import { estSansPeage, formatPrice } from './peages';
+import type { Trajet } from './peages';
 
 /** Longueur maximale du titre complet (marque comprise) admise par le site. */
 export const SEO_TITLE_MAX = 65;
@@ -66,6 +68,32 @@ export function seoTrajetTitle(depart: string, arrivee: string, price: string, e
   ]);
 }
 
+/** Titre d’un trajet entièrement sans péage ; `route` désigne la voie empruntée (ex. « N12 »). */
+export function seoTrajetSansPeageTitle(depart: string, arrivee: string, route: string): string {
+  const trajet = `${depart}-${arrivee}`;
+  return seoPickTitle([
+    `Péage ${trajet} : gratuit (${route})`,
+    `Péage ${trajet} : gratuit`,
+  ]);
+}
+
+/** Description d’un trajet entièrement sans péage ; aucun prix, la distance est une estimation. */
+export function seoTrajetSansPeageDescription(args: {
+  depart: string;
+  arrivee: string;
+  route: string;
+  distanceKm: number;
+}): string {
+  const { depart, arrivee, route, distanceKm } = args;
+  const head = `Trajet sans péage entre ${depart} et ${arrivee} par la ${route}`;
+  return seoPickDescription([
+    `${head} : aucun tarif à payer en voiture, en van ou à moto. Distance estimée à ${distanceKm} km et budget carburant estimé.`,
+    `${head} : aucun tarif à payer, quel que soit le véhicule. Distance estimée à ${distanceKm} km et carburant estimé.`,
+    `${head} : gratuit pour tous les véhicules. Distance estimée à ${distanceKm} km et carburant estimé.`,
+    `${head} : gratuit pour tous les véhicules. ${distanceKm} km estimés.`,
+  ]);
+}
+
 function seoTrajetEstimeDescription(args: {
   depart: string;
   arrivee: string;
@@ -127,6 +155,31 @@ export function seoTrajetDescription(args: {
     `${head} : ${class1} en voiture, ${class2} en van, ${class5} à moto. Distance de ${distanceKm} km et alternative sans péage.`,
     `${head} : ${class1} en voiture, ${class2} en van, ${class5} à moto. ${distanceKm} km, itinéraire gratuit en comparaison.`,
   ]);
+}
+
+/** Titre et description d’une page de trajet : « gratuit » sans péage, « estimé » sans grille officielle. */
+export function seoTrajetMeta(trajet: Trajet): { title: string; description: string } {
+  const { departNom, arriveeNom, distanceKm } = trajet;
+  if (estSansPeage(trajet)) {
+    const route = trajet.autoroutes.join(', ');
+    return {
+      title: seoTrajetSansPeageTitle(departNom, arriveeNom, route),
+      description: seoTrajetSansPeageDescription({ depart: departNom, arrivee: arriveeNom, route, distanceKm }),
+    };
+  }
+  const estime = !trajet.tarifOfficiel;
+  return {
+    title: seoTrajetTitle(departNom, arriveeNom, formatPrice(trajet.peageClasse1), estime),
+    description: seoTrajetDescription({
+      depart: departNom,
+      arrivee: arriveeNom,
+      distanceKm,
+      class1: formatPrice(trajet.peageClasse1),
+      class2: formatPrice(trajet.peageClasse2),
+      class5: formatPrice(trajet.peageClasse5),
+      estime,
+    }),
+  };
 }
 
 /**

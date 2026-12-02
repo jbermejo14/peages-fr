@@ -2,6 +2,7 @@ import React from 'react';
 import { ExternalLink } from 'lucide-react';
 import { LIBELLE_CLASSE, TARIF_ESTIME_EUR_PAR_KM, formatPrice } from '@/lib/peages';
 import type { CalculationResult, SegmentTrajet, SourceTarifs } from '@/lib/peages';
+import { mentionSansPeage } from '@/components/EncadreSansPeage';
 
 const FORMAT_MOIS_ANNEE: Intl.DateTimeFormatOptions = { month: 'long', year: 'numeric', timeZone: 'UTC' };
 const PREMIER_DU_MOIS = 1;
@@ -23,6 +24,7 @@ const DECIMALES_TARIF_AU_KM = 3;
 
 /** Texte et nature (officiel ou estimé) de la mention de tarif affichée par le calculateur. */
 export function mentionTarifCalculateur(result: CalculationResult): { officiel: boolean; texte: string } {
+  if (result.sansPeage !== undefined) return { officiel: true, texte: mentionSansPeage(result.sansPeage) };
   if (result.tarifOfficiel) {
     const sources = result.sources
       .map((source) => `${source.reseau}, tarifs au ${formatDateTarifs(source.dateTarifs)}`)

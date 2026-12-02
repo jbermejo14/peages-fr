@@ -1147,5 +1147,72 @@
       }
     ],
     "noteSegments": "Tarif entre Tours Centre (Sorigny) et la barrière de Virsac, dernière barrière avant Bordeaux."
+  },
+  {
+    "id": "paris-brest",
+    "departId": "paris",
+    "arriveeId": "brest",
+    "autoroutes": [
+      "A11",
+      "A81",
+      "N157",
+      "N12"
+    ],
+    "segments": [
+      {
+        "reseau": "VINCI",
+        "liaison": "Paris (La Folie-Bessin) / La Gravelle (Vitré)"
+      }
+    ],
+    "noteSegments": "Péage jusqu'à La Gravelle, puis N157 et N12 gratuites par Rennes jusqu'à Brest",
+    "resume": "Péage sur l'A11 et l'A81 jusqu'à La Gravelle, puis N157 et N12 gratuites jusqu'à Brest."
+  },
+  {
+    "id": "rennes-brest",
+    "departId": "rennes",
+    "arriveeId": "brest",
+    "autoroutes": [
+      "N12"
+    ],
+    "segments": [],
+    "sansPeage": {
+      "motif": "N12, voie express gratuite"
+    }
+  },
+  {
+    "id": "nantes-rennes",
+    "departId": "nantes",
+    "arriveeId": "rennes",
+    "autoroutes": [
+      "N137"
+    ],
+    "segments": [],
+    "sansPeage": {
+      "motif": "N137, voie express gratuite"
+    }
+  },
+  {
+    "id": "nantes-brest",
+    "departId": "nantes",
+    "arriveeId": "brest",
+    "autoroutes": [
+      "N165"
+    ],
+    "segments": [],
+    "sansPeage": {
+      "motif": "N165, voie express gratuite"
+    }
+  },
+  {
+    "id": "rennes-caen",
+    "departId": "rennes",
+    "arriveeId": "caen",
+    "autoroutes": [
+      "A84"
+    ],
+    "segments": [],
+    "sansPeage": {
+      "motif": "A84, autoroute non concédée et gratuite"
+    }
   }
 ]

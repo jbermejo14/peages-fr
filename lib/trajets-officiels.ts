@@ -35,9 +35,11 @@ export interface Itineraire {
   departId: string;
   arriveeId: string;
   autoroutes: string[];
-  /** Vide seulement si `estimation` est fourni. */
+  /** Vide seulement si `estimation` ou `sansPeage` est fourni. */
   segments: Segment[];
   estimation?: EstimationItineraire;
+  /** Trajet entièrement sur routes non concédées : prix 0, exclusif avec `segments` et `estimation`. */
+  sansPeage?: { motif: string };
   noteSegments?: string;
   fluxLibre?: boolean;
   fluxLibreDetails?: string;
@@ -178,6 +180,9 @@ function construireSegmentsAffiches(segments: SegmentResolu[]): SegmentTrajet[] 
 
 function construireResume(itineraire: Itineraire, depart: Ville, arrivee: Ville, concessionnaires: string[]): string {
   if (itineraire.resume !== undefined) return itineraire.resume;
+  if (itineraire.sansPeage) {
+    return `Trajet de ${depart.nom} à ${arrivee.nom} sans péage : ${itineraire.sansPeage.motif}.`;
+  }
   const mentionTarifs = itineraire.estimation
     ? 'Tarifs estimés.'
     : `Tarifs officiels au ${DATE_TARIFS_LIBELLE}.`;
@@ -187,7 +192,7 @@ function construireResume(itineraire: Itineraire, depart: Ville, arrivee: Ville,
   );
 }
 
-function verifierItineraire(
+function verifierVillesEtId(
   itineraire: Itineraire,
   villes: Map<string, Ville>
 ): { depart: Ville; arrivee: Ville } {
@@ -199,13 +204,28 @@ function verifierItineraire(
   if (itineraire.id !== idAttendu) {
     throw new Error(`Trajet « ${itineraire.id} » : l'identifiant doit valoir « ${idAttendu} » (departId-arriveeId).`);
   }
-  if (itineraire.segments.length === 0 && !itineraire.estimation) {
-    throw new Error(`Trajet « ${itineraire.id} » : aucun segment et aucune estimation. Ajoutez des segments ou un bloc « estimation ».`);
-  }
-  if (itineraire.segments.length > 0 && itineraire.estimation) {
-    throw new Error(`Trajet « ${itineraire.id} » : segments et estimation sont exclusifs. Retirez l'un des deux.`);
-  }
   return { depart, arrivee };
+}
+
+/** Un trajet est défini par exactement un mode de tarification : segments, estimation ou sansPeage. */
+function verifierModeTarification(itineraire: Itineraire): void {
+  const modes = [itineraire.segments.length > 0, itineraire.estimation !== undefined, itineraire.sansPeage !== undefined];
+  const nombreModes = modes.filter(Boolean).length;
+  if (nombreModes === 0) {
+    throw new Error(`Trajet « ${itineraire.id} » : aucun segment et aucune estimation. Ajoutez des segments, un bloc « estimation » ou un bloc « sansPeage ».`);
+  }
+  if (nombreModes > 1) {
+    throw new Error(`Trajet « ${itineraire.id} » : segments, estimation et sansPeage sont exclusifs. Ne gardez qu'un seul des trois.`);
+  }
+}
+
+function verifierItineraire(
+  itineraire: Itineraire,
+  villes: Map<string, Ville>
+): { depart: Ville; arrivee: Ville } {
+  const extremites = verifierVillesEtId(itineraire, villes);
+  verifierModeTarification(itineraire);
+  return extremites;
 }
 
 interface PrixTrajet {
@@ -215,6 +235,7 @@ interface PrixTrajet {
 }
 
 function prixDuTrajet(itineraire: Itineraire, segments: SegmentResolu[]): PrixTrajet {
+  if (itineraire.sansPeage) return { peageClasse1: 0, peageClasse2: 0, peageClasse5: 0 };
   const estimation = itineraire.estimation;
   if (estimation) {
     return {
@@ -271,7 +292,7 @@ function construireTrajet(itineraire: Itineraire, tables: TablesTarifs, villes: 
     concessionnaires,
     fluxLibre: itineraire.fluxLibre ?? false,
     garesPeage,
-    itineraireSansPeage: itineraire.itineraireSansPeage ?? ITINERAIRE_SANS_PEAGE_PAR_DEFAUT,
+    itineraireSansPeage: itineraire.itineraireSansPeage ?? itineraire.sansPeage?.motif ?? ITINERAIRE_SANS_PEAGE_PAR_DEFAUT,
     resume: construireResume(itineraire, depart, arrivee, concessionnaires),
     tarifOfficiel: !itineraire.estimation,
     sources: construireSources(segments.map((segment) => segment.reseau)),
@@ -281,6 +302,7 @@ function construireTrajet(itineraire: Itineraire, tables: TablesTarifs, villes: 
   if (itineraire.fluxLibreDetails !== undefined) trajet.fluxLibreDetails = itineraire.fluxLibreDetails;
   if (itineraire.estimation) trajet.motifEstimation = itineraire.estimation.motif;
   if (itineraire.noteSegments !== undefined) trajet.noteSegments = itineraire.noteSegments;
+  if (itineraire.sansPeage) trajet.sansPeage = itineraire.sansPeage.motif;
   return trajet;
 }
 

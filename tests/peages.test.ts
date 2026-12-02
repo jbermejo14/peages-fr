@@ -8,7 +8,10 @@ import {
   getTrajetById,
   getAutorouteByCode,
   formatDurationHours,
-  formatPrice
+  formatPrice,
+  formatPeage,
+  estSansPeage,
+  LIBELLE_GRATUIT
 } from '../lib/peages';
 
 describe('Calculateur de Péages Français', () => {
@@ -101,6 +104,27 @@ describe('Calculateur de Péages Français', () => {
     assert.equal(res.isDirectRoute, true);
     assert.equal(res.tarifOfficiel, false);
     assert.ok(res.motifEstimation);
+  });
+
+  it('trajet enregistré sans péage : prix nul, motif propagé, jamais estimé', () => {
+    const res = calculateToll('brest', 'rennes', 'classe1', true);
+    assert.ok(res);
+    assert.equal(res.isDirectRoute, true);
+    assert.equal(res.trajetId, 'rennes-brest');
+    assert.equal(res.peageTotal, 0);
+    assert.equal(res.tarifOfficiel, true);
+    assert.equal(res.sansPeage, 'N12, voie express gratuite');
+    assert.equal(calculateToll('paris', 'lyon')?.sansPeage, undefined);
+  });
+
+  it('formatPeage affiche « Gratuit » seulement pour un trajet sans péage', () => {
+    const sansPeage = getTrajetById('rennes-brest');
+    const avecPeage = getTrajetById('paris-lyon');
+    assert.ok(sansPeage && avecPeage);
+    assert.equal(estSansPeage(sansPeage), true);
+    assert.equal(estSansPeage(avecPeage), false);
+    assert.equal(formatPeage(sansPeage.peageClasse1, sansPeage), LIBELLE_GRATUIT);
+    assert.equal(formatPeage(avecPeage.peageClasse1, avecPeage), formatPrice(41.3));
   });
 
   it('formate correctement les durées et les prix', () => {
