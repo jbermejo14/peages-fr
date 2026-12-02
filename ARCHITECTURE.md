@@ -1,0 +1,200 @@
+# Architecture — `/fr/peages`
+
+## 1. Objectif et périmètre
+
+Les pages de trajet (`/fr/peages/trajet/<id>`) affichent le prix du péage entre deux villes. Jusqu’au 2 décembre 2026, ces prix étaient saisis à la main, sans source, et plusieurs étaient faux (Paris–Lyon affiché 38,70 € au lieu de 41,30 € en classe 1).
+
+Ce chantier :
+
+- calcule chaque prix de trajet à partir des **grilles officielles 2026** (tarifs au 1er février 2026) stockées dans `data/sources/` ;
+- corrige les 26 trajets existants (mêmes `id`, donc mêmes URL) et en ajoute d’autres, uniquement là où une source officielle couvre le trajet ;
+- affiche la source et la date des tarifs sur chaque page, et signale clairement ce qui est une **estimation** (distance, durées, carburant, itinéraire sans péage, et les rares trajets sans grille officielle) ;
+- signale comme estimation, dans le calculateur, les couples de villes sans trajet enregistré.
+
+Hors périmètre : affiliation, nouvelles autoroutes (`data/autoroutes.json`), guides, design général, grilles SAPN (A13/A14), ATMB, Atlandes et Eiffage (viaduc de Millau), qu’on n’a pas.
+
+## 2. Sources (`data/sources/`, versionnées)
+
+| Fichier | Réseau | Origine | Contenu |
+|---|---|---|---|
+| `aprr-2026-02.csv` | APRR | data.gouv.fr, jeu « Tarifs autoroutes APRR », Licence Ouverte 2.0 | En-tête `gare_entree,gare_sortie,distance_tarifaire_km,tarif_classe_1,…,tarif_classe_5`. Une ligne par couple orienté. Décimales avec point. |
+| `area-2026-02.csv` | AREA | même jeu | En-tête `id_gare_entree,libelle_gare_entree,id_gare_sortie,libelle_gare_sortie,distance_tarifaire_km,tarif_classe_1,…,tarif_classe_5`. On utilise les libellés. |
+| `vinci-liaisons-2026-02.txt` | VINCI Autoroutes (ASF, Cofiroute, Escota) | texte extrait (`pdftotext -raw`) du PDF « Tarifs des principales liaisons VINCI Autoroutes 2026 », tarifs au 1er février 2026 | Après l’en-tête, des groupes de 3 lignes : autoroutes (`A7/A8`), libellé (`Lyon / Marseille - Aix`), 5 prix (`28,10  45,70  60,30  81,70  17,00`, classes 1 à 5, virgule décimale). Le texte se termine par le titre et la date répétés. 31 liaisons. |
+| `sanef-2026-02.txt` | Sanef | texte extrait (`pdftotext -layout`) de la brochure « Tarifs de péage 2026 » Sanef, tarifs au 1er février 2026 | Une page par classe (`1 CLASSE` … `5 CLASSE`), chaque page contient des blocs (`AUTOROUTES A16 - A29`, `AUTOROUTES A1 - A2 - A26 NORD - A29`, `AUTOROUTES A4 - A26 SUD`, …). Voir § 3.3. Ne contient **pas** SAPN (A13, A14). |
+
+Ces fichiers ne se modifient jamais à la main : à la révision annuelle des tarifs, on les remplace par les nouveaux et on régénère.
+
+URL publiques des sources (affichées sur les pages) :
+
+- APRR / AREA : `https://www.data.gouv.fr/datasets/tarifs-autoroutes-aprr`
+- VINCI : `https://www.vinci-autoroutes.com/fr/tarifs-principales-liaisons`
+- Sanef : `https://www.autoroutes.sanef.com/fr/grilles-tarifs-de-peage`
+
+## 3. Modules
+
+Ordre d’implémentation : M1 → M2 → M3. Pas de dépendance circulaire. Tout en TypeScript, testé avec la commande existante `npm test` (`node --import ./tests/support/register.mjs --test tests/*.test.ts`). Pas de nouvelle dépendance npm. Pas de réseau dans les tests.
+
+### 3.1 M1 — `lib/sources-tarifs.ts` (lecture des grilles)
+
+Responsabilité : transformer le texte brut de chaque source en tarifs structurés. Fonctions pures (reçoivent le texte, pas de `fs`).
+
+```ts
+export type Reseau = 'APRR' | 'AREA' | 'VINCI' | 'SANEF';
+
+/** Les 5 classes, en euros TTC, telles que publiées. */
+export interface PrixClasses { classe1: number; classe2: number; classe3: number; classe4: number; classe5: number; }
+
+/** Tarif d’un couple de gares (APRR, AREA, Sanef). */
+export interface TarifGare extends PrixClasses {
+  reseau: 'APRR' | 'AREA' | 'SANEF';
+  entree: string;            // libellé exact de la source, espaces normalisés
+  sortie: string;
+  distanceKm: number | null; // distance tarifaire officielle (APRR, AREA) ; null pour Sanef
+}
+
+/** Liaison VINCI publiée telle quelle. */
+export interface LiaisonVinci extends PrixClasses {
+  autoroutes: string[];      // ['A7', 'A8']
+  libelle: string;           // 'Lyon / Marseille - Aix' (exact, espaces normalisés)
+}
+
+export function lireCsvAprr(texte: string): TarifGare[];
+export function lireCsvArea(texte: string): TarifGare[];
+export function lireLiaisonsVinci(texte: string): LiaisonVinci[];
+export function lireGrilleSanef(texte: string): { tarifs: TarifGare[]; lignesIgnorees: string[] };
+
+/** Tables indexées pour la recherche. */
+export interface TablesTarifs { gares: TarifGare[]; liaisonsVinci: LiaisonVinci[]; }
+
+/** Tarif entre deux gares d’un réseau, dans un sens ou dans l’autre (si seul le sens inverse existe, on le prend). */
+export function trouverTarifGare(tables: TablesTarifs, reseau: 'APRR' | 'AREA' | 'SANEF', entree: string, sortie: string): TarifGare;
+export function trouverLiaisonVinci(tables: TablesTarifs, libelle: string): LiaisonVinci;
+```
+
+Règles :
+
+- CSV : séparateur virgule, première ligne = en-tête, colonnes repérées **par nom** (pas par position). Ligne avec un nombre de champs différent de l’en-tête, prix non numérique ou négatif → `Error` avec le numéro de ligne.
+- VINCI : on attend exactement 31 liaisons ; chaque groupe doit avoir 5 prix. Sinon `Error` qui cite le libellé fautif.
+- Sanef (`lireGrilleSanef`) : grilles **triangulaires**. Dans un bloc, la première gare (ligne de titre du bloc, avant `AUTOROUTES …`) est la colonne 0 ; chaque ligne suivante liste les prix vers les gares précédentes du bloc, dans l’ordre des colonnes, puis le nom de la gare. La ligne n° k du bloc (k ≥ 1) doit donc avoir **exactement k prix**. Une ligne qui n’a pas k prix (cases vides, barrières de système ouvert listées à part comme `VALLÉE DE LA HEM N°2 1,3`, lignes sur plusieurs colonnes) n’est **pas** devinée : son texte va dans `lignesIgnorees`, et la gare garde quand même sa colonne si elle est bien une gare du bloc (sinon les colonnes suivantes seraient décalées : si ce n’est pas possible de le déterminer, le reste du bloc va aussi dans `lignesIgnorees`). La classe vient de l’en-tête de page (`1 CLASSE` … `5 CLASSE`) ; un `TarifGare` Sanef n’est produit que si le couple est lu dans les 5 classes.
+- Normalisation des libellés : majuscules conservées, espaces multiples réduits à un, suppression des espaces de bord. Le suffixe `N°xx` et la parenthèse `(péage de …)` font partie du libellé.
+- `trouverTarifGare` / `trouverLiaisonVinci` : introuvable → `Error` qui dit quel couple manque et suggère jusqu’à 5 libellés proches du réseau (même début de mot).
+
+Critères d’acceptation (`tests/sources-tarifs.test.ts`, sur les vrais fichiers de `data/sources/` lus avec `fs` dans le test) :
+
+- APRR : `FLEURY-EN-BIERE → VILLEFRANCHE-LIMAS` = 41,3 / 64,3 / 101,0 / 139,1 / 24,8 et distance 430,28.
+- AREA : `AIGUEBELETTE → AIX NORD` = 3,5 / 5,5 / 7,6 / 10,2 / 1,6.
+- VINCI : 31 liaisons ; `Lyon / Marseille - Aix` = 28,10 / 45,70 / 60,30 / 81,70 / 17,00 ; `Angers / Tours` = 12,70 / 18,50 / 26,90 / 36,30 / 7,50 ; `Paris (La Folie-Bessin) / Bordeaux (Virsac)` = 60,90 / 93,60 / 146,10 / 187,60 / 37,70.
+- Sanef : `PARIS / NOISY-LE-GRAND (péage de Coutevroult) → STRASBOURG` classe 1 = 44,7, classe 2 = 68,8, classe 3 = 103,8 ; `BOULOGNE EST (péage d'Herquelingue) → BOULOGNE SUD N°28` classe 1 = 1,1.
+- Pour chaque `TarifGare` Sanef : classe 2 ≥ classe 1 ≥ classe 5.
+- Recherche dans les deux sens ; erreurs explicites sur fichier tronqué (tests avec de petits textes en ligne).
+
+### 3.2 M2 — trajets calculés depuis les sources
+
+Fichiers :
+
+- `data/itineraires.json` (écrit à la main, versionné) : la définition de chaque trajet ;
+- `lib/trajets-officiels.ts` : `construireTrajets(itineraires, tables, villes): Trajet[]`, fonction pure ;
+- `scripts/generer-trajets.ts` : lit les sources et `data/itineraires.json`, appelle `construireTrajets`, écrit `data/trajets.json` (JSON indenté de 2 espaces, fin de ligne `\n`, trajets triés par `id`). Script npm `generer:trajets` lancé avec le même chargeur que les tests (`node --import ./tests/support/register.mjs scripts/generer-trajets.ts`).
+
+`data/trajets.json` reste le fichier lu par le site (le navigateur ne charge jamais les CSV). Il est régénéré, jamais édité à la main.
+
+Format d’un itinéraire :
+
+```ts
+type Segment =
+  | { reseau: 'APRR' | 'AREA' | 'SANEF'; entree: string; sortie: string }
+  | { reseau: 'VINCI'; liaison: string };
+
+interface Itineraire {
+  id: string;                    // `${departId}-${arriveeId}` ; les 26 id existants sont conservés
+  departId: string;              // id de data/villes.json
+  arriveeId: string;
+  autoroutes: string[];          // ['A6'] — affichage
+  segments: Segment[];           // vide seulement si `estimation` est fourni
+  estimation?: {                 // trajet sans grille officielle disponible
+    peageClasse1: number; peageClasse2: number; peageClasse5: number;
+    motif: string;               // ex. « Grille SAPN (A13) non intégrée »
+  };
+  noteSegments?: string;         // ex. « Tarif depuis Aix-en-Provence (l’A7 Marseille–Aix est gratuite) »
+  fluxLibre?: boolean;
+  fluxLibreDetails?: string;
+  itineraireSansPeage?: string;  // conservé pour les 26 existants ; absent pour les nouveaux
+  resume?: string;               // conservé pour les 26 existants ; généré pour les nouveaux
+}
+```
+
+`Trajet` (dans `lib/peages.ts`) garde tous ses champs actuels et en gagne :
+
+```ts
+tarifOfficiel: boolean;               // false si `estimation`
+sources: { reseau: Reseau; document: string; url: string; dateTarifs: '2026-02-01' }[]; // une par réseau utilisé, sans doublon
+segments: { reseau: Reseau; libelle: string; classe1: number; distanceKm: number | null }[]; // détail affiché
+distanceTarifaireKm: number | null;   // somme officielle si tous les segments en ont une, sinon null
+noteSegments?: string;
+```
+
+Règles de calcul :
+
+- Prix d’une classe = somme des segments, arrondie au centime (`Math.round(x * 100) / 100`). Classes 1, 2 et 5 dans `peageClasse1/2/5`.
+- `garesPeage` = entrées et sorties des segments (libellés lisibles : sans `N°xx`) ; pour un segment VINCI, le libellé de la liaison.
+- `concessionnaires` = réseaux des segments, dans l’ordre, sans doublon (`APRR`, `AREA`, `VINCI Autoroutes`, `Sanef`).
+- Estimations (identiques pour tous les trajets, officiels ou non) :
+  - `distanceKm` = distance à vol d’oiseau entre les deux villes × 1,25, arrondie (même formule que `calculateToll`) ;
+  - `dureeAutorouteMinutes` = `distanceKm / 110 × 60`, `dureeSansPeageMinutes` = `distanceKm / 68 × 60`, arrondis ;
+  - `carburantEstimeL` = `distanceKm × 6,8 / 100`, arrondi à 1 décimale.
+  Ces constantes vont dans `lib/peages.ts` sous forme de constantes nommées partagées avec `calculateToll`.
+- `itineraireSansPeage` absent → « Itinéraire par routes nationales et départementales (à vérifier sur votre GPS) ».
+- `resume` absent → généré : « Trajet de {depart} à {arrivee} par {autoroutes}, réseau {concessionnaires}. Tarifs officiels au 1er février 2026. » (ou « Tarifs estimés » si `estimation`).
+- Une ville inconnue, un `id` qui ne vaut pas `${departId}-${arriveeId}`, un id en double, un couple déjà présent dans l’autre sens, un segment introuvable, un itinéraire sans segment ni estimation → `Error` explicite. Le script ne doit jamais écrire un `trajets.json` partiel.
+
+Choix des gares (à documenter dans le rapport du sous-agent, un trajet par ligne) :
+
+- Système fermé : entrée = première gare de péage en quittant la ville de départ dans le sens du trajet (ex. Paris par l’A6 → `FLEURY-EN-BIERE`) ; sortie = dernière gare avant la ville d’arrivée (ex. Lyon par l’A6 → `VILLEFRANCHE-LIMAS`).
+- Plusieurs réseaux : un segment par réseau, la sortie de l’un étant la gare ou la liaison la plus proche de l’entrée du suivant. Ne combiner que si la jonction est réelle (ex. Paris–Marseille = APRR `FLEURY-EN-BIERE → VILLEFRANCHE-LIMAS` + VINCI `Lyon / Marseille - Aix`).
+- Liaison VINCI : ne l’utiliser pour un couple de villes que si ses extrémités sont ces villes (ou leur gare de péage). `Montpellier / Espagne (Perthus)` n’est **pas** Montpellier–Perpignan. Si l’extrémité est voisine (Aix pour Marseille), le dire dans `noteSegments`.
+- En cas de doute sur une gare, ne pas inventer : mettre le trajet en `estimation` (pour les 26 existants) ou ne pas le créer (pour les nouveaux), et le signaler dans le rapport.
+
+Villes : on peut ajouter à `data/villes.json` `angers`, `le-mans`, `amiens` et `calais` (coordonnées du centre-ville, département, région), et aucune autre.
+
+Trajets attendus :
+
+- Les **26 existants**, mêmes `id`. Sans grille disponible → `estimation` avec leurs prix actuels et ce motif : `paris-rouen`, `paris-caen`, `paris-deauville` (SAPN, A13), `paris-toulouse` (sections VINCI de l’A20 hors liaisons publiées), `lyon-chamonix` (ATMB), `bordeaux-bayonne` (Atlandes), `toulouse-perpignan` (pas de liaison publiée jusqu’à Perpignan), `clermont-ferrand-beziers` (viaduc de Millau, Eiffage) ; `paris-clermont-ferrand` seulement si l’A71 au sud de Bourges n’est pas dans `aprr-2026-02.csv`.
+- **Nouveaux**, seulement s’ils se résolvent entièrement dans les sources, par exemple : liaisons VINCI (`paris-poitiers`, `paris-bourges`, `paris-le-mans`, `paris-angers`, `tours-bordeaux`, `nantes-bordeaux`, `nantes-angers`, `angers-tours`, `bordeaux-clermont-ferrand`, `bordeaux-lyon`, `bordeaux-marseille`, `bordeaux-montpellier`), APRR/AREA (`paris-dijon`, `dijon-lyon`, `paris-besancon`, `dijon-besancon`, `besancon-mulhouse`, `dijon-mulhouse`, `lyon-chambery`, `lyon-grenoble` corrigé, `grenoble-chambery`, `lyon-geneve` corrigé, `lyon-besancon`), Sanef (`paris-metz`, `paris-amiens`, `paris-calais`, `lille-calais`, `reims-metz`, `reims-strasbourg`, `metz-strasbourg`, `lille-reims`) et leurs combinaisons réelles (`paris-marseille`, `paris-montpellier` = APRR + VINCI Lyon/Montpellier, `paris-grenoble` = APRR + AREA, `paris-chambery`, `paris-avignon` seulement si une liaison VINCI le couvre).
+- Objectif : au moins **55 trajets à tarif officiel**. Mieux vaut moins de trajets que des trajets faux.
+
+Critères d’acceptation (`tests/trajets-officiels.test.ts`) :
+
+- `paris-lyon` classe 1 = 41,30 et `tarifOfficiel` vrai, source APRR, date `2026-02-01`.
+- `lyon-marseille` = 28,10 / 45,70 / 17,00 (classes 1/2/5).
+- `paris-marseille` classe 1 = 41,30 + 28,10 = 69,40.
+- `paris-strasbourg` classe 1 = 44,70, source Sanef.
+- `paris-rouen` : `tarifOfficiel` faux, motif SAPN.
+- Les 26 `id` historiques sont tous présents.
+- Au moins 55 trajets avec `tarifOfficiel` vrai ; aucun couple en double (dans un sens ou dans l’autre).
+- `data/trajets.json` est identique à `construireTrajets(...)` recalculé dans le test (le fichier versionné n’est pas obsolète).
+- Erreurs : ville inconnue, segment introuvable, id incohérent, doublon inverse.
+- `tests/seo.test.ts` reste vert : titres ≤ 65, descriptions 120–160 et uniques pour **tous** les trajets (adapter `seoTrajetDescription` si besoin, sans troncature).
+
+### 3.3 M3 — affichage
+
+Fichiers : `app/trajet/[slug]/page.tsx`, `components/TollCalculator.tsx`, `lib/peages.ts` (`calculateToll`), `app/page.tsx` si la liste des trajets l’exige.
+
+- Page de trajet :
+  - sous la grille des classes, un bloc « Source des tarifs » : pour chaque source, le réseau, le document (lien `rel="nofollow noopener"` vers l’URL du § 2) et « tarifs au 1er février 2026 » ; puis le détail des segments (libellé, prix classe 1, distance tarifaire si connue) et `noteSegments` ;
+  - si `tarifOfficiel` est faux : bandeau « Tarif estimé » avec le motif, à la place de la mention de source ;
+  - distance, durées, carburant et itinéraire sans péage portent la mention « estimation » ; si `distanceTarifaireKm` existe, afficher « dont {n} km d’autoroute à péage (distance tarifaire officielle) » ;
+  - l’en-tête garde son format actuel.
+- Calculateur : `calculateToll` renvoie aussi `tarifOfficiel` et `sources` ; un résultat non enregistré (`isDirectRoute` faux) ou à `tarifOfficiel` faux affiche « Estimation (≈ 0,088 €/km), pas un tarif officiel ».
+- Données structurées (JSON-LD) des pages de trajet : ne rien présenter comme prix officiel quand `tarifOfficiel` est faux.
+- Liste des trajets de la page d’accueil : si elle dépasse 30 trajets, la grouper par ville de départ (titres `h3`), sans changer le reste de la page.
+
+Critères d’acceptation :
+
+- Compilation `npm run build` sans erreur ; `npm test` vert.
+- Vérification à l’écran (session principale) : `paris-lyon` montre 41,30 €, la source APRR et les mentions d’estimation ; `paris-rouen` montre le bandeau « Tarif estimé » ; le calculateur avec un couple non enregistré affiche la mention d’estimation.
+
+## 4. Mise à jour annuelle
+
+1. Remplacer les fichiers de `data/sources/` par ceux du nouveau 1er février (mêmes formats) et mettre à jour la date `dateTarifs`.
+2. `npm run generer:trajets`, puis `npm test` (les valeurs de référence des tests changent : les mettre à jour à partir des nouvelles grilles).
+3. Compiler et déployer depuis `ododex-sitio` (`node scripts/construir.mjs --solo /fr/peages`, puis `node scripts/desplegar.mjs --solo /fr/peages`).
