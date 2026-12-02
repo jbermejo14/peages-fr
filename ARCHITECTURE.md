@@ -208,6 +208,19 @@ Critères d’acceptation :
 - Compilation `npm run build` sans erreur ; `npm test` vert.
 - Vérification à l’écran (session principale) : `paris-lyon` montre 41,30 €, la source APRR et les mentions d’estimation ; `paris-rouen` montre le bandeau « Tarif estimé » ; le calculateur avec un couple non enregistré affiche la mention d’estimation.
 
+### 3.4 M4 — trajets sans péage et sections gratuites (2/12/2026)
+
+Le calculateur estime au kilomètre les couples sans trajet enregistré, ce qui surévalue les trajets bretons (Paris–Brest ≈ 55 € alors que seul Paris–La Gravelle est payant). On ajoute des trajets dont la partie gratuite est certaine.
+
+- `Itineraire` gagne `sansPeage?: { motif: string }`, exclusif avec `segments` non vide et avec `estimation` : trajet entièrement sur routes non concédées. Prix 0 dans les trois classes, `tarifOfficiel` vrai, `sources` vide, `segments` vide, `distanceTarifaireKm` null ; `Trajet` gagne `sansPeage?: string` (le motif).
+- Nouveaux trajets :
+  - `paris-brest` = VINCI `Paris (La Folie-Bessin) / La Gravelle (Vitré)` (32,30 €), `noteSegments` « Péage jusqu'à La Gravelle, puis N157 et N12 gratuites par Rennes jusqu'à Brest ».
+  - Sans péage : `rennes-brest` (motif « N12, voie express gratuite »), `nantes-rennes` (« N137, voie express gratuite »), `nantes-brest` (« N165, voie express gratuite »), `rennes-caen` (« A84, autoroute non concédée et gratuite »). Autoroutes : `["N12"]`, `["N137"]`, `["N165"]`, `["A84"]`.
+- Affichage (`app/trajet/[slug]/page.tsx`) : si `sansPeage`, la grille des classes affiche « Gratuit » (pas « 0,00 € »), un encadré « Trajet sans péage » avec le motif remplace le bloc « Source des tarifs », et le comparatif sans péage n'est pas affiché. Le budget ne compte que le carburant (estimation).
+- SEO (`lib/seo.ts`) : titre « Péage Rennes-Brest : gratuit ({route}) » et description « Trajet sans péage entre Rennes et Brest par la {route} : … » dans les bornes (titres ≤ 65, descriptions 120–160, uniques).
+- Calculateur : un trajet enregistré `sansPeage` affiche « Trajet sans péage » et le motif ; la liste de la page d'accueil affiche « Gratuit ».
+- Tests : `paris-brest` classe 1 = 32,30 avec la note ; `rennes-brest` prix 0 et `sansPeage` ; erreur si `sansPeage` est combiné avec des segments ou une estimation ; SEO vert ; rendu de la page de trajet sans péage (fonction ou composant) avec « Gratuit ».
+
 ## 4. Mise à jour annuelle
 
 1. Remplacer les fichiers de `data/sources/` par ceux du nouveau 1er février (mêmes formats) et mettre à jour la date `dateTarifs`.
