@@ -76,6 +76,31 @@ describe('Calculateur de Péages Français', () => {
     assert.ok(res.distanceKm > 800);
     assert.ok(res.peageTotal > 50);
     assert.equal(res.isDirectRoute, false);
+    assert.equal(res.tarifOfficiel, false);
+    assert.deepEqual(res.sources, []);
+  });
+
+  it('renvoie l’id du trajet enregistré quel que soit le sens', () => {
+    assert.equal(calculateToll('lyon', 'paris', 'classe1')?.trajetId, 'paris-lyon');
+    assert.equal(calculateToll('paris', 'lyon', 'classe1')?.trajetId, 'paris-lyon');
+    assert.equal(calculateToll('rouen', 'nice', 'classe1')?.trajetId, undefined);
+  });
+
+  it('propage tarif officiel et sources pour un trajet enregistré', () => {
+    const res = calculateToll('paris', 'lyon', 'classe1', false);
+    assert.ok(res);
+    assert.equal(res.tarifOfficiel, true);
+    assert.equal(res.sources[0]?.reseau, 'APRR');
+    assert.equal(res.sources[0]?.dateTarifs, '2026-02-01');
+    assert.equal(res.motifEstimation, undefined);
+  });
+
+  it('propage le motif d’estimation d’un trajet enregistré sans grille', () => {
+    const res = calculateToll('paris', 'rouen', 'classe1', false);
+    assert.ok(res);
+    assert.equal(res.isDirectRoute, true);
+    assert.equal(res.tarifOfficiel, false);
+    assert.ok(res.motifEstimation);
   });
 
   it('formate correctement les durées et les prix', () => {

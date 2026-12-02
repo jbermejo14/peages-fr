@@ -38,7 +38,7 @@ const LEGAL_DIRECTORIES = ['mentions-legales', 'confidentialite', 'cookies'];
 function trajetPages(): PageMeta[] {
   return getAllTrajets().map((t) => ({
     label: `trajet/${t.id}`,
-    title: seoTrajetTitle(t.departNom, t.arriveeNom, formatPrice(t.peageClasse1)),
+    title: seoTrajetTitle(t.departNom, t.arriveeNom, formatPrice(t.peageClasse1), !t.tarifOfficiel),
     description: seoTrajetDescription({
       depart: t.departNom,
       arrivee: t.arriveeNom,
@@ -46,6 +46,7 @@ function trajetPages(): PageMeta[] {
       class1: formatPrice(t.peageClasse1),
       class2: formatPrice(t.peageClasse2),
       class5: formatPrice(t.peageClasse5),
+      estime: !t.tarifOfficiel,
     }),
   }));
 }
@@ -156,8 +157,18 @@ describe('SEO : titres et descriptions de toutes les pages', () => {
   });
 
   it('exemple : majuscules seulement aux noms propres, variante courte si la plantilla ne tient pas', () => {
-    assert.equal(seoTrajetTitle('Paris', 'Lyon', '38,70 €'), 'Péage Paris-Lyon 2026 : prix (38,70 €) | Ododex');
-    assert.equal(seoTrajetTitle('Paris', 'Caen', '9 €'), 'Péage Paris-Caen 2026 : prix et itinéraire (9 €) | Ododex');
+    assert.equal(seoTrajetTitle('Paris', 'Lyon', '38,70 €', false), 'Péage Paris-Lyon 2026 : prix (38,70 €) | Ododex');
+    assert.equal(seoTrajetTitle('Paris', 'Caen', '9 €', false), 'Péage Paris-Caen 2026 : prix et itinéraire (9 €) | Ododex');
+  });
+
+  it('trajet estimé : titre et description parlent d’estimation', () => {
+    const title = seoTrajetTitle('Paris', 'Rouen', '8,70 €', true);
+    assert.equal(title, 'Péage Paris-Rouen 2026 : prix estimé (≈ 8,70 €) | Ododex');
+    const description = seoTrajetDescription({
+      depart: 'Paris', arrivee: 'Rouen', distanceKm: 140, class1: '8,70 €', class2: '13,50 €', class5: '5,30 €', estime: true,
+    });
+    assert.match(description, /^Estimation du péage entre Paris et Rouen/);
+    assert.ok(description.length >= SEO_DESCRIPTION_MIN && description.length <= SEO_DESCRIPTION_MAX);
   });
 
   it('autoroute en flux libre : le titre annonce le péage sans barrière et le paiement', () => {

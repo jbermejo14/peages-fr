@@ -51,7 +51,7 @@ export default function MentionsLegalesPage() {
 
       <h2 className="text-base font-bold text-fg">Origine des données</h2>
       <p>
-        Les tarifs kilométriques, distances et règles de classification des véhicules sont issus des barèmes officiels publiés par les sociétés concessionnaires d&apos;autoroutes sous le contrôle de l&apos;Autorité de régulation des transports (ART) et de l&apos;ASFA (<a href={URL_ASFA} target="_blank" rel="noopener noreferrer" className="text-accent underline">autoroutes.fr</a>).
+        Les tarifs de péage sont issus des grilles officielles 2026 publiées par les sociétés concessionnaires (APRR, AREA, VINCI Autoroutes, Sanef), sauf pour les trajets signalés comme estimés. Les distances, durées et coûts de carburant sont des estimations. Les péages sont encadrés par l&apos;Autorité de régulation des transports (ART) ; voir aussi l&apos;ASFA (<a href={URL_ASFA} target="_blank" rel="noopener noreferrer" className="text-accent underline">autoroutes.fr</a>).
       </p>
 
       <h2 className="text-base font-bold text-fg">Propriété intellectuelle</h2>

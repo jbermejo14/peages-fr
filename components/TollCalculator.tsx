@@ -3,15 +3,10 @@
 import React, { useState, useMemo, useId } from 'react';
 import Link from 'next/link';
 import {
-  Car,
-  Truck,
-  Bike,
   ArrowRightLeft,
   Clock,
   Coins,
   Fuel,
-  ShieldAlert,
-  CheckCircle2,
   AlertTriangle,
   Compass,
   ArrowRight
@@ -21,8 +16,34 @@ import {
   calculateToll,
   formatDurationHours,
   formatPrice,
+  LIBELLE_CLASSE,
+  PRIX_CARBURANT_EUR_PAR_LITRE,
+  CONSOMMATION_L_PAR_100_KM,
   VehicleClass
 } from '@/lib/peages';
+import type { CalculationResult, Ville } from '@/lib/peages';
+import { mentionTarifCalculateur } from '@/components/SourcesTarifs';
+
+const REGION_SUISSE = 'Suisse';
+
+/** Libellé d'une ville dans les listes ; évite d'afficher un canton comme un département français. */
+function libelleVille(ville: Ville): string {
+  const lieu = ville.region.startsWith(REGION_SUISSE) ? REGION_SUISSE : ville.departement;
+  return `${ville.nom} (${lieu})`;
+}
+
+interface MentionTarifProps {
+  result: CalculationResult;
+}
+
+/** Précise si le tarif affiché est officiel (source, date) ou estimé. */
+function MentionTarif({ result }: MentionTarifProps) {
+  const { officiel, texte } = mentionTarifCalculateur(result);
+  const classes = officiel
+    ? 'text-[11px] text-secondary text-center'
+    : 'text-xs font-semibold text-warning bg-warning-soft border border-warning-line rounded-lg p-2 text-center';
+  return <p className={classes}>{texte}</p>;
+}
 
 export function TollCalculator() {
   const [depart, setDepart] = useState('paris');
@@ -45,13 +66,6 @@ export function TollCalculator() {
     return calculateToll(depart, arrivee, vehicleClass, allerRetour);
   }, [depart, arrivee, vehicleClass, allerRetour]);
 
-  const directTrajetSlug = useMemo(() => {
-    if (!result) return null;
-    const s1 = `${depart}-${arrivee}`;
-    const s2 = `${arrivee}-${depart}`;
-    return s1;
-  }, [depart, arrivee, result]);
-
   return (
     <div className="card border-line bg-surface p-6 rounded-2xl shadow-sm space-y-6">
       <div className="border-b border-line pb-4">
@@ -60,7 +74,7 @@ export function TollCalculator() {
           Calculateur de tarif de péage d’autoroute 2026
         </h2>
         <p className="text-xs text-secondary mt-1">
-          Sélectionnez vos villes de départ et d’arrivée pour calculer le tarif exact et comparer le temps gagné face à l’itinéraire gratuit.
+          Sélectionnez vos villes de départ et d’arrivée pour calculer le tarif du péage (officiel pour les trajets référencés, estimé sinon) et comparer le temps gagné face à l’itinéraire gratuit.
         </p>
       </div>
 
@@ -79,7 +93,7 @@ export function TollCalculator() {
           >
             {villes.map((v) => (
               <option key={v.id} value={v.id} disabled={v.id === arrivee}>
-                {v.nom} ({v.departement})
+                {libelleVille(v)}
               </option>
             ))}
           </select>
@@ -110,7 +124,7 @@ export function TollCalculator() {
           >
             {villes.map((v) => (
               <option key={v.id} value={v.id} disabled={v.id === depart}>
-                {v.nom} ({v.departement})
+                {libelleVille(v)}
               </option>
             ))}
           </select>
@@ -147,7 +161,7 @@ export function TollCalculator() {
         </label>
 
         <span className="text-secondary text-[11px]">
-          Carburant estimé sur une base moyenne de 6,8 L/100 km à 1,78 €/L
+          Carburant estimé sur une base moyenne de {CONSOMMATION_L_PAR_100_KM.toLocaleString('fr-FR')} L/100 km à {PRIX_CARBURANT_EUR_PAR_LITRE.toLocaleString('fr-FR', { minimumFractionDigits: 2 })} €/L
         </span>
       </div>
 
@@ -167,6 +181,8 @@ export function TollCalculator() {
             </div>
           )}
 
+          <MentionTarif result={result} />
+
           {/* Grille principale des coûts */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
             <div className="p-4 bg-elevated rounded-xl border border-line text-center">
@@ -175,7 +191,7 @@ export function TollCalculator() {
                 {formatPrice(result.peageTotal)}
               </strong>
               <span className="text-[11px] text-muted mt-1 block">
-                {allerRetour ? 'Aller-Retour' : 'Aller simple'} ({result.vehicleClass})
+                {allerRetour ? 'Aller-Retour' : 'Aller simple'} ({LIBELLE_CLASSE[result.vehicleClass]})
               </span>
             </div>
 
@@ -203,7 +219,7 @@ export function TollCalculator() {
                 {formatDurationHours(result.dureeAutorouteMinutes * (allerRetour ? 2 : 1))}
               </strong>
               <span className="text-[11px] text-muted mt-1 block">
-                {result.distanceKm * (allerRetour ? 2 : 1)} km via autoroute
+                {result.distanceKm * (allerRetour ? 2 : 1)} km via autoroute (estimation)
               </span>
             </div>
           </div>
@@ -221,7 +237,7 @@ export function TollCalculator() {
                   <Clock className="w-4 h-4" /> Par autoroute payante :
                 </span>
                 <p className="text-secondary">
-                  Temps de parcours : <strong>{formatDurationHours(result.dureeAutorouteMinutes)}</strong>. Vitesse fluide et sécurisée sur chaussée séparée.
+                  Temps de parcours : <strong>{formatDurationHours(result.dureeAutorouteMinutes)}</strong> (estimation). Vitesse fluide et sécurisée sur chaussée séparée.
                 </p>
                 <div className="text-[11px] text-muted mt-1">
                   Autoroutes : {result.autoroutes.join(', ')} ({result.concessionnaires.join(', ')})
@@ -233,22 +249,22 @@ export function TollCalculator() {
                   <Coins className="w-4 h-4" /> Sans péage (gratuit) :
                 </span>
                 <p className="text-secondary">
-                  Temps de parcours : <strong>{formatDurationHours(result.dureeSansPeageMinutes)}</strong> (vous perdez{' '}
+                  Temps de parcours : <strong>{formatDurationHours(result.dureeSansPeageMinutes)}</strong> (estimation ; vous perdez{' '}
                   <strong>{formatDurationHours(result.tempsGagneMinutes)}</strong> mais économisez{' '}
                   <strong className="text-positive">{formatPrice(result.peageTotal)}</strong>).
                 </p>
                 <div className="text-[11px] text-muted mt-1">
-                  Itinéraire conseillé : {result.itineraireSansPeage}
+                  Itinéraire conseillé (estimation) : {result.itineraireSansPeage}
                 </div>
               </div>
             </div>
           </div>
 
           {/* Lien vers la fiche trajet détaillée si disponible */}
-          {result.isDirectRoute && (
+          {result.trajetId && (
             <div className="flex justify-end pt-2">
               <Link
-                href={`/trajet/${directTrajetSlug}`}
+                href={`/trajet/${result.trajetId}`}
                 className="inline-flex items-center gap-1 text-xs font-bold text-accent hover:underline"
               >
                 <span>Voir le détail complet du trajet {result.departNom} - {result.arriveeNom}</span>

@@ -163,7 +163,9 @@ describe('trajets calculés depuis les sources', () => {
 
   it('data/trajets.json est identique au recalcul (non obsolète)', () => {
     const texte = readFileSync(join(DOSSIER_DONNEES, 'trajets.json'), 'utf8');
-    assert.equal(texte, `${JSON.stringify(trajetsCalcules, null, 2)}\n`, 'trajets.json obsolète : lancer npm run generer:trajets');
+    // Git peut convertir le fichier en CRLF à l'extraction sous Windows.
+    const sansCr = (valeur: string) => valeur.replace(/\r\n/g, '\n');
+    assert.equal(sansCr(texte), sansCr(`${JSON.stringify(trajetsCalcules, null, 2)}\n`),'trajets.json obsolète : lancer npm run generer:trajets');
   });
 
   it('paris-clermont-ferrand : VINCI jusqu’à Orléans-nord + APRR Orléans-nord → Gerzat', () => {

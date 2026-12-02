@@ -17,6 +17,20 @@ export const VITESSE_AUTOROUTE_KMH = 110;
 export const VITESSE_SANS_PEAGE_KMH = 68;
 /** Consommation moyenne estimée (litres pour 100 km). */
 export const CONSOMMATION_L_PAR_100_KM = 6.8;
+/** Prix moyen indicatif du carburant en France (€/L). */
+export const PRIX_CARBURANT_EUR_PAR_LITRE = 1.78;
+/** Tarif kilométrique moyen utilisé pour estimer un péage sans grille officielle (€/km, par classe). */
+export const TARIF_ESTIME_EUR_PAR_KM: Record<VehicleClass, number> = {
+  classe1: 0.088,
+  classe2: 0.137,
+  classe5: 0.054
+};
+/** Libellés lisibles des classes de véhicule. */
+export const LIBELLE_CLASSE: Record<VehicleClass, string> = {
+  classe1: 'Classe 1',
+  classe2: 'Classe 2',
+  classe5: 'Classe 5'
+};
 const MINUTES_PAR_HEURE = 60;
 const POURCENT = 100;
 
@@ -110,6 +124,14 @@ export interface CalculationResult {
   garesPeage: string[];
   itineraireSansPeage: string;
   isDirectRoute: boolean;
+  /** Id du trajet enregistré, quel que soit le sens demandé ; absent pour un couple non enregistré. */
+  trajetId?: string;
+  /** Faux pour un couple non enregistré (estimation au km) ou un trajet enregistré sans grille officielle. */
+  tarifOfficiel: boolean;
+  /** Sources officielles du trajet ; vide si le tarif est estimé. */
+  sources: SourceTarifs[];
+  /** Motif de l'estimation d'un trajet enregistré non officiel. */
+  motifEstimation?: string;
 }
 
 export function getAllVilles(): Ville[] {
@@ -194,7 +216,7 @@ export function calculateToll(
   }
 
   const multiplier = allerRetour ? 2 : 1;
-  const prixCarburantLitre = 1.78; // Prix moyen indicatif essence/diesel en France
+  const prixCarburantLitre = PRIX_CARBURANT_EUR_PAR_LITRE;
 
   if (direct) {
     let peageUnitaire = direct.peageClasse1;
@@ -225,7 +247,11 @@ export function calculateToll(
       fluxLibreDetails: direct.fluxLibreDetails,
       garesPeage: direct.garesPeage,
       itineraireSansPeage: direct.itineraireSansPeage,
-      isDirectRoute: true
+      isDirectRoute: true,
+      trajetId: direct.id,
+      tarifOfficiel: direct.tarifOfficiel,
+      sources: direct.sources,
+      motifEstimation: direct.motifEstimation
     };
   }
 
@@ -241,10 +267,7 @@ export function calculateToll(
   const dureeAutorouteMinutes = estimerDureeAutorouteMinutes(distanceKm);
   const dureeSansPeageMinutes = estimerDureeSansPeageMinutes(distanceKm);
 
-  // Tarif moyen kilométrique autoroutier français ~0.088 € / km pour classe 1
-  let tarifAuKm = 0.088;
-  if (vehicleClass === 'classe2') tarifAuKm = 0.137;
-  if (vehicleClass === 'classe5') tarifAuKm = 0.054;
+  const tarifAuKm = TARIF_ESTIME_EUR_PAR_KM[vehicleClass];
 
   const peageUnitaire = Number((distanceKm * tarifAuKm).toFixed(2));
   const peageTotal = Number((peageUnitaire * multiplier).toFixed(2));
@@ -271,7 +294,9 @@ export function calculateToll(
     fluxLibre: false,
     garesPeage: ['Barrières de péage du trajet'],
     itineraireSansPeage: 'Réseau de routes nationales et départementales gratuites',
-    isDirectRoute: false
+    isDirectRoute: false,
+    tarifOfficiel: false,
+    sources: []
   };
 }
 

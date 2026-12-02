@@ -2,24 +2,101 @@ import React from 'react';
 import Link from 'next/link';
 import {
   Coins,
-  MapPin,
-  Clock,
   Compass,
   ArrowRight,
   BookOpen,
   HelpCircle,
   ShieldCheck,
   AlertTriangle,
-  ChevronRight,
-  Zap
+  ChevronRight
 } from 'lucide-react';
 import { getAllTrajets, getAllAutoroutes, formatPrice, formatDurationHours } from '@/lib/peages';
+import type { Trajet } from '@/lib/peages';
 import { getAllGuides } from '@/lib/guides';
 import { TollCalculator } from '@/components/TollCalculator';
 import { AdSlot } from '@/components/AdSlot';
 import { absoluteUrl } from '@/lib/site';
 
 export const dynamic = 'force-static';
+
+/** Au-delà de ce nombre, la liste des trajets est groupée par ville de départ. */
+const SEUIL_GROUPEMENT_TRAJETS = 30;
+
+interface GroupeTrajets {
+  departNom: string;
+  trajets: Trajet[];
+}
+
+/** Regroupe les trajets par ville de départ, dans l'ordre alphabétique des villes. */
+function grouperParDepart(trajets: Trajet[]): GroupeTrajets[] {
+  const groupes = new Map<string, Trajet[]>();
+  for (const trajet of trajets) {
+    groupes.set(trajet.departNom, [...(groupes.get(trajet.departNom) ?? []), trajet]);
+  }
+  return [...groupes.entries()]
+    .map(([departNom, liste]) => ({ departNom, trajets: liste }))
+    .sort((a, b) => a.departNom.localeCompare(b.departNom, 'fr'));
+}
+
+interface CarteTrajetProps {
+  trajet: Trajet;
+  /** Niveau du titre de la carte : h4 sous un titre de groupe, h3 sinon. */
+  Titre: 'h3' | 'h4';
+}
+
+function CarteTrajet({ trajet, Titre }: CarteTrajetProps) {
+  return (
+    <Link
+      href={`/trajet/${trajet.id}`}
+      className="card p-4 border-line bg-surface hover:border-accent/60 transition-all hover:-translate-y-0.5 group flex flex-col justify-between"
+    >
+      <div>
+        <div className="flex items-center justify-between mb-1">
+          <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-elevated border border-line text-fg">
+            {trajet.autoroutes.join(' · ')}
+          </span>
+          <span className="text-base font-extrabold text-accent">
+            {trajet.tarifOfficiel ? '' : '≈ '}{formatPrice(trajet.peageClasse1)}
+          </span>
+        </div>
+        <Titre className="text-sm font-bold text-fg group-hover:text-accent transition-colors">
+          {trajet.departNom} → {trajet.arriveeNom}
+        </Titre>
+      </div>
+
+      <div className="mt-3 pt-2 border-t border-line/60 flex items-center justify-between text-[11px] text-secondary">
+        <span>{trajet.distanceKm} km · {formatDurationHours(trajet.dureeAutorouteMinutes)}</span>
+        <span className="flex items-center gap-1 group-hover:text-fg font-medium">
+          Détails <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+const GRILLE_TRAJETS = 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3';
+
+function ListeTrajets({ trajets }: { trajets: Trajet[] }) {
+  if (trajets.length <= SEUIL_GROUPEMENT_TRAJETS) {
+    return (
+      <div className={GRILLE_TRAJETS}>
+        {trajets.map((trajet) => <CarteTrajet key={trajet.id} trajet={trajet} Titre="h3" />)}
+      </div>
+    );
+  }
+  return (
+    <div className="space-y-6">
+      {grouperParDepart(trajets).map((groupe) => (
+        <div key={groupe.departNom} className="space-y-3">
+          <h3 className="text-lg font-bold text-fg">Au départ de {groupe.departNom}</h3>
+          <div className={GRILLE_TRAJETS}>
+            {groupe.trajets.map((trajet) => <CarteTrajet key={trajet.id} trajet={trajet} Titre="h4" />)}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function HomePage() {
   const trajets = getAllTrajets();
@@ -97,7 +174,7 @@ export default function HomePage() {
           </h1>
 
           <p className="text-base text-secondary leading-relaxed">
-            Calculez le coût exact de vos péages (voiture, utilitaire, moto), comparez le temps gagné face aux routes nationales gratuites et découvrez comment payer les nouveaux péages en flux libre sans barrière.
+            Calculez le prix de vos péages : grilles officielles 2026, ou estimation clairement signalée (voiture, utilitaire, moto). Comparez le temps gagné face aux routes nationales gratuites et découvrez comment payer les nouveaux péages en flux libre sans barrière.
           </p>
         </div>
 
@@ -128,7 +205,7 @@ export default function HomePage() {
           </Link>
         </div>
 
-        {/* Les 20 Grands Trajets les plus recherchés */}
+        {/* Trajets majeurs */}
         <section className="space-y-6">
           <div className="border-b border-line pb-3">
             <h2 className="text-2xl font-bold text-fg flex items-center gap-2">
@@ -140,36 +217,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-            {trajets.map((trajet) => (
-              <Link
-                key={trajet.id}
-                href={`/trajet/${trajet.id}`}
-                className="card p-4 border-line bg-surface hover:border-accent/60 transition-all hover:-translate-y-0.5 group flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-elevated border border-line text-fg">
-                      {trajet.autoroutes.join(' · ')}
-                    </span>
-                    <span className="text-base font-extrabold text-accent">
-                      {formatPrice(trajet.peageClasse1)}
-                    </span>
-                  </div>
-                  <h3 className="text-sm font-bold text-fg group-hover:text-accent transition-colors">
-                    {trajet.departNom} → {trajet.arriveeNom}
-                  </h3>
-                </div>
-
-                <div className="mt-3 pt-2 border-t border-line/60 flex items-center justify-between text-[11px] text-secondary">
-                  <span>{trajet.distanceKm} km · {formatDurationHours(trajet.dureeAutorouteMinutes)}</span>
-                  <span className="flex items-center gap-1 group-hover:text-fg font-medium">
-                    Détails <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <ListeTrajets trajets={trajets} />
         </section>
 
         {/* Annuaire des grandes autoroutes françaises */}

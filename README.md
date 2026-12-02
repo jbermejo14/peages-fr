@@ -28,12 +28,15 @@ Calculateur des tarifs de péages d'autoroutes en France, comparateur de temps e
 ## 🛠️ Stack Technique
 
 - **Framework** : Next.js 16 (App Router) en export statique.
-- **Moteur de calcul** : `lib/peages.ts` avec gestion bidirectionnelle et algorithme de repli Haversine.
-- **SEO** : 55 pages statiques pré-générées, Schema.org `FAQPage` et `BreadcrumbList`.
+- **Tarifs officiels 2026** : grilles APRR, AREA (data.gouv.fr), VINCI (principales liaisons) et Sanef dans `data/sources/`, lues par `lib/sources-tarifs.ts`. Chaque trajet de `data/itineraires.json` est une suite de segments ; `npm run generer:trajets` calcule `data/trajets.json` (62 trajets : 54 officiels, 8 estimés faute de grille). Détail dans `ARCHITECTURE.md`.
+- **Moteur de calcul** : `lib/peages.ts` ; pour un couple de villes sans trajet enregistré, estimation au kilomètre clairement signalée.
+- **SEO** : pages statiques pré-générées, Schema.org `FAQPage` et `BreadcrumbList`.
 
 ---
 
 ## 🚀 Développement Local & Tests
+
+Mise à jour annuelle des tarifs (1er février) : voir `ARCHITECTURE.md` §4.
 
 ```bash
 # Installer les dépendances
@@ -42,8 +45,11 @@ npm install
 # Lancer en développement
 npm run dev
 
-# Exécuter les 18 tests unitaires
+# Exécuter les tests
 npm test
+
+# Régénérer data/trajets.json après un changement de data/itineraires.json ou de data/sources/
+npm run generer:trajets
 
 # Compiler l'export statique
 npm run build

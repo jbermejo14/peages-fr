@@ -45,13 +45,43 @@ export function seoPickDescription(variants: readonly string[]): string {
   return fitting ?? variants[variants.length - 1];
 }
 
-export function seoTrajetTitle(depart: string, arrivee: string, price: string): string {
+/**
+ * Titre d’une page de trajet. Pour un trajet estimé (sans grille officielle),
+ * le prix est présenté comme une estimation.
+ */
+export function seoTrajetTitle(depart: string, arrivee: string, price: string, estime: boolean): string {
   const route = `${depart}-${arrivee}`;
+  if (estime) {
+    return seoPickTitle([
+      `Péage ${route} 2026 : prix estimé (≈ ${price})`,
+      `Péage ${route} : prix estimé (≈ ${price})`,
+      `Péage ${route} : ≈ ${price} (estimé)`,
+    ]);
+  }
   return seoPickTitle([
     `Péage ${route} 2026 : prix et itinéraire (${price})`,
     `Péage ${route} 2026 : prix (${price})`,
     `Péage ${route} : prix (${price})`,
     `Péage ${route} : ${price}`,
+  ]);
+}
+
+function seoTrajetEstimeDescription(args: {
+  depart: string;
+  arrivee: string;
+  distanceKm: number;
+  class1: string;
+  class2: string;
+  class5: string;
+}): string {
+  const { depart, arrivee, distanceKm, class1, class2, class5 } = args;
+  const head = `Estimation du péage entre ${depart} et ${arrivee}`;
+  return seoPickDescription([
+    `${head} : environ ${class1} en voiture, ${class2} en van, ${class5} à moto (tarif non confirmé). Distance estimée à ${distanceKm} km.`,
+    `${head} : environ ${class1} en voiture, ${class2} en van, ${class5} à moto, tarif non confirmé. Distance estimée : ${distanceKm} km et itinéraire sans péage.`,
+    `${head} : environ ${class1} en voiture, ${class2} en van ou camping-car, ${class5} à moto. Tarif non confirmé, distance estimée à ${distanceKm} km.`,
+    `${head} : environ ${class1} en voiture, ${class2} en van, ${class5} à moto. Tarif non confirmé, distance estimée : ${distanceKm} km.`,
+    `${head} : environ ${class1} en voiture, ${class2} en van, ${class5} à moto (tarif non confirmé). ${distanceKm} km estimés.`,
   ]);
 }
 
@@ -87,8 +117,10 @@ export function seoTrajetDescription(args: {
   class1: string;
   class2: string;
   class5: string;
+  estime: boolean;
 }): string {
-  const { depart, arrivee, distanceKm, class1, class2, class5 } = args;
+  const { depart, arrivee, distanceKm, class1, class2, class5, estime } = args;
+  if (estime) return seoTrajetEstimeDescription({ depart, arrivee, distanceKm, class1, class2, class5 });
   const head = `Prix du péage entre ${depart} et ${arrivee}`;
   return seoPickDescription([
     `${head} : ${class1} en voiture, ${class2} en van ou camping-car, ${class5} à moto. Distance de ${distanceKm} km et comparatif sans péage.`,
