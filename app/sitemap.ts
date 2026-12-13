@@ -5,8 +5,10 @@ import { getAllGuides } from '@/lib/guides';
 
 export const dynamic = 'force-static';
 
+const SITEMAP_LAST_MODIFIED = new Date('2026-12-13T00:00:00Z');
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  const lastModified = SITEMAP_LAST_MODIFIED;
   const trajets = getAllTrajets();
   const autoroutes = getAllAutoroutes();
   const guides = getAllGuides();

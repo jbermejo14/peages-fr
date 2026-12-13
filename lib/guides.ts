@@ -22,8 +22,8 @@ export interface GuideArticle {
 export const GUIDES: GuideArticle[] = [
   {
     slug: 'peage-flux-libre-sans-barriere-comment-payer',
-    title: 'Péage en flux libre (A13, A79) : comment payer et éviter l’amende de 90 € ?',
-    metaTitle: 'Péage en flux libre A13 et A79 : payer sous 72 h',
+    title: 'Péage en flux libre (A13, A14, A79) : payer en ligne et éviter l’amende de 90 €',
+    metaTitle: 'Péage flux libre : payer en ligne (A13, A14, A79)',
     metaDescription: 'Tout savoir sur le péage sans barrière en France : délai de paiement sous 72h, sites de paiement en ligne (Sanef, Aliae), badge télépéage et sanctions.',
     summary: 'La fin des barrières physiques sur l’A13 (Paris-Normandie) et l’A79 révolutionne la route. Vos plaques sont scannées par des portiques automatiques : découvrez les démarches obligatoires pour régler votre trajet dans les 72 heures.',
     readTime: '6 min',

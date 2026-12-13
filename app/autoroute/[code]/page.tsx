@@ -66,8 +66,44 @@ export default async function AutoroutePage({ params }: Props) {
     t.autoroutes.some((a) => a.toUpperCase() === codeUpper)
   );
 
+  const faqItems = autoroute.fluxLibre
+    ? [
+        {
+          q: `Comment payer le péage en flux libre sur l'autoroute ${codeUpper} ?`,
+          a: `Sur l'autoroute ${codeUpper} (${autoroute.concessionnaire}), il n'y a plus de barrière physique. Sans badge télépéage, vous devez payer votre trajet en ligne sous 72 heures sur le site officiel de ${autoroute.concessionnaire} ou en bureau de tabac partenaire (Nirio) avec votre plaque d'immatriculation.`,
+        },
+        {
+          q: `Quelle amende si j'oublie de payer le péage ${codeUpper} sous 72 heures ?`,
+          a: `Passé 72 heures, un avis de paiement majoré d'une indemnité forfaitaire de 90 € (ramenée à 10 € si paiement sous 15 jours) est envoyé au titulaire de la carte grise.`,
+        },
+      ]
+    : [
+        {
+          q: `Quel est le tarif moyen du péage sur l'autoroute ${codeUpper} ?`,
+          a: `Le coût sur l'autoroute ${codeUpper} (${autoroute.longueurKm} km, gérée par ${autoroute.concessionnaire}) dépend de votre trajet et de la classe du véhicule (Classe 1 voiture, Classe 2 utilitaire/van, Classe 5 moto). Utilisez notre simulateur pour estimer votre trajet exact.`,
+        },
+        {
+          q: `Le badge télépéage fonctionne-t-il sur l'autoroute ${codeUpper} ?`,
+          a: `Oui, toutes les gares de péage de l'axe ${codeUpper} acceptent les badges télépéage Liber-t (Ulys, Bip&Go, Fulli) sur les voies réservées t 30.`,
+        },
+      ];
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  };
+
   return (
     <div className="space-y-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       {/* Fil d'Ariane */}
       <Breadcrumbs
         items={[
@@ -91,18 +127,29 @@ export default async function AutoroutePage({ params }: Props) {
         <p className="text-sm text-secondary leading-relaxed max-w-3xl">
           {autoroute.description}
         </p>
+        <p className="text-xs text-muted">
+          Dernière mise à jour des tarifs : décembre 2026 · Concessionnaire : {autoroute.concessionnaire}.
+        </p>
       </div>
 
       {/* Alerte Flux Libre si l'autoroute est A13 ou A79 */}
       {autoroute.fluxLibre && (
-        <div className="p-4 rounded-xl border border-warning-line bg-warning-soft text-warning space-y-1.5">
+        <div className="p-4 rounded-xl border border-warning-line bg-warning-soft text-warning space-y-2">
           <div className="flex items-center gap-2 font-bold text-sm">
             <AlertTriangle className="w-5 h-5 shrink-0" />
             <span>Autoroute en FLUX LIBRE (Péage sans barrière)</span>
           </div>
           <p className="text-xs leading-relaxed">
-            Cette autoroute fonctionne sans barrière d’arrêt. Des portiques automatiques photographient les plaques d’immatriculation. Vous devez régler votre trajet dans les <strong>72 heures</strong> sur le site de l’exploitant ou utiliser un badge de télépéage.
+            Cette autoroute fonctionne sans barrière d’arrêt. Des portiques automatiques photographient les plaques d’immatriculation. Vous devez régler votre trajet dans les <strong>72 heures</strong> sur le site de l’exploitant ({autoroute.concessionnaire}) ou utiliser un badge de télépéage.
           </p>
+          <div className="flex flex-wrap gap-3 pt-1 text-xs font-semibold">
+            <Link href="/guide/peage-flux-libre-sans-barriere-comment-payer" className="underline">
+              Comment payer le péage {codeUpper} en ligne (guide 72h) →
+            </Link>
+            <Link href="/guide/badge-telepeage-ulys-bipandgo-comparatif" className="underline">
+              Comparatif badge télépéage (Ulys, Bip&amp;Go, Fulli) →
+            </Link>
+          </div>
         </div>
       )}
 
@@ -198,10 +245,16 @@ export default async function AutoroutePage({ params }: Props) {
         </h2>
         <div className="text-xs text-secondary space-y-2 leading-relaxed">
           <p>
-            • <strong>Télépéage :</strong> Toutes les gares de péage de l’axe {codeUpper} disposent de voies réservées « t 30 » permettant de franchir le péage sans marquer l’arrêt.
+            • <strong>Télépéage :</strong> Toutes les gares de péage de l’axe {codeUpper} disposent de voies réservées « t 30 » permettant de franchir le péage sans marquer l’arrêt.{' '}
+            <Link href="/guide/badge-telepeage-ulys-bipandgo-comparatif" className="text-accent font-semibold underline">
+              Comparer les badges télépéage
+            </Link>.
           </p>
           <p>
-            • <strong>Carburant :</strong> Le carburant sur les aires de services de l’autoroute est en moyenne 15 % plus cher que dans les stations hors autoroute. Consultez notre comparateur de carburants pour faire le plein avant de partir.
+            • <strong>Carburant :</strong> Le carburant sur les aires de services de l’autoroute est en moyenne 15 % plus cher que dans les stations hors autoroute.{' '}
+            <a href="/fr/prix-carburants" className="text-accent font-semibold underline">
+              Comparer les prix des carburants hors autoroute
+            </a>.
           </p>
           <p>
             • <strong>Sécurité & Radars :</strong> Respectez scrupuleusement les limitations de vitesse (130 km/h par temps sec, 110 km/h par temps de pluie).

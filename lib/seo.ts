@@ -121,8 +121,8 @@ function seoTrajetEstimeDescription(args: {
 export function seoAutorouteTitle(code: string, fluxLibre: boolean): string {
   if (fluxLibre) {
     return seoPickTitle([
-      `Péage ${code} sans barrière 2026 : tarifs et paiement`,
-      `Péage ${code} sans barrière : tarifs et paiement`,
+      `Péage ${code} flux libre 2026 : tarifs et paiement`,
+      `Péage ${code} flux libre : tarifs et paiement`,
     ]);
   }
   return seoPickTitle([
@@ -135,7 +135,7 @@ export const SEO_HOME_DESCRIPTION =
   'Calculez le prix des péages en France pour votre trajet (classes 1, 2 et moto). Péage sans barrière en flux libre (A13, A79) et badge télépéage expliqués.';
 
 export function seoHomeTitle(): string {
-  return seoPickTitle(['Péages d’autoroute 2026 : calculateur de tarifs']);
+  return seoPickTitle(['Tarifs péages autoroute 2026 & flux libre']);
 }
 
 export function seoTrajetDescription(args: {

@@ -176,6 +176,9 @@ export default function HomePage() {
           <p className="text-base text-secondary leading-relaxed">
             Calculez le prix de vos péages : grilles officielles 2026, ou estimation clairement signalée (voiture, utilitaire, moto). Comparez le temps gagné face aux routes nationales gratuites et découvrez comment payer les nouveaux péages en flux libre sans barrière.
           </p>
+          <p className="text-xs text-muted">
+            Dernière mise à jour des tarifs : décembre 2026 (barèmes ASFA, Sanef, APRR et VINCI Autoroutes).
+          </p>
         </div>
 
         {/* Calculateur de péage */}
