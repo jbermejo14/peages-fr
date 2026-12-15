@@ -175,7 +175,7 @@ describe('SEO : titres et descriptions de toutes les pages', () => {
   });
 
   it('autoroute en flux libre : le titre annonce le péage sans barrière et le paiement', () => {
-    assert.equal(seoAutorouteTitle('A13', true), 'Péage A13 sans barrière 2026 : tarifs et paiement | Ododex');
+    assert.equal(seoAutorouteTitle('A13', true), 'Péage A13 flux libre 2026 : tarifs et paiement | Ododex');
     assert.equal(seoAutorouteTitle('A6', false), 'Péage A6 2026 : tarifs et concessionnaire | Ododex');
   });
 

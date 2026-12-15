@@ -115,7 +115,7 @@ describe('Mention de tarif du calculateur', () => {
   });
 
   it('trajet enregistré estimé : motif, sans mention €/km', () => {
-    const res = calculateToll('paris', 'rouen', 'classe1');
+    const res = calculateToll('paris', 'toulouse', 'classe1');
     assert.ok(res);
     const mention = mentionTarifCalculateur(res);
     assert.match(mention.texte, /^Tarif estimé : /);

@@ -6,17 +6,21 @@ import {
   getAllAutoroutes,
   getAutorouteByCode,
   getAllTrajets,
+  getTrajetById,
   formatPrice
 } from '@/lib/peages';
+import type { Autoroute } from '@/lib/peages';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { AdSlot } from '@/components/AdSlot';
+import { EncadrePaiementFluxLibre } from '@/components/EncadrePaiementFluxLibre';
+import { TableauPortiques } from '@/components/TableauPortiques';
+import { paiementFluxLibrePour } from '@/lib/flux-libre';
 import { absoluteUrl } from '@/lib/site';
 import { seoAutorouteDescription, seoAutorouteTitle, seoOpenGraph, seoTwitter } from '@/lib/seo';
 import {
   Compass,
   Building2,
   ShieldCheck,
-  AlertTriangle,
   ArrowRight,
   ExternalLink
 } from 'lucide-react';
@@ -55,6 +59,36 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+const TRAJET_REFERENCE_A13 = 'paris-caen';
+
+interface CarteTarif {
+  libelle: string;
+  valeur: string;
+  precision: string;
+}
+
+/** Carte « tarif » de la fiche : prix officiel du trajet complet de l'A13, tarif moyen indicatif ailleurs. */
+function construireCarteTarif(autoroute: Autoroute): CarteTarif {
+  if (autoroute.code === 'a13') {
+    const trajetReference = getTrajetById(TRAJET_REFERENCE_A13);
+    if (!trajetReference?.tarifOfficiel) {
+      throw new Error(
+        `Trajet de référence ${TRAJET_REFERENCE_A13} introuvable ou non officiel : régénérez data/trajets.json (npm run generer:trajets).`,
+      );
+    }
+    return {
+      libelle: `${trajetReference.departNom} → ${trajetReference.arriveeNom}`,
+      valeur: formatPrice(trajetReference.peageClasse1),
+      precision: 'Trajet complet, classe 1, tarif officiel',
+    };
+  }
+  return {
+    libelle: 'Tarif moyen indicatif',
+    valeur: formatPrice(autoroute.tarifMoyenClasse1),
+    precision: 'Trajet complet Classe 1',
+  };
+}
+
 export default async function AutoroutePage({ params }: Props) {
   const { code } = await params;
   const autoroute = getAutorouteByCode(code);
@@ -66,6 +100,9 @@ export default async function AutoroutePage({ params }: Props) {
     t.autoroutes.some((a) => a.toUpperCase() === codeUpper)
   );
 
+  const codePaiement = autoroute.fluxLibre ? paiementFluxLibrePour(autoroute.code) : undefined;
+  const carteTarif = construireCarteTarif(autoroute);
+
   const faqItems = autoroute.fluxLibre
     ? [
         {
@@ -75,6 +112,10 @@ export default async function AutoroutePage({ params }: Props) {
         {
           q: `Quelle amende si j'oublie de payer le péage ${codeUpper} sous 72 heures ?`,
           a: `Passé 72 heures, un avis de paiement majoré d'une indemnité forfaitaire de 90 € (ramenée à 10 € si paiement sous 15 jours) est envoyé au titulaire de la carte grise.`,
+        },
+        {
+          q: `Le badge télépéage fonctionne-t-il sur l’autoroute ${codeUpper} ?`,
+          a: `Oui. Sur l'autoroute ${codeUpper}, le badge télépéage Liber-t (Ulys, Bip&Go, Fulli) est lu sous les portiques et règle le péage automatiquement : il n'y a rien à faire.`,
         },
       ]
     : [
@@ -132,21 +173,15 @@ export default async function AutoroutePage({ params }: Props) {
         </p>
       </div>
 
-      {/* Alerte Flux Libre si l'autoroute est A13 ou A79 */}
-      {autoroute.fluxLibre && (
-        <div className="p-4 rounded-xl border border-warning-line bg-warning-soft text-warning space-y-2">
-          <div className="flex items-center gap-2 font-bold text-sm">
-            <AlertTriangle className="w-5 h-5 shrink-0" />
-            <span>Autoroute en FLUX LIBRE (Péage sans barrière)</span>
-          </div>
-          <p className="text-xs leading-relaxed">
-            Cette autoroute fonctionne sans barrière d’arrêt. Des portiques automatiques photographient les plaques d’immatriculation. Vous devez régler votre trajet dans les <strong>72 heures</strong> sur le site de l’exploitant ({autoroute.concessionnaire}) ou utiliser un badge de télépéage.
-          </p>
-          <div className="flex flex-wrap gap-3 pt-1 text-xs font-semibold">
-            <Link href="/guide/peage-flux-libre-sans-barriere-comment-payer" className="underline">
+      {/* Paiement du flux libre : en haut, juste après l'introduction */}
+      {codePaiement && (
+        <div className="space-y-3">
+          <EncadrePaiementFluxLibre code={codePaiement} />
+          <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold">
+            <Link href="/guide/peage-flux-libre-sans-barriere-comment-payer" className="text-accent underline">
               Comment payer le péage {codeUpper} en ligne (guide 72h) →
             </Link>
-            <Link href="/guide/badge-telepeage-ulys-bipandgo-comparatif" className="underline">
+            <Link href="/guide/badge-telepeage-ulys-bipandgo-comparatif" className="text-accent underline">
               Comparatif badge télépéage (Ulys, Bip&amp;Go, Fulli) →
             </Link>
           </div>
@@ -172,11 +207,11 @@ export default async function AutoroutePage({ params }: Props) {
         </div>
 
         <div className="card p-4 border-line bg-surface text-center">
-          <span className="text-xs text-secondary block font-medium">Tarif moyen indicatif</span>
+          <span className="text-xs text-secondary block font-medium">{carteTarif.libelle}</span>
           <strong className="text-2xl font-extrabold text-positive block mt-1">
-            {formatPrice(autoroute.tarifMoyenClasse1)}
+            {carteTarif.valeur}
           </strong>
-          <span className="text-[11px] text-muted mt-1 block">Trajet complet Classe 1</span>
+          <span className="text-[11px] text-muted mt-1 block">{carteTarif.precision}</span>
         </div>
 
         <div className="card p-4 border-line bg-surface text-center">
@@ -198,6 +233,17 @@ export default async function AutoroutePage({ params }: Props) {
           {autoroute.villes}
         </p>
       </div>
+
+      {/* Portiques SAPN (A13 et A14) */}
+      {autoroute.code === 'a13' && (
+        <section className="card p-5 border-line bg-surface space-y-4 min-w-0" aria-labelledby="portiques-sapn">
+          <h2 id="portiques-sapn" className="text-lg font-bold text-fg">
+            Tarifs des portiques A13 et A14 en 2026
+          </h2>
+          <TableauPortiques autoroute="A13" />
+          <TableauPortiques autoroute="A14" />
+        </section>
+      )}
 
       {/* Publicité 1 */}
       <AdSlot />
@@ -245,7 +291,10 @@ export default async function AutoroutePage({ params }: Props) {
         </h2>
         <div className="text-xs text-secondary space-y-2 leading-relaxed">
           <p>
-            • <strong>Télépéage :</strong> Toutes les gares de péage de l’axe {codeUpper} disposent de voies réservées « t 30 » permettant de franchir le péage sans marquer l’arrêt.{' '}
+            • <strong>Télépéage :</strong>{' '}
+            {autoroute.fluxLibre
+              ? `Le badge Liber-t est lu sous les portiques de l’axe ${codeUpper} et règle le péage automatiquement, sans voie à choisir. `
+              : `Toutes les gares de péage de l’axe ${codeUpper} disposent de voies réservées « t 30 » permettant de franchir le péage sans marquer l’arrêt. `}
             <Link href="/guide/badge-telepeage-ulys-bipandgo-comparatif" className="text-accent font-semibold underline">
               Comparer les badges télépéage
             </Link>.

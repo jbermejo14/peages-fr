@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { getAllGuides, getGuideBySlug } from '@/lib/guides';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { AdSlot } from '@/components/AdSlot';
+import { EncadrePaiementFluxLibre } from '@/components/EncadrePaiementFluxLibre';
 import { absoluteUrl } from '@/lib/site';
 import { seoFullTitle, seoOpenGraph } from '@/lib/seo';
 import { BookOpen, Calendar, Clock, ChevronRight, HelpCircle } from 'lucide-react';
@@ -118,6 +119,15 @@ export default async function GuidePage({ params }: Props) {
           </p>
         </header>
 
+        {/* Encadrés de paiement officiels (guide du flux libre) */}
+        {guide.encadresPaiement && guide.encadresPaiement.length > 0 && (
+          <div className="space-y-4">
+            {guide.encadresPaiement.map((code) => (
+              <EncadrePaiementFluxLibre key={code} code={code} />
+            ))}
+          </div>
+        )}
+
         {/* Publicité 1 */}
         <AdSlot />
 
@@ -129,7 +139,7 @@ export default async function GuidePage({ params }: Props) {
                 {section.heading}
               </h2>
               {section.content.map((p, pIdx) => (
-                <p key={pIdx} className="leading-relaxed">
+                <p key={pIdx} className="leading-relaxed break-words">
                   {p}
                 </p>
               ))}

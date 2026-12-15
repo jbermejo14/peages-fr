@@ -13,7 +13,9 @@ import type { PrixClasses, Reseau, TablesTarifs } from './sources-tarifs';
 /** Tronçon d'un itinéraire : couple de gares d'un réseau, ou liaison VINCI publiée. */
 export type Segment =
   | { reseau: 'APRR' | 'AREA' | 'SANEF'; entree: string; sortie: string }
-  | { reseau: 'VINCI'; liaison: string };
+  | { reseau: 'VINCI'; liaison: string }
+  /** Portiques de flux libre SAPN (A13, A14), par identifiant du fichier de la source. */
+  | { reseau: 'SAPN'; portiques: string[] };
 
 /** Prix saisis pour un trajet qu'aucune grille officielle intégrée ne couvre. */
 export interface EstimationItineraire {
@@ -74,6 +76,11 @@ const INFOS_RESEAUX: Record<Reseau, InfosReseau> = {
     document: 'Brochure « Tarifs de péage 2026 » Sanef',
     url: 'https://www.autoroutes.sanef.com/fr/grilles-tarifs-de-peage',
   },
+  SAPN: {
+    concessionnaire: 'SAPN (groupe Sanef)',
+    document: 'Tarifs des péages en flux libre A13/A14 (Sanef, au 1er février 2026)',
+    url: 'https://www.autoroutes.sanef.com/fr/mon-voyage/peage-autoroute-a13',
+  },
 };
 
 const ITINERAIRE_SANS_PEAGE_PAR_DEFAUT = 'Itinéraire par routes nationales et départementales (à vérifier sur votre GPS)';
@@ -106,7 +113,28 @@ function extrairePrix(source: PrixClasses): PrixClasses {
   return { classe1, classe2, classe3, classe4, classe5 };
 }
 
+const CLES_CLASSES: (keyof PrixClasses)[] = ['classe1', 'classe2', 'classe3', 'classe4', 'classe5'];
+
+/** Somme, classe par classe, des portiques SAPN demandés ; id inconnu → `Error`. */
+function resoudreSegmentSapn(portiques: string[], tables: TablesTarifs): SegmentResolu {
+  const trouves = portiques.map((id) => {
+    const portique = tables.portiquesSapn.portiques.find((candidat) => candidat.id === id);
+    if (!portique) {
+      const connus = tables.portiquesSapn.portiques.map((candidat) => candidat.id).join(', ');
+      throw new Error(`Portique SAPN « ${id} » introuvable. Identifiants connus : ${connus}.`);
+    }
+    return portique;
+  });
+  const prix = { classe1: 0, classe2: 0, classe3: 0, classe4: 0, classe5: 0 };
+  for (const cle of CLES_CLASSES) {
+    prix[cle] = arrondirDeuxDecimales(trouves.reduce((somme, portique) => somme + portique[cle], 0));
+  }
+  const noms = trouves.map((portique) => portique.nom);
+  return { reseau: 'SAPN', libelle: noms.join(' + '), gares: noms, prix, distanceKm: null };
+}
+
 function resoudreSegment(segment: Segment, tables: TablesTarifs): SegmentResolu {
+  if (segment.reseau === 'SAPN') return resoudreSegmentSapn(segment.portiques, tables);
   if (segment.reseau === 'VINCI') {
     const liaison = trouverLiaisonVinci(tables, segment.liaison);
     return {

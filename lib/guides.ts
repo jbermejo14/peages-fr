@@ -17,6 +17,8 @@ export interface GuideArticle {
     content: string[];
   }>;
   faqs: GuideFaq[];
+  /** Encadrés « Payer le péage » affichés en tête de l’article (flux libre). */
+  encadresPaiement?: Array<'a13' | 'a79'>;
 }
 
 export const GUIDES: GuideArticle[] = [
@@ -25,11 +27,19 @@ export const GUIDES: GuideArticle[] = [
     title: 'Péage en flux libre (A13, A14, A79) : payer en ligne et éviter l’amende de 90 €',
     metaTitle: 'Péage flux libre : payer en ligne (A13, A14, A79)',
     metaDescription: 'Tout savoir sur le péage sans barrière en France : délai de paiement sous 72h, sites de paiement en ligne (Sanef, Aliae), badge télépéage et sanctions.',
-    summary: 'La fin des barrières physiques sur l’A13 (Paris-Normandie) et l’A79 révolutionne la route. Vos plaques sont scannées par des portiques automatiques : découvrez les démarches obligatoires pour régler votre trajet dans les 72 heures.',
+    summary: 'La fin des barrières physiques sur l’A13 (Paris-Normandie), l’A14 et l’A79 révolutionne la route. Vos plaques sont scannées par des portiques automatiques : découvrez les démarches obligatoires pour régler votre trajet dans les 72 heures.',
     readTime: '6 min',
     publishedAt: '2026-01-20',
-    updatedAt: '2026-11-22',
+    updatedAt: '2026-12-15',
+    encadresPaiement: ['a13', 'a79'],
     sections: [
+      {
+        heading: 'Payer maintenant',
+        content: [
+          'Les sites officiels de paiement sont celui de Sanef (A13, A14) et celui d’ALIAE (A79) : utilisez les boutons ci-dessus. Ododex n’encaisse aucun paiement.',
+          'Du 16 novembre 2026 au 31 août 2027, pendant les travaux du tunnel de Saint-Cloud, l’A14 (péage de Montesson) est gratuite du lundi au vendredi (hors jours fériés) pour les voitures, utilitaires légers et motos : dans le sens Paris → province jusqu’au 30 juin 2027, puis dans les deux sens en juillet et août 2027. Les modalités officielles sont détaillées sur le site de Sanef.'
+        ]
+      },
       {
         heading: '1. Qu’est-ce que le péage en flux libre (Free-Flow) ?',
         content: [

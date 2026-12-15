@@ -102,7 +102,7 @@
     "longueurKm": 225,
     "concessionnaire": "Sanef / SAPN",
     "systemePeage": "Péage en FLUX LIBRE (sans barrière) depuis 2024",
-    "tarifMoyenClasse1": 15.20,
+    "tarifMoyenClasse1": 18.0,
     "fluxLibre": true,
     "description": "L'axe historique Paris-Normandie est le premier grand axe autoroutier français converti intégralement en péage sans barrière (flux libre). Les caméras enregistrent les plaques et le paiement doit être réglé sous 72 heures.",
     "descriptionSeo": "Péage A13 (Autoroute de Normandie) : 225 km de Paris à Caen, exploitée par Sanef et SAPN. Péage sans barrière depuis 2024, à payer en ligne. Tarifs 2026."
@@ -181,15 +181,15 @@
   },
   {
     "code": "a79",
-    "nom": "A79 - La Deux-Sèvres Bourbonnaise",
+    "nom": "A79 - Route Centre-Europe Atlantique (RCEA)",
     "villes": "Montmarault · Moulins · Digoin",
     "longueurKm": 88,
-    "concessionnaire": "ALIAE (APRR)",
+    "concessionnaire": "ALIAE (groupe Eiffage)",
     "systemePeage": "Péage en FLUX LIBRE intégral (première autoroute sans barrière de France)",
     "tarifMoyenClasse1": 5.40,
     "fluxLibre": true,
     "description": "Ancienne RCEA (N79) réaménagée en autoroute sans barrière de péage. Des portiques automatiques scannent les véhicules pour un paiement en ligne sous 72 heures.",
-    "descriptionSeo": "Péage A79 (Deux-Sèvres Bourbonnaise) : 88 km de Montmarault à Digoin, exploitée par ALIAE (APRR), sans barrière : paiement en ligne sous 72 h. Tarifs 2026."
+    "descriptionSeo": "Péage A79 (RCEA) : 88 km de Montmarault à Digoin, exploitée par ALIAE (groupe Eiffage), sans barrière : paiement en ligne sous 72 h. Tarifs 2026."
   },
   {
     "code": "a89",

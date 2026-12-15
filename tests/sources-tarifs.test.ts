@@ -7,6 +7,7 @@ import {
   lireCsvArea,
   lireGrilleSanef,
   lireLiaisonsVinci,
+  lirePortiquesSapn,
   trouverLiaisonVinci,
   trouverTarifGare,
   type PrixClasses,
@@ -29,7 +30,8 @@ const aprr = lireCsvAprr(lireSource('aprr-2026-02.csv'));
 const area = lireCsvArea(lireSource('area-2026-02.csv'));
 const vinci = lireLiaisonsVinci(lireSource('vinci-liaisons-2026-02.txt'));
 const sanef = lireGrilleSanef(lireSource('sanef-2026-02.txt'));
-const tables: TablesTarifs = { gares: [...aprr, ...area, ...sanef.tarifs], liaisonsVinci: vinci };
+const portiquesSapn = lirePortiquesSapn(JSON.parse(lireSource('sapn-portiques-2026-02.json')));
+const tables: TablesTarifs = { gares: [...aprr, ...area, ...sanef.tarifs], liaisonsVinci: vinci, portiquesSapn };
 
 const SANEF_PARIS = 'PARIS / NOISY-LE-GRAND (péage de Coutevroult)';
 const SANEF_STRASBOURG = 'STRASBOURG (péage de Schwindratzheim)';
@@ -264,5 +266,38 @@ describe('trouverTarifGare / trouverLiaisonVinci', () => {
     );
     assert.throws(() => trouverTarifGare(tables, 'AREA', 'ZZZ', 'YYY'), /Aucun libellé proche/);
     assert.throws(() => trouverLiaisonVinci(tables, 'Lyon / Nulle part'), /aucune liaison.*Libellés proches : .*Lyon \/ Marseille - Aix/);
+  });
+});
+
+describe('lirePortiquesSapn', () => {
+  const portique = { id: 'a', nom: 'A', autoroute: 'A13', classe1: 1, classe2: 2, classe3: 3, classe4: 4, classe5: 0.5 };
+  const fichier = (portiques: unknown[]) => ({ dateTarifs: '2026-02-01', url: 'https://exemple.test', portiques });
+
+  it('lit le fichier réel : 4 portiques A13 et 2 A14, Montesson avec tarif réduit', () => {
+    assert.equal(portiquesSapn.dateTarifs, '2026-02-01');
+    assert.deepEqual(portiquesSapn.portiques.map((p) => p.autoroute), ['A13', 'A13', 'A13', 'A13', 'A14', 'A14']);
+    const montesson = portiquesSapn.portiques.find((p) => p.id === 'montesson');
+    assert.equal(montesson?.tarifReduitClasse1, 6.6);
+    assert.match(montesson?.tarifReduitHoraires ?? '', /10 h à 16 h/);
+    assert.equal(portiquesSapn.portiques.find((p) => p.id === 'beuzeville')?.classe1, 6.3);
+  });
+
+  it('refuse un identifiant en double', () => {
+    assert.throws(() => lirePortiquesSapn(fichier([portique, portique])), /« a » en double/);
+  });
+
+  it('refuse un prix manquant', () => {
+    const { classe3: _ignore, ...sansClasse3 } = portique;
+    assert.throws(() => lirePortiquesSapn(fichier([sansClasse3])), /« classe3 »/);
+  });
+
+  it('refuse un prix négatif ou nul', () => {
+    assert.throws(() => lirePortiquesSapn(fichier([{ ...portique, classe2: -1 }])), /« classe2 »/);
+    assert.throws(() => lirePortiquesSapn(fichier([{ ...portique, classe5: 0 }])), /« classe5 »/);
+  });
+
+  it('refuse un fichier sans liste de portiques ou une autoroute inconnue', () => {
+    assert.throws(() => lirePortiquesSapn({ dateTarifs: 'x', url: 'y' }), /liste « portiques »/);
+    assert.throws(() => lirePortiquesSapn(fichier([{ ...portique, autoroute: 'A1' }])), /attendu A13 ou A14/);
   });
 });

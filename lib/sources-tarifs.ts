@@ -7,7 +7,7 @@
  * Sanef, rangent la ligne douteuse dans `lignesIgnorees`.
  */
 
-export type Reseau = 'APRR' | 'AREA' | 'VINCI' | 'SANEF';
+export type Reseau = 'APRR' | 'AREA' | 'VINCI' | 'SANEF' | 'SAPN';
 
 /** Les 5 classes, en euros TTC, telles que publiées. */
 export interface PrixClasses {
@@ -36,10 +36,30 @@ export interface LiaisonVinci extends PrixClasses {
   libelle: string;
 }
 
+/** Portique de péage en flux libre SAPN (A13, A14). */
+export interface PortiqueSapn extends PrixClasses {
+  /** Identifiant stable, référencé par les segments SAPN de `data/itineraires.json`. */
+  id: string;
+  nom: string;
+  autoroute: 'A13' | 'A14';
+  /** Tarif réduit (classe 1 et classe 5) à certaines heures, si le portique en a un. */
+  tarifReduitClasse1?: number;
+  tarifReduitClasse5?: number;
+  tarifReduitHoraires?: string;
+}
+
+/** Fichier `sapn-portiques-*.json` validé. */
+export interface PortiquesSapn {
+  dateTarifs: string;
+  url: string;
+  portiques: PortiqueSapn[];
+}
+
 /** Tables indexées pour la recherche. */
 export interface TablesTarifs {
   gares: TarifGare[];
   liaisonsVinci: LiaisonVinci[];
+  portiquesSapn: PortiquesSapn;
 }
 
 const NOMBRE_CLASSES = 5;
@@ -499,3 +519,75 @@ export function trouverLiaisonVinci(tables: TablesTarifs, libelle: string): Liai
   throw new Error(`VINCI : aucune liaison « ${recherche} ».` + formaterSuggestions(suggestions));
 }
 
+
+// ---------------------------------------------------------------------------
+// Portiques SAPN (A13, A14) : fichier JSON transcrit à la main
+// ---------------------------------------------------------------------------
+
+const CLES_CLASSES_SAPN = ['classe1', 'classe2', 'classe3', 'classe4', 'classe5'] as const;
+const AUTOROUTES_SAPN: readonly string[] = ['A13', 'A14'];
+const CLES_TARIF_REDUIT_SAPN = ['tarifReduitClasse1', 'tarifReduitClasse5'] as const;
+
+function sapnEstObjet(valeur: unknown): valeur is Record<string, unknown> {
+  return typeof valeur === 'object' && valeur !== null && !Array.isArray(valeur);
+}
+
+function sapnTexteObligatoire(objet: Record<string, unknown>, cle: string, contexte: string): string {
+  const valeur = objet[cle];
+  if (typeof valeur !== 'string' || valeur.trim() === '') {
+    throw new Error(`Portiques SAPN : ${contexte} doit avoir un champ « ${cle} » (texte non vide).`);
+  }
+  return valeur;
+}
+
+function sapnPrixPositif(objet: Record<string, unknown>, cle: string, contexte: string): number {
+  const valeur = objet[cle];
+  if (typeof valeur !== 'number' || !Number.isFinite(valeur) || valeur <= 0) {
+    throw new Error(`Portiques SAPN : ${contexte} doit avoir un prix « ${cle} » numérique supérieur à 0 (reçu : ${JSON.stringify(valeur)}).`);
+  }
+  return valeur;
+}
+
+function sapnLirePortique(brut: unknown, position: number): PortiqueSapn {
+  const contexte = `portique n° ${position + 1}`;
+  if (!sapnEstObjet(brut)) throw new Error(`Portiques SAPN : ${contexte} n'est pas un objet.`);
+  const id = sapnTexteObligatoire(brut, 'id', contexte);
+  const contexteId = `portique « ${id} »`;
+  const autoroute = sapnTexteObligatoire(brut, 'autoroute', contexteId);
+  if (!AUTOROUTES_SAPN.includes(autoroute)) {
+    throw new Error(`Portiques SAPN : ${contexteId} a une autoroute « ${autoroute} » ; attendu A13 ou A14.`);
+  }
+  const portique: PortiqueSapn = {
+    id,
+    nom: sapnTexteObligatoire(brut, 'nom', contexteId),
+    autoroute: autoroute as 'A13' | 'A14',
+    ...prixDepuisTableau(CLES_CLASSES_SAPN.map((cle) => sapnPrixPositif(brut, cle, contexteId))),
+  };
+  for (const cle of CLES_TARIF_REDUIT_SAPN) {
+    if (brut[cle] !== undefined) portique[cle] = sapnPrixPositif(brut, cle, contexteId);
+  }
+  if (brut.tarifReduitHoraires !== undefined) {
+    portique.tarifReduitHoraires = sapnTexteObligatoire(brut, 'tarifReduitHoraires', contexteId);
+  }
+  return portique;
+}
+
+/**
+ * Valide le contenu de `data/sources/sapn-portiques-*.json` (déjà parsé) : champs présents,
+ * prix numériques supérieurs à 0, identifiants uniques. Lève une `Error` explicite sinon.
+ */
+export function lirePortiquesSapn(json: unknown): PortiquesSapn {
+  if (!sapnEstObjet(json)) throw new Error('Portiques SAPN : le fichier doit contenir un objet JSON.');
+  const dateTarifs = sapnTexteObligatoire(json, 'dateTarifs', 'le fichier');
+  const url = sapnTexteObligatoire(json, 'url', 'le fichier');
+  if (!Array.isArray(json.portiques) || json.portiques.length === 0) {
+    throw new Error('Portiques SAPN : le fichier doit avoir une liste « portiques » non vide.');
+  }
+  const portiques = json.portiques.map(sapnLirePortique);
+  const identifiants = new Set<string>();
+  for (const portique of portiques) {
+    if (identifiants.has(portique.id)) throw new Error(`Portiques SAPN : identifiant « ${portique.id} » en double.`);
+    identifiants.add(portique.id);
+  }
+  return { dateTarifs, url, portiques };
+}

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DATE_TARIFS, getAllVilles } from '../lib/peages';
 import type { Trajet, Ville } from '../lib/peages';
-import { lireCsvAprr, lireCsvArea, lireGrilleSanef, lireLiaisonsVinci } from '../lib/sources-tarifs';
+import { lireCsvAprr, lireCsvArea, lireGrilleSanef, lireLiaisonsVinci, lirePortiquesSapn } from '../lib/sources-tarifs';
 import type { TablesTarifs, TarifGare } from '../lib/sources-tarifs';
 import { construireTrajets } from '../lib/trajets-officiels';
 import type { Itineraire } from '../lib/trajets-officiels';
@@ -31,6 +31,7 @@ function chargerTables(): TablesTarifs {
       ...lireGrilleSanef(lireSource('sanef-2026-02.txt')).tarifs,
     ],
     liaisonsVinci: lireLiaisonsVinci(lireSource('vinci-liaisons-2026-02.txt')),
+    portiquesSapn: lirePortiquesSapn(JSON.parse(lireSource('sapn-portiques-2026-02.json'))),
   };
 }
 
@@ -56,6 +57,7 @@ const GARE_TEST: TarifGare = {
 const TABLES_TEST: TablesTarifs = {
   gares: [GARE_TEST],
   liaisonsVinci: [{ autoroutes: ['A1'], libelle: 'Ville A / Ville B', classe1: 5, classe2: 6, classe3: 7, classe4: 8, classe5: 1 }],
+  portiquesSapn: { dateTarifs: '2026-02-01', url: 'https://exemple.test', portiques: [] },
 };
 
 function itineraireTest(surcharge: Partial<Itineraire> = {}): Itineraire {
@@ -104,15 +106,28 @@ describe('trajets calculés depuis les sources', () => {
     for (const gare of trajet.garesPeage) assert.doesNotMatch(gare, /N°\d/);
   });
 
-  it('paris-rouen : tarif estimé (SAPN), prix historiques conservés, sans source', () => {
-    const trajet = trajetCalcule('paris-rouen');
-    assert.equal(trajet.tarifOfficiel, false);
-    assert.match(trajet.motifEstimation ?? '', /SAPN/);
-    assert.equal(trajet.peageClasse1, 8.7);
-    assert.deepEqual(trajet.sources, []);
-    assert.deepEqual(trajet.segments, []);
-    assert.equal(trajet.distanceTarifaireKm, null);
-    assert.equal(trajet.fluxLibre, true);
+  it('paris-rouen, paris-deauville et paris-caen : tarif officiel SAPN, somme des portiques', () => {
+    const attendus: [string, number, number, number][] = [
+      ['paris-rouen', 7.5, 12, 4.6],
+      ['paris-deauville', 13.8, 21.3, 7.9],
+      // Classe 5 : 1,8 + 2,8 + 3,3 + 2,9 = 10,8.
+      ['paris-caen', 18, 27.4, 10.8],
+    ];
+    for (const [id, classe1, classe2, classe5] of attendus) {
+      const trajet = trajetCalcule(id);
+      assert.equal(trajet.tarifOfficiel, true, id);
+      assert.deepEqual([trajet.peageClasse1, trajet.peageClasse2, trajet.peageClasse5], [classe1, classe2, classe5], id);
+      assert.deepEqual(trajet.sources.map((source) => source.reseau), ['SAPN'], id);
+      assert.deepEqual(trajet.concessionnaires, ['SAPN (groupe Sanef)'], id);
+      assert.equal(trajet.motifEstimation, undefined, id);
+      assert.equal(trajet.distanceTarifaireKm, null, id);
+      assert.equal(trajet.fluxLibre, true, id);
+    }
+  });
+
+  it('un identifiant de portique SAPN inconnu lève une erreur explicite', () => {
+    const itineraire = itineraireTest({ segments: [{ reseau: 'SAPN', portiques: ['inconnu'] }] });
+    assert.throws(() => construireTrajets([itineraire], TABLES_TEST, VILLES_TEST), /Portique SAPN « inconnu » introuvable/);
   });
 
   it('paris-dijon = 22,20 ; lyon-geneve = 18,90 ; lille-calais absent', () => {
@@ -264,6 +279,7 @@ describe('construireTrajets : textes par défaut et calculs', () => {
     const tables: TablesTarifs = {
       gares: [{ ...GARE_TEST, classe1: 0.1 }, { ...GARE_TEST, entree: 'GARE DEUX', sortie: 'GARE TROIS', classe1: 0.2 }],
       liaisonsVinci: TABLES_TEST.liaisonsVinci,
+      portiquesSapn: TABLES_TEST.portiquesSapn,
     };
     const [trajet] = construireTrajets(
       [itineraireTest({ segments: [

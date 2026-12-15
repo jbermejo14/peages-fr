@@ -1772,27 +1772,43 @@
     "dureeAutorouteMinutes": 137,
     "dureeSansPeageMinutes": 222,
     "carburantEstimeL": 17.1,
-    "peageClasse1": 16.8,
-    "peageClasse2": 26.4,
-    "peageClasse5": 10.4,
+    "peageClasse1": 18,
+    "peageClasse2": 27.4,
+    "peageClasse5": 10.8,
     "autoroutes": [
       "A13"
     ],
     "concessionnaires": [
-      "Sanef / SAPN"
+      "SAPN (groupe Sanef)"
     ],
     "fluxLibre": true,
     "garesPeage": [
-      "Portiques sans barrière A13"
+      "Buchelay",
+      "Heudebouville",
+      "Beuzeville",
+      "Dozulé"
     ],
     "itineraireSansPeage": "N13 gratuite via Évreux",
     "resume": "Accès direct à la capitale bas-normande sans barrière de péage grâce aux portiques électroniques de l'A13.",
-    "tarifOfficiel": false,
-    "sources": [],
-    "segments": [],
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "SAPN",
+        "document": "Tarifs des péages en flux libre A13/A14 (Sanef, au 1er février 2026)",
+        "url": "https://www.autoroutes.sanef.com/fr/mon-voyage/peage-autoroute-a13",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "SAPN",
+        "libelle": "Buchelay + Heudebouville + Beuzeville + Dozulé",
+        "classe1": 18,
+        "distanceKm": null
+      }
+    ],
     "distanceTarifaireKm": null,
-    "fluxLibreDetails": "L'axe A13 est converti en flux libre. Vos passages sont photographiés sous les portiques sans barrière.",
-    "motifEstimation": "Grille SAPN (A13) non intégrée : tarif estimé."
+    "fluxLibreDetails": "A13 en flux libre : pas de barrière. Payez sous 72 h sur sanef.com, chez un buraliste Nirio ou avec un badge télépéage ; sinon, indemnité de 90 €."
   },
   {
     "id": "paris-calais",
@@ -1973,28 +1989,43 @@
     "dureeAutorouteMinutes": 119,
     "dureeSansPeageMinutes": 193,
     "carburantEstimeL": 14.9,
-    "peageClasse1": 15.2,
-    "peageClasse2": 23.9,
-    "peageClasse5": 9.4,
+    "peageClasse1": 13.8,
+    "peageClasse2": 21.3,
+    "peageClasse5": 7.9,
     "autoroutes": [
       "A13",
       "A132"
     ],
     "concessionnaires": [
-      "Sanef / SAPN"
+      "SAPN (groupe Sanef)"
     ],
     "fluxLibre": true,
     "garesPeage": [
-      "Portiques de flux libre de Buchelay, Heudebouville, Beuzeville"
+      "Buchelay",
+      "Heudebouville",
+      "Beuzeville"
     ],
     "itineraireSansPeage": "N13 et D613 via Évreux et Lisieux",
     "resume": "L'autoroute de Normandie A13 ne comporte plus aucune barrière d'arrêt depuis fin 2024. Le paiement doit être effectué en ligne ou par badge télépéage.",
-    "tarifOfficiel": false,
-    "sources": [],
-    "segments": [],
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "SAPN",
+        "document": "Tarifs des péages en flux libre A13/A14 (Sanef, au 1er février 2026)",
+        "url": "https://www.autoroutes.sanef.com/fr/mon-voyage/peage-autoroute-a13",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "SAPN",
+        "libelle": "Buchelay + Heudebouville + Beuzeville",
+        "classe1": 13.8,
+        "distanceKm": null
+      }
+    ],
     "distanceTarifaireKm": null,
-    "fluxLibreDetails": "ATTENTION : l'A13 est en péage en FLUX LIBRE (sans barrière physique). Vous devez régler votre péage sous 72h sur sanef.com ou avec un badge de télépéage.",
-    "motifEstimation": "Grille SAPN (A13, A132) non intégrée : tarif estimé."
+    "fluxLibreDetails": "A13 en flux libre : pas de barrière. Payez sous 72 h sur sanef.com, chez un buraliste Nirio ou avec un badge télépéage ; sinon, indemnité de 90 €."
   },
   {
     "id": "paris-dijon",
@@ -2713,27 +2744,41 @@
     "dureeAutorouteMinutes": 76,
     "dureeSansPeageMinutes": 124,
     "carburantEstimeL": 9.5,
-    "peageClasse1": 8.7,
-    "peageClasse2": 13.6,
-    "peageClasse5": 5.4,
+    "peageClasse1": 7.5,
+    "peageClasse2": 12,
+    "peageClasse5": 4.6,
     "autoroutes": [
       "A13"
     ],
     "concessionnaires": [
-      "Sanef / SAPN"
+      "SAPN (groupe Sanef)"
     ],
     "fluxLibre": true,
     "garesPeage": [
-      "Portiques flux libre de Buchelay et Heudebouville"
+      "Buchelay",
+      "Heudebouville"
     ],
     "itineraireSansPeage": "N14 par le Vexin via Cergy et Magny-en-Vexin (100% gratuit)",
     "resume": "Trajet sous portiques flux libre. L'alternative par la N14 est très rapide et entièrement gratuite.",
-    "tarifOfficiel": false,
-    "sources": [],
-    "segments": [],
+    "tarifOfficiel": true,
+    "sources": [
+      {
+        "reseau": "SAPN",
+        "document": "Tarifs des péages en flux libre A13/A14 (Sanef, au 1er février 2026)",
+        "url": "https://www.autoroutes.sanef.com/fr/mon-voyage/peage-autoroute-a13",
+        "dateTarifs": "2026-02-01"
+      }
+    ],
+    "segments": [
+      {
+        "reseau": "SAPN",
+        "libelle": "Buchelay + Heudebouville",
+        "classe1": 7.5,
+        "distanceKm": null
+      }
+    ],
     "distanceTarifaireKm": null,
-    "fluxLibreDetails": "A13 en flux libre : pas d'arrêt aux barrières. Paiement sous 72h obligatoire.",
-    "motifEstimation": "Grille SAPN (A13) non intégrée : tarif estimé."
+    "fluxLibreDetails": "A13 en flux libre : pas de barrière. Payez sous 72 h sur sanef.com, chez un buraliste Nirio ou avec un badge télépéage ; sinon, indemnité de 90 €."
   },
   {
     "id": "paris-strasbourg",

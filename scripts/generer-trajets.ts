@@ -4,7 +4,7 @@
 import { readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Ville } from '../lib/peages';
-import { lireCsvAprr, lireCsvArea, lireGrilleSanef, lireLiaisonsVinci } from '../lib/sources-tarifs';
+import { lireCsvAprr, lireCsvArea, lireGrilleSanef, lireLiaisonsVinci, lirePortiquesSapn } from '../lib/sources-tarifs';
 import type { TablesTarifs } from '../lib/sources-tarifs';
 import { construireTrajets } from '../lib/trajets-officiels';
 import type { Itineraire } from '../lib/trajets-officiels';
@@ -33,7 +33,8 @@ function chargerTables(): TablesTarifs {
     ...sanef.tarifs,
   ];
   const liaisonsVinci = lireLiaisonsVinci(lireTexte(join(DOSSIER_SOURCES, 'vinci-liaisons-2026-02.txt')));
-  return { gares, liaisonsVinci };
+  const portiquesSapn = lirePortiquesSapn(lireJson<unknown>(join(DOSSIER_SOURCES, 'sapn-portiques-2026-02.json')));
+  return { gares, liaisonsVinci, portiquesSapn };
 }
 
 function main(): void {

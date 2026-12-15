@@ -1,0 +1,13 @@
+{
+  "dateTarifs": "2026-02-01",
+  "url": "https://www.autoroutes.sanef.com/fr/mon-voyage/peage-autoroute-a13",
+  "portiques": [
+    { "id": "buchelay", "nom": "Buchelay", "autoroute": "A13", "classe1": 3.0, "classe2": 4.9, "classe3": 6.6, "classe4": 10.7, "classe5": 1.8 },
+    { "id": "heudebouville", "nom": "Heudebouville", "autoroute": "A13", "classe1": 4.5, "classe2": 7.1, "classe3": 9.7, "classe4": 14.8, "classe5": 2.8 },
+    { "id": "beuzeville", "nom": "Beuzeville", "autoroute": "A13", "classe1": 6.3, "classe2": 9.3, "classe3": 12.9, "classe4": 18.9, "classe5": 3.3 },
+    { "id": "dozule", "nom": "Dozulé", "autoroute": "A13", "classe1": 4.2, "classe2": 6.1, "classe3": 8.8, "classe4": 13.7, "classe5": 2.9 },
+    { "id": "montesson", "nom": "Montesson", "autoroute": "A14", "classe1": 10.8, "classe2": 20.8, "classe3": 37.2, "classe4": 45.7, "classe5": 5.5,
+      "tarifReduitClasse1": 6.6, "tarifReduitClasse5": 3.4, "tarifReduitHoraires": "du lundi au vendredi de 10 h à 16 h et de 21 h à 6 h (hors jours fériés)" },
+    { "id": "chambourcy", "nom": "Chambourcy (sortie)", "autoroute": "A14", "classe1": 2.6, "classe2": 5.2, "classe3": 9.4, "classe4": 12.4, "classe5": 1.3 }
+  ]
+}

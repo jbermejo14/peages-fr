@@ -221,8 +221,64 @@ Le calculateur estime au kilomètre les couples sans trajet enregistré, ce qui 
 - Calculateur : un trajet enregistré `sansPeage` affiche « Trajet sans péage » et le motif ; la liste de la page d'accueil affiche « Gratuit ».
 - Tests : `paris-brest` classe 1 = 32,30 avec la note ; `rennes-brest` prix 0 et `sansPeage` ; erreur si `sansPeage` est combiné avec des segments ou une estimation ; SEO vert ; rendu de la page de trajet sans péage (fonction ou composant) avec « Gratuit ».
 
+
+### 3.5 M5 — portiques SAPN (A13, A14), paiement du flux libre, gratuité de l’A14 (15/12/2026)
+
+Constats (Search Console, 28 jours au 12/12/2026) : « sanef a13 », « péage a13 », « peage a13 » sont en position 5–9 avec 0 clic ; « payer a13 flux libre », « paiement péage flux libre » en position 35–70. Les pages A13 affichent des prix estimés faux (Paris–Caen 16,80 € au lieu de 18,00 €), disent que « toutes les gares de péage » de l’A13 ont des voies t 30 (l’A13 n’a plus de gares) et ne donnent aucun lien de paiement officiel. L’A14 est gratuite en semaine (sens Paris→province) depuis le 16/11/2026 et aucune page ne le dit.
+
+**Source** — `data/sources/sapn-portiques-2026-02.json` (versionné, transcrit à la main depuis les pages officielles Sanef, à ne jamais calculer) :
+
+```json
+{
+  "dateTarifs": "2026-02-01",
+  "url": "https://www.autoroutes.sanef.com/fr/mon-voyage/peage-autoroute-a13",
+  "portiques": [
+    { "id": "buchelay", "nom": "Buchelay", "autoroute": "A13", "classe1": 3.0, "classe2": 4.9, "classe3": 6.6, "classe4": 10.7, "classe5": 1.8 },
+    { "id": "heudebouville", "nom": "Heudebouville", "autoroute": "A13", "classe1": 4.5, "classe2": 7.1, "classe3": 9.7, "classe4": 14.8, "classe5": 2.8 },
+    { "id": "beuzeville", "nom": "Beuzeville", "autoroute": "A13", "classe1": 6.3, "classe2": 9.3, "classe3": 12.9, "classe4": 18.9, "classe5": 3.3 },
+    { "id": "dozule", "nom": "Dozulé", "autoroute": "A13", "classe1": 4.2, "classe2": 6.1, "classe3": 8.8, "classe4": 13.7, "classe5": 2.9 },
+    { "id": "montesson", "nom": "Montesson", "autoroute": "A14", "classe1": 10.8, "classe2": 20.8, "classe3": 37.2, "classe4": 45.7, "classe5": 5.5,
+      "tarifReduitClasse1": 6.6, "tarifReduitClasse5": 3.4, "tarifReduitHoraires": "du lundi au vendredi de 10 h à 16 h et de 21 h à 6 h (hors jours fériés)" },
+    { "id": "chambourcy", "nom": "Chambourcy (sortie)", "autoroute": "A14", "classe1": 2.6, "classe2": 5.2, "classe3": 9.4, "classe4": 12.4, "classe5": 1.3 }
+  ]
+}
+```
+
+Ordre des portiques sur l’A13 depuis Paris : Buchelay (km 48), Heudebouville, Beuzeville, Dozulé. Rouen se trouve entre Heudebouville et Beuzeville ; Deauville se rejoint après Beuzeville (A132).
+
+**Modules**
+
+- `lib/sources-tarifs.ts` : `Reseau` gagne `'SAPN'` ; nouvelle fonction pure `lirePortiquesSapn(json: unknown): PortiquesSapn` qui valide le fichier (champs présents, nombres > 0, ids uniques) et lance une `Error` explicite sinon ; `TablesTarifs` gagne `portiquesSapn`.
+- `lib/trajets-officiels.ts` : `Segment` gagne `{ reseau: 'SAPN'; portiques: string[] }` (ids du fichier). Le prix du segment est la somme des portiques, classe par classe (classe 2 du site = classe 2 SAPN, classe 5 = moto). Distance tarifaire : null. Id inconnu → `Error`. `INFOS_RESEAUX.SAPN` = concessionnaire « SAPN (groupe Sanef) », document « Tarifs des péages en flux libre A13/A14 (Sanef, au 1er février 2026) », url = celle du fichier. Arrondi à 2 décimales comme les autres sommes.
+- `data/itineraires.json` : `paris-rouen` = portiques buchelay, heudebouville (7,50 €) ; `paris-deauville` = buchelay, heudebouville, beuzeville (13,80 €) ; `paris-caen` = buchelay, heudebouville, beuzeville, dozule (18,00 €). On retire leur `estimation`. Leurs `fluxLibreDetails` deviennent identiques : « A13 en flux libre : pas de barrière. Payez sous 72 h sur sanef.com, chez un buraliste Nirio ou avec un badge télépéage ; sinon, indemnité de 90 €. ». Puis `npm run generer:trajets`.
+- `lib/flux-libre.ts` (nouveau, données pures, testé) : `PAIEMENT_FLUX_LIBRE: Record<'a13' | 'a14' | 'a79', PaiementFluxLibre>` avec `{ exploitant, urlPaiement, urlAide, delaiHeures: 72, indemniteEuros: 90, autresMoyens: string[] }`.
+  - A13 et A14 : exploitant « Sanef / SAPN », urlPaiement `https://www.sanef.com/`, urlAide `https://www.autoroutes.sanef.com/fr/assistance/flux-libre/comment-payer-flux-libre`, autres moyens : « En espèces ou par carte chez un buraliste du réseau Nirio, sous 72 h », « Paiement automatique avec un compte client Sanef (plaque + carte bancaire) », « Badge télépéage : rien à faire ».
+  - A79 : exploitant « ALIAE (groupe Eiffage) », urlPaiement `https://paiement.aliae.com/fr/`, urlAide `https://www.aliae.com/solutions-de-paiement`, mêmes délai et indemnité, autres moyens : « Badge télépéage : rien à faire », « Compte client ALIAE avec paiement automatique ».
+  - `GRATUITE_A14` : `{ debut: '2026-11-16', finSensUnique: '2027-06-30', debutDeuxSens: '2027-07-01', fin: '2027-08-31', texte, url: 'https://www.autoroutes.sanef.com/fr/assistance/A14gratuite/modalites-generales' }`. `texte` : « Travaux du tunnel de Saint-Cloud : l’A14 (péage de Montesson) est gratuite du lundi au vendredi (hors jours fériés) pour les voitures, utilitaires légers et motos, dans le sens Paris → province jusqu’en juin 2027, puis dans les deux sens en juillet et août 2027. » Fonction `gratuiteA14Active(date: Date): boolean` (vrai entre `debut` et `fin` inclus).
+- `components/EncadrePaiementFluxLibre.tsx` (nouveau) : props `{ code: 'a13' | 'a14' | 'a79' }`. Encadré « Payer le péage {CODE} » : bouton principal « Payer sur le site officiel » vers `urlPaiement` (`target="_blank" rel="noopener"`), délai 72 h et indemnité 90 €, la liste `autresMoyens`, lien « Aide officielle », et l’avertissement « Ododex n’encaisse aucun paiement. Méfiez-vous des SMS et e-mails qui vous demandent de payer un péage : tapez vous-même l’adresse officielle. ». Pour a13/a14, si `gratuiteA14Active(new Date())` au moment du build, ajouter le texte de `GRATUITE_A14` avec son lien.
+- `components/TableauPortiques.tsx` (nouveau) : props `{ autoroute: 'A13' | 'A14' }` ; tableau « Portique | Voiture (classe 1) | Utilitaire (classe 2) | Moto (classe 5) » des portiques de cette autoroute, prix au format `3,00 €` ; pour Montesson, ligne « tarif réduit » avec les horaires. Légende : source et date. Lisible à 360 px sans défilement horizontal (3 colonnes de prix courtes ; si besoin, en-têtes courtes « Voiture / Utilit. / Moto » sous 640 px).
+- `app/autoroute/[code]/page.tsx` :
+  - si l’autoroute est en flux libre et a une entrée dans `PAIEMENT_FLUX_LIBRE`, afficher `EncadrePaiementFluxLibre` tout en haut du contenu (juste après l’introduction), à la place des deux liens actuels vers les guides (ils restent, sous l’encadré) ;
+  - pour a13, afficher `TableauPortiques` (A13 puis A14) dans une section « Tarifs des portiques A13 et A14 en 2026 » ;
+  - la FAQ et les conseils ne disent plus « toutes les gares de péage … t 30 » pour une autoroute en flux libre : dire que le badge Liber-t est lu sous les portiques et règle le péage automatiquement ; garder la phrase actuelle seulement pour les autoroutes à barrières ;
+  - « Tarif moyen indicatif » de l’A13 : remplacer par « Paris → Caen : 18,00 € » (prix du trajet `paris-caen` lu dans `trajets.json`, pas recopié), libellé « Trajet complet, classe 1, tarif officiel ».
+- `data/autoroutes.json` : a79 → `nom` « A79 - Route Centre-Europe Atlantique (RCEA) », `concessionnaire` « ALIAE (groupe Eiffage) » ; `descriptionSeo` corrigée en conséquence (120–160 caractères). a13 → `tarifMoyenClasse1` 18.0.
+- `lib/guides.ts`, guide `peage-flux-libre-sans-barriere-comment-payer` : en tête, un paragraphe « Payer maintenant » avec les deux liens officiels (A13/A14 : sanef.com ; A79 : paiement.aliae.com) et le paragraphe sur la gratuité de l’A14 ; la réponse FAQ qui cite « sanef.com » reste. Le rendu du guide affiche `EncadrePaiementFluxLibre` pour a13 et a79 en haut de ce guide seulement (si le modèle de guide ne le permet pas proprement, un champ optionnel `encadresPaiement?: ('a13' | 'a79')[]` sur le guide).
+
+**Tests**
+
+- `lirePortiquesSapn` : fichier réel lu ; erreurs sur id en double, prix manquant, prix négatif.
+- `construireTrajets` : `paris-caen` classe 1 = 18,00, classe 2 = 27,40, classe 5 = 10,80 ; `paris-deauville` = 13,80 / 21,30 / 7,90 ; `paris-rouen` = 7,50 / 12,00 / 4,60 ; `tarifOfficiel` vrai, source SAPN ; id de portique inconnu → `Error`.
+- `gratuiteA14Active` : faux le 15/11/2026, vrai le 16/11/2026 et le 31/08/2027, faux le 01/09/2027.
+- `PAIEMENT_FLUX_LIBRE` : toutes les URL en https, sur sanef.com ou aliae.com.
+- Rendu (`renderToStaticMarkup`) de `EncadrePaiementFluxLibre` (a13 et a79 : lien officiel, 72 h, 90 €, avertissement) et de `TableauPortiques` (A13 : 4 lignes, « 6,30 € » présent).
+- Le test SEO existant qui attend « sans barrière » dans le titre de l’A13 est périmé depuis le commit 273b565 (titre « flux libre ») : l’aligner sur le titre actuel, sans changer `lib/seo.ts`.
+
+**Hors périmètre** : titres et descriptions (changés le 13/12, on attend de mesurer), autres autoroutes, nouveaux trajets.
+
 ## 4. Mise à jour annuelle
 
-1. Remplacer les fichiers de `data/sources/` par ceux du nouveau 1er février (mêmes formats) et mettre à jour la date `dateTarifs`.
+1. Remplacer les fichiers de `data/sources/` par ceux du nouveau 1er février (mêmes formats) et mettre à jour la date `dateTarifs`. `sapn-portiques-*.json` se retranscrit à la main depuis les pages « péage en flux libre » de Sanef (§ 3.5).
 2. `npm run generer:trajets`, puis `npm test` (les valeurs de référence des tests changent : les mettre à jour à partir des nouvelles grilles).
 3. Compiler et déployer depuis `ododex-sitio` (`node scripts/construir.mjs --solo /fr/peages`, puis `node scripts/desplegar.mjs --solo /fr/peages`).
+4. Rebuild et redéployer /fr/peages après le 31/08/2027 (et après le 30/06/2027) : l’encadré sur la gratuité de l’A14 est calculé au build ; mettre aussi à jour le paragraphe du guide flux libre.

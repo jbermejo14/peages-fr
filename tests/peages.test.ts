@@ -99,7 +99,7 @@ describe('Calculateur de Péages Français', () => {
   });
 
   it('propage le motif d’estimation d’un trajet enregistré sans grille', () => {
-    const res = calculateToll('paris', 'rouen', 'classe1', false);
+    const res = calculateToll('paris', 'toulouse', 'classe1', false);
     assert.ok(res);
     assert.equal(res.isDirectRoute, true);
     assert.equal(res.tarifOfficiel, false);
